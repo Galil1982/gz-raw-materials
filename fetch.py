@@ -78,9 +78,22 @@ def parse_westmetall(html: str) -> pd.DataFrame:
 def src_westmetall(cfg) -> pd.Series:
     field = cfg["field"]
     if field not in _westmetall_cache:
-        url = f"https://www.westmetall.com/en/markdaten.php?action=table&field={field}"
-        html = retry(lambda: requests.get(url, headers=UA, timeout=60).text)
-        _westmetall_cache[field] = parse_westmetall(html)
+        # the page shows one year at a time: ...&year=YYYY
+        frames, errors = [], []
+        for year in range(START.year, datetime.now().year + 1):
+            url = f"https://www.westmetall.com/en/markdaten.php?action=table&field={field}&year={year}"
+            try:
+                html = retry(lambda: requests.get(url, headers=UA, timeout=60).text)
+                frames.append(parse_westmetall(html))
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{year}: {e}")
+            time.sleep(2)
+        if not frames:
+            raise ValueError("Westmetall: all years failed: " + "; ".join(errors))
+        df = pd.concat(frames)
+        _westmetall_cache[field] = df[~df.index.duplicated(keep="last")].sort_index()
+        if errors:
+            print(f"WARNING Westmetall {field} missing years: {errors}")
     return _westmetall_cache[field][cfg["column"]]
 
 
@@ -100,8 +113,8 @@ def src_yahoo(cfg) -> pd.Series:
 
 
 def src_fred(series_id: str) -> pd.Series:
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
-    txt = retry(lambda: requests.get(url, headers=UA, timeout=60).text)
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={CFG['start_date']}"
+    txt = retry(lambda: requests.get(url, headers=UA, timeout=(15, 180)).text, tries=3, wait=20)
     df = pd.read_csv(io.StringIO(txt))
     s = pd.Series(pd.to_numeric(df.iloc[:, 1], errors="coerce").values,
                   index=pd.to_datetime(df.iloc[:, 0]))
