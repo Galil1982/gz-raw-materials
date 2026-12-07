@@ -19,8 +19,8 @@ import pandas as pd
 import requests
 
 ROOT = Path(__file__).parent
-DATA = ROOT / "data"
-CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+DATA = ROOT / "stage1-proof-data"
+CFG = json.loads((ROOT / "stage1_config.json").read_text(encoding="utf-8"))
 START = pd.Timestamp(CFG["start_date"])
 UA = {"User-Agent": "Mozilla/5.0 (GZ-Raw-Materials data collector)"}
 
@@ -83,6 +83,7 @@ def parse_westmetall(html: str) -> pd.DataFrame:
 
 
 def src_westmetall(cfg) -> pd.Series:
+    raise PermissionError("Westmetall automated collection and public redistribution not verified")
     field = cfg["field"]
     if field not in _westmetall_cache:
         years = range(START.year, datetime.now().year + 1)
@@ -108,6 +109,7 @@ def src_westmetall(cfg) -> pd.Series:
 
 
 def src_yahoo(cfg) -> pd.Series:
+    raise PermissionError("Yahoo automated collection and public redistribution not verified")
     import yfinance as yf
 
     def get():
@@ -153,6 +155,7 @@ def src_ecb_cross(ccy: str) -> pd.Series:
 
 
 def src_akshare(cfg) -> pd.Series:
+    raise PermissionError("Sina automated collection and public redistribution not verified")
     import akshare as ak
     end = datetime.now().strftime("%Y%m%d")
 
@@ -170,6 +173,9 @@ def src_fx(cfg):
     history = clean(src_fred(cfg["fred_id"]))
     if history.empty:
         raise ValueError("Empty FRED history")
+    history.to_csv(DATA / (cfg["fred_id"] + "_history.csv"), header=["value"], index_label="date")
+    history.rename("value").rename_axis("date").reset_index().to_json(DATA / (cfg["fred_id"] + "_history.json"), orient="records", date_format="iso")
+    print(f"FRED {cfg['fred_id']}: {len(history)} rows {history.index[0].date()} to {history.index[-1].date()}", flush=True)
     latest = clean(src_yahoo(cfg))
     if latest.empty:
         raise ValueError("Empty Yahoo latest observation")
@@ -323,7 +329,7 @@ def write_report(results: dict, now: str):
             L.append("- Error: " + r["error"])
         if r.get("trace"):
             L.append("```\n" + r["trace"] + "\n```")
-    (ROOT / "data_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (ROOT / "stage1_candidate_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
