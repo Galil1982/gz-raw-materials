@@ -79,8 +79,14 @@ def src_westmetall(cfg) -> pd.Series:
     field = cfg["field"]
     if field not in _westmetall_cache:
         # the page shows one year at a time: ...&year=YYYY
+        # incremental: years already stored with >=200 rows are not downloaded again
+        have = load(cfg["id"])
+        counts = have.groupby(have.index.year).size() if not have.empty else pd.Series(dtype=int)
+        this_year = datetime.now().year
+        years = [y for y in range(START.year, this_year + 1)
+                 if y >= this_year - 1 or counts.get(y, 0) < 200]
         frames, errors = [], []
-        for year in range(START.year, datetime.now().year + 1):
+        for year in years:
             url = f"https://www.westmetall.com/en/markdaten.php?action=table&field={field}&year={year}"
             try:
                 html = retry(lambda: requests.get(url, headers=UA, timeout=60).text)
@@ -113,11 +119,24 @@ def src_yahoo(cfg) -> pd.Series:
 
 
 def src_fred(series_id: str) -> pd.Series:
+    # FRED is often unreachable from GitHub runners: one short attempt only
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={CFG['start_date']}"
-    txt = retry(lambda: requests.get(url, headers=UA, timeout=(15, 180)).text, tries=3, wait=20)
+    txt = requests.get(url, headers=UA, timeout=(10, 30)).text
     df = pd.read_csv(io.StringIO(txt))
     s = pd.Series(pd.to_numeric(df.iloc[:, 1], errors="coerce").values,
                   index=pd.to_datetime(df.iloc[:, 0]))
+    return s
+
+
+def src_ecb_cross(ccy: str) -> pd.Series:
+    """ECB reference rates: units of `ccy` per 1 USD, via EUR cross."""
+    url = ("https://data-api.ecb.europa.eu/service/data/EXR/D.USD+" + ccy +
+           f".EUR.SP00.A?startPeriod={CFG['start_date']}&format=csvdata")
+    txt = retry(lambda: requests.get(url, headers=UA, timeout=(10, 60)).text, tries=2, wait=10)
+    df = pd.read_csv(io.StringIO(txt))
+    w = df.pivot_table(index="TIME_PERIOD", columns="CURRENCY", values="OBS_VALUE")
+    s = w[ccy] / w["USD"]
+    s.index = pd.to_datetime(s.index)
     return s
 
 
@@ -162,17 +181,19 @@ def validate(s: pd.Series) -> dict:
     return out
 
 
-def fred_check(s: pd.Series, fred_id: str) -> str:
+def cross_check(s: pd.Series, check: str) -> str:
+    kind, code = check.split(":")
+    label = {"ecb": "ECB", "fred": "FRED"}[kind] + " " + code
     try:
-        f = clean(src_fred(fred_id))
+        f = clean(src_ecb_cross(code) if kind == "ecb" else src_fred(code))
         both = pd.concat([s, f], axis=1, join="inner").dropna()
         if both.empty:
-            return f"FRED {fred_id}: אין תאריכים משותפים"
+            return f"{label}: אין תאריכים משותפים"
         diff = ((both.iloc[:, 0] / both.iloc[:, 1] - 1).abs() * 100)
-        return (f"FRED {fred_id}: {len(both)} תאריכים משותפים, סטייה חציונית {diff.median():.3f}%, "
+        return (f"{label}: {len(both)} תאריכים משותפים, סטייה חציונית {diff.median():.3f}%, "
                 f"מקסימלית {diff.max():.2f}%")
     except Exception as e:  # noqa: BLE001
-        return f"FRED {fred_id}: בדיקה נכשלה ({e.__class__.__name__}: {e})"
+        return f"{label}: בדיקה נכשלה ({e.__class__.__name__}: {e})"
 
 
 # ---------- storage ----------
@@ -208,8 +229,8 @@ def main() -> int:
                 raise ValueError("no rows after cleaning")
             s = save(sid, s)
             r.update(status="OK", **validate(s))
-            if cfg.get("fred_check"):
-                r["reconciliation"] = fred_check(s, cfg["fred_check"])
+            if cfg.get("check"):
+                r["reconciliation"] = cross_check(s, cfg["check"])
         except Exception as e:  # noqa: BLE001
             s = load(sid)
             r.update(status="FAILED", error=f"{e.__class__.__name__}: {e}",

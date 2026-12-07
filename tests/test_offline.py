@@ -31,7 +31,9 @@ def run():
             raise ConnectionError("simulated outage")
         return FAKE[cfg["id"]]
     fetch.SOURCES = {k: src for k in ("westmetall", "yahoo", "akshare")}
-    fetch.src_fred = lambda sid: FAKE["usd_cny"] * 1.0005 if sid == "DEXCHUS" else FAKE["usd_twd"]
+    fetch.src_fred = lambda sid: FAKE["usd_twd"]
+    fetch.src_ecb_cross = lambda ccy: FAKE["usd_cny"] * 1.0005
+    fetch.load = lambda sid, _l=fetch.load: _l(sid)
     fetch.main()
     # 1. failed source reported, others OK
     rep = (tmp / "data_report.md").read_text(encoding="utf-8")

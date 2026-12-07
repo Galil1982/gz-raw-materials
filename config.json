@@ -10,8 +10,8 @@
     { "id": "lme_zn_cash", "name_he": "אבץ LME Cash",         "unit": "USD/t",  "source": "westmetall", "field": "LME_Zn_cash", "column": "cash" },
     { "id": "comex_hg",    "name_he": "נחושת COMEX",          "unit": "USD/lb", "source": "yahoo", "ticker": "HG=F" },
     { "id": "dce_pp",      "name_he": "פוליפרופילן DCE",       "unit": "CNY/t",  "source": "akshare", "symbol": "PP0" },
-    { "id": "usd_cny",     "name_he": "דולר-יואן (יואן לדולר)", "unit": "CNY per USD", "source": "yahoo", "ticker": "CNY=X", "fred_check": "DEXCHUS" },
-    { "id": "usd_twd",     "name_he": "דולר-טאיוואני (TWD לדולר)", "unit": "TWD per USD", "source": "yahoo", "ticker": "TWD=X", "fred_check": "DEXTAUS" },
+    { "id": "usd_cny",     "name_he": "דולר-יואן (יואן לדולר)", "unit": "CNY per USD", "source": "yahoo", "ticker": "CNY=X", "check": "ecb:CNY" },
+    { "id": "usd_twd",     "name_he": "דולר-טאיוואני (TWD לדולר)", "unit": "TWD per USD", "source": "yahoo", "ticker": "TWD=X", "check": "fred:DEXTAUS" },
     { "id": "jintian",     "name_he": "מניית Ningbo Jintian (משלים)", "unit": "CNY/share", "source": "yahoo", "ticker": "601609.SS" }
   ],
   "derived": [
