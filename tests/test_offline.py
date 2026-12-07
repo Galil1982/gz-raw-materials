@@ -18,8 +18,8 @@ def fake(level):
     return pd.Series(level * np.exp(np.cumsum(rng.normal(0, 0.01, len(idx)))), index=idx)
 
 
-FAKE = {"lme_cu_3m": fake(9000), "lme_cu_cash": fake(8950), "lme_zn_3m": fake(2700), "lme_zn_cash": fake(2690),
-        "comex_hg": fake(4), "usd_cny": fake(7), "usd_twd": fake(31), "jintian": fake(8)}
+FAKE = {"lme_cu_3m": fake(9000), "comex_hg": fake(4), "usd_cny": fake(7), "usd_twd": fake(31),
+        "brass_2424": fake(620), "jtgroup": fake(8)}
 
 
 def run():
@@ -41,13 +41,6 @@ def run():
     # 2. inverse direction
     cny = pd.read_csv(tmp / "data" / "cny_usd.csv")
     assert abs(cny["value"].iloc[-1] - 1 / FAKE["usd_cny"].iloc[-1]) < 1e-6
-    # 3. brass formula 60/40
-    b = pd.read_csv(tmp / "data" / "brass_idx.csv")["value"].iloc[-1]
-    exp = 0.6 * FAKE["lme_cu_3m"].iloc[-1] + 0.4 * FAKE["lme_zn_3m"].iloc[-1]
-    assert abs(b - exp) < 1e-3
-    # 4. lb -> t
-    t = pd.read_csv(tmp / "data" / "comex_hg_t.csv")["value"].iloc[-1]
-    assert abs(t - FAKE["comex_hg"].iloc[-1] * 2204.62262) < 1e-2
     # 5. failure keeps old data: write PP history, fail again, history must remain
     pd.DataFrame({"date": ["2024-01-02"], "value": [7500.0]}).to_csv(tmp / "data" / "dce_pp.csv", index=False)
     fetch.main()

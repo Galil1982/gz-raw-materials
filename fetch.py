@@ -22,7 +22,6 @@ DATA = ROOT / "data"
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 START = pd.Timestamp(CFG["start_date"])
 UA = {"User-Agent": "Mozilla/5.0 (GZ-Raw-Materials data collector)"}
-LB_PER_T = 2204.62262
 
 
 # ---------- helpers ----------
@@ -146,11 +145,11 @@ def src_akshare(cfg) -> pd.Series:
 
     def get():
         try:
-            df = ak.futures_main_sina(symbol=cfg["symbol"], start_date="20190101", end_date=end)
+            df = ak.futures_main_sina(symbol=cfg["symbol_src"], start_date="20190101", end_date=end)
         except Exception:  # fallback function
-            df = ak.futures_zh_daily_sina(symbol=cfg["symbol"])
+            df = ak.futures_zh_daily_sina(symbol=cfg["symbol_src"])
         if df is None or df.empty:
-            raise ValueError(f"AKShare returned no data for {cfg['symbol']}")
+            raise ValueError(f"AKShare returned no data for {cfg['symbol_src']}")
         date_c = next(c for c in df.columns if str(c) in ("日期", "date"))
         close_c = next(c for c in df.columns if str(c) in ("收盘价", "close"))
         return pd.Series(df[close_c].values, index=pd.to_datetime(df[date_c]))
@@ -222,7 +221,8 @@ def main() -> int:
 
     for cfg in CFG["series"]:
         sid = cfg["id"]
-        r = {"name": cfg["name_he"], "unit": cfg["unit"], "source": cfg["source"]}
+        r = {"name": cfg["name_he"], "symbol": cfg.get("symbol"), "unit": cfg["unit"],
+             "source": cfg["source"], "internal": cfg.get("internal", False)}
         try:
             s = clean(SOURCES[cfg["source"]](cfg))
             if s.empty:
@@ -240,16 +240,10 @@ def main() -> int:
 
     for d in CFG["derived"]:
         sid = d["id"]
-        r = {"name": d["name_he"], "unit": d["unit"], "source": "calculated"}
+        r = {"name": d["name_he"], "symbol": d.get("symbol"), "unit": d["unit"], "source": "calculated"}
         try:
             if d["formula"] == "inverse":
                 s = 1 / series[d["from"]]
-            elif d["formula"] == "lb_to_t":
-                s = series[d["from"]] * LB_PER_T
-            elif d["formula"] == "brass":
-                a = CFG["brass_alloy"]
-                both = pd.concat([series[d["from"][0]], series[d["from"][1]]], axis=1, join="inner").dropna()
-                s = both.iloc[:, 0] * a["cu"] + both.iloc[:, 1] * a["zn"]
             s = clean(s)
             if s.empty:
                 raise ValueError("source series empty")
@@ -261,7 +255,7 @@ def main() -> int:
         results[sid] = r
 
     for sid, r in results.items():
-        meta[sid] = {k: r.get(k) for k in ("name", "unit", "source", "status", "first", "last",
+        meta[sid] = {k: r.get(k) for k in ("name", "symbol", "internal", "unit", "source", "status", "first", "last",
                                            "last_value", "age_days", "stale", "rows")}
     (DATA / "latest.json").write_text(json.dumps({"updated_at": now, "series": meta},
                                                  ensure_ascii=False, indent=1), encoding="utf-8")
