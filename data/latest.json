@@ -1,0 +1,161 @@
+{
+ "updated_at": "2026-12-07 11:40 UTC",
+ "series": {
+  "lme_cu_3m": {
+   "name": "נחושת LME 3 חודשים",
+   "unit": "USD/t",
+   "source": "westmetall",
+   "status": "OK",
+   "first": "2026-01-02",
+   "last": "2026-12-04",
+   "last_value": 12175.0,
+   "age_days": 3,
+   "stale": false,
+   "rows": 236
+  },
+  "lme_cu_cash": {
+   "name": "נחושת LME Cash",
+   "unit": "USD/t",
+   "source": "westmetall",
+   "status": "OK",
+   "first": "2026-01-02",
+   "last": "2026-12-04",
+   "last_value": 12106.5,
+   "age_days": 3,
+   "stale": false,
+   "rows": 236
+  },
+  "lme_zn_3m": {
+   "name": "אבץ LME 3 חודשים",
+   "unit": "USD/t",
+   "source": "westmetall",
+   "status": "OK",
+   "first": "2026-01-02",
+   "last": "2026-12-04",
+   "last_value": 3541.5,
+   "age_days": 3,
+   "stale": false,
+   "rows": 236
+  },
+  "lme_zn_cash": {
+   "name": "אבץ LME Cash",
+   "unit": "USD/t",
+   "source": "westmetall",
+   "status": "OK",
+   "first": "2026-01-02",
+   "last": "2026-12-04",
+   "last_value": 3538.5,
+   "age_days": 3,
+   "stale": false,
+   "rows": 236
+  },
+  "comex_hg": {
+   "name": "נחושת COMEX",
+   "unit": "USD/lb",
+   "source": "yahoo",
+   "status": "OK",
+   "first": "2019-01-02",
+   "last": "2026-12-07",
+   "last_value": 5.604499816894531,
+   "age_days": 0,
+   "stale": false,
+   "rows": 1997
+  },
+  "dce_pp": {
+   "name": "פוליפרופילן DCE",
+   "unit": "CNY/t",
+   "source": "akshare",
+   "status": "OK",
+   "first": "2019-01-02",
+   "last": "2026-12-07",
+   "last_value": 9282.0,
+   "age_days": 0,
+   "stale": false,
+   "rows": 1922
+  },
+  "usd_cny": {
+   "name": "דולר-יואן (יואן לדולר)",
+   "unit": "CNY per USD",
+   "source": "yahoo",
+   "status": "OK",
+   "first": "2019-01-01",
+   "last": "2026-12-07",
+   "last_value": 6.6528000831604,
+   "age_days": 0,
+   "stale": false,
+   "rows": 2063
+  },
+  "usd_twd": {
+   "name": "דולר-טאיוואני (TWD לדולר)",
+   "unit": "TWD per USD",
+   "source": "yahoo",
+   "status": "OK",
+   "first": "2019-01-01",
+   "last": "2026-12-07",
+   "last_value": 32.95500183105469,
+   "age_days": 0,
+   "stale": false,
+   "rows": 2064
+  },
+  "jintian": {
+   "name": "מניית Ningbo Jintian (משלים)",
+   "unit": "CNY/share",
+   "source": "yahoo",
+   "status": "OK",
+   "first": "2020-04-22",
+   "last": "2026-12-07",
+   "last_value": 8.760000228881836,
+   "age_days": 0,
+   "stale": false,
+   "rows": 1607
+  },
+  "cny_usd": {
+   "name": "יואן מול דולר (CNY/USD)",
+   "unit": "USD per CNY",
+   "source": "calculated",
+   "status": "OK",
+   "first": "2019-01-01",
+   "last": "2026-12-07",
+   "last_value": 0.15031264843373315,
+   "age_days": 0,
+   "stale": false,
+   "rows": 2063
+  },
+  "twd_usd": {
+   "name": "טאיוואני מול דולר (TWD/USD)",
+   "unit": "USD per TWD",
+   "source": "calculated",
+   "status": "OK",
+   "first": "2019-01-01",
+   "last": "2026-12-07",
+   "last_value": 0.030344407356629667,
+   "age_days": 0,
+   "stale": false,
+   "rows": 2064
+  },
+  "comex_hg_t": {
+   "name": "נחושת COMEX בטון",
+   "unit": "USD/t",
+   "source": "calculated",
+   "status": "OK",
+   "first": "2019-01-02",
+   "last": "2026-12-07",
+   "last_value": 12355.807070111543,
+   "age_days": 0,
+   "stale": false,
+   "rows": 1997
+  },
+  "brass_idx": {
+   "name": "מדד פליז מחושב (הערכה)",
+   "unit": "USD/t",
+   "source": "calculated",
+   "status": "OK",
+   "first": "2026-01-02",
+   "last": "2026-12-04",
+   "last_value": 8721.6,
+   "age_days": 3,
+   "stale": false,
+   "rows": 236
+  }
+ }
+}
