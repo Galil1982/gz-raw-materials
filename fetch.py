@@ -1,0 +1,268 @@
+"""GZ Raw Materials - data collector (stage 1).
+
+Runs in GitHub Actions. Pulls every series from free sources, validates,
+merges with existing history, writes data/*.csv + data/latest.json and data_report.md.
+A source that fails never deletes existing data; it is reported as failed.
+"""
+from __future__ import annotations
+
+import io
+import json
+import sys
+import time
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+ROOT = Path(__file__).parent
+DATA = ROOT / "data"
+CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+START = pd.Timestamp(CFG["start_date"])
+UA = {"User-Agent": "Mozilla/5.0 (GZ-Raw-Materials data collector)"}
+LB_PER_T = 2204.62262
+
+
+# ---------- helpers ----------
+def retry(fn, tries=3, wait=10):
+    last = None
+    for i in range(tries):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if i < tries - 1:
+                time.sleep(wait * (i + 1))
+    raise last
+
+
+def clean(s: pd.Series) -> pd.Series:
+    s = pd.to_numeric(s, errors="coerce")
+    s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    s = s[(s.index >= START) & s.notna() & (s > 0)]
+    return s
+
+
+# ---------- sources ----------
+_westmetall_cache: dict[str, pd.DataFrame] = {}
+
+
+def parse_westmetall(html: str) -> pd.DataFrame:
+    """Return DataFrame indexed by date with columns cash, 3m (USD/t)."""
+    frames = []
+    for t in pd.read_html(io.StringIO(html)):
+        cols = [str(c).lower() for c in t.columns]
+        date_c = next((c for c in t.columns if "date" in str(c).lower()), t.columns[0])
+        cash_c = next((c for c, l in zip(t.columns, cols) if "cash" in l), None)
+        m3_c = next((c for c, l in zip(t.columns, cols) if "3-month" in l or "3 month" in l), None)
+        if cash_c is None and m3_c is None:
+            continue
+        d = pd.DataFrame({
+            "date": pd.to_datetime(t[date_c].astype(str).str.replace(".", "", regex=False),
+                                   format="%d %B %Y", errors="coerce"),
+            "cash": t[cash_c] if cash_c is not None else None,
+            "3m": t[m3_c] if m3_c is not None else None,
+        })
+        frames.append(d)
+    if not frames:
+        raise ValueError("Westmetall: no price tables found in page (layout changed?)")
+    df = pd.concat(frames).dropna(subset=["date"]).set_index("date")
+    for c in ("cash", "3m"):
+        df[c] = pd.to_numeric(df[c].astype(str).str.replace(",", "", regex=False), errors="coerce")
+    return df
+
+
+def src_westmetall(cfg) -> pd.Series:
+    field = cfg["field"]
+    if field not in _westmetall_cache:
+        url = f"https://www.westmetall.com/en/markdaten.php?action=table&field={field}"
+        html = retry(lambda: requests.get(url, headers=UA, timeout=60).text)
+        _westmetall_cache[field] = parse_westmetall(html)
+    return _westmetall_cache[field][cfg["column"]]
+
+
+def src_yahoo(cfg) -> pd.Series:
+    import yfinance as yf
+
+    def get():
+        df = yf.download(cfg["ticker"], start=CFG["start_date"], progress=False,
+                         auto_adjust=False, threads=False)
+        if df is None or df.empty:
+            raise ValueError(f"Yahoo returned no data for {cfg['ticker']}")
+        close = df["Close"]
+        if isinstance(close, pd.DataFrame):
+            close = close.iloc[:, 0]
+        return close
+    return retry(get)
+
+
+def src_fred(series_id: str) -> pd.Series:
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+    txt = retry(lambda: requests.get(url, headers=UA, timeout=60).text)
+    df = pd.read_csv(io.StringIO(txt))
+    s = pd.Series(pd.to_numeric(df.iloc[:, 1], errors="coerce").values,
+                  index=pd.to_datetime(df.iloc[:, 0]))
+    return s
+
+
+def src_akshare(cfg) -> pd.Series:
+    import akshare as ak
+    end = datetime.now().strftime("%Y%m%d")
+
+    def get():
+        try:
+            df = ak.futures_main_sina(symbol=cfg["symbol"], start_date="20190101", end_date=end)
+        except Exception:  # fallback function
+            df = ak.futures_zh_daily_sina(symbol=cfg["symbol"])
+        if df is None or df.empty:
+            raise ValueError(f"AKShare returned no data for {cfg['symbol']}")
+        date_c = next(c for c in df.columns if str(c) in ("日期", "date"))
+        close_c = next(c for c in df.columns if str(c) in ("收盘价", "close"))
+        return pd.Series(df[close_c].values, index=pd.to_datetime(df[date_c]))
+    return retry(get)
+
+
+SOURCES = {"westmetall": src_westmetall, "yahoo": src_yahoo, "akshare": src_akshare}
+
+
+# ---------- validation ----------
+def validate(s: pd.Series) -> dict:
+    out = {"rows": int(len(s))}
+    if s.empty:
+        return out
+    out["first"] = s.index[0].strftime("%Y-%m-%d")
+    out["last"] = s.index[-1].strftime("%Y-%m-%d")
+    out["last_value"] = float(s.iloc[-1])
+    gaps = s.index.to_series().diff().dt.days
+    big = gaps[gaps > 6]
+    out["gaps_over_6_days"] = [f"{(d - pd.Timedelta(days=int(g))).date()} → {d.date()}" for d, g in big.items()]
+    moves = s.pct_change().abs() * 100
+    jumps = moves[moves > CFG["max_daily_move_pct"]]
+    out["jumps"] = [f"{d.date()}: {m:.1f}%" for d, m in jumps.items()]
+    age = (pd.Timestamp.now().normalize() - s.index[-1]).days
+    out["age_days"] = int(age)
+    out["stale"] = age > CFG["stale_after_days"]
+    out["covers_start"] = s.index[0] <= START + pd.Timedelta(days=10)
+    return out
+
+
+def fred_check(s: pd.Series, fred_id: str) -> str:
+    try:
+        f = clean(src_fred(fred_id))
+        both = pd.concat([s, f], axis=1, join="inner").dropna()
+        if both.empty:
+            return f"FRED {fred_id}: אין תאריכים משותפים"
+        diff = ((both.iloc[:, 0] / both.iloc[:, 1] - 1).abs() * 100)
+        return (f"FRED {fred_id}: {len(both)} תאריכים משותפים, סטייה חציונית {diff.median():.3f}%, "
+                f"מקסימלית {diff.max():.2f}%")
+    except Exception as e:  # noqa: BLE001
+        return f"FRED {fred_id}: בדיקה נכשלה ({e.__class__.__name__}: {e})"
+
+
+# ---------- storage ----------
+def load(sid: str) -> pd.Series:
+    p = DATA / f"{sid}.csv"
+    if not p.exists():
+        return pd.Series(dtype=float)
+    df = pd.read_csv(p, parse_dates=["date"])
+    return pd.Series(df["value"].values, index=df["date"])
+
+
+def save(sid: str, s: pd.Series):
+    old = load(sid)
+    merged = pd.concat([old, s])
+    merged = merged[~merged.index.duplicated(keep="last")].sort_index()
+    pd.DataFrame({"date": merged.index.strftime("%Y-%m-%d"), "value": merged.values.round(6)}) \
+        .to_csv(DATA / f"{sid}.csv", index=False)
+    return merged
+
+
+# ---------- main ----------
+def main() -> int:
+    DATA.mkdir(exist_ok=True)
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    results, meta, series = {}, {}, {}
+
+    for cfg in CFG["series"]:
+        sid = cfg["id"]
+        r = {"name": cfg["name_he"], "unit": cfg["unit"], "source": cfg["source"]}
+        try:
+            s = clean(SOURCES[cfg["source"]](cfg))
+            if s.empty:
+                raise ValueError("no rows after cleaning")
+            s = save(sid, s)
+            r.update(status="OK", **validate(s))
+            if cfg.get("fred_check"):
+                r["reconciliation"] = fred_check(s, cfg["fred_check"])
+        except Exception as e:  # noqa: BLE001
+            s = load(sid)
+            r.update(status="FAILED", error=f"{e.__class__.__name__}: {e}",
+                     trace=traceback.format_exc(limit=3), **validate(s))
+        series[sid] = s
+        results[sid] = r
+
+    for d in CFG["derived"]:
+        sid = d["id"]
+        r = {"name": d["name_he"], "unit": d["unit"], "source": "calculated"}
+        try:
+            if d["formula"] == "inverse":
+                s = 1 / series[d["from"]]
+            elif d["formula"] == "lb_to_t":
+                s = series[d["from"]] * LB_PER_T
+            elif d["formula"] == "brass":
+                a = CFG["brass_alloy"]
+                both = pd.concat([series[d["from"][0]], series[d["from"][1]]], axis=1, join="inner").dropna()
+                s = both.iloc[:, 0] * a["cu"] + both.iloc[:, 1] * a["zn"]
+            s = clean(s)
+            if s.empty:
+                raise ValueError("source series empty")
+            pd.DataFrame({"date": s.index.strftime("%Y-%m-%d"), "value": s.values.round(8)}) \
+                .to_csv(DATA / f"{sid}.csv", index=False)
+            r.update(status="OK", **validate(s))
+        except Exception as e:  # noqa: BLE001
+            r.update(status="FAILED", error=f"{e.__class__.__name__}: {e}")
+        results[sid] = r
+
+    for sid, r in results.items():
+        meta[sid] = {k: r.get(k) for k in ("name", "unit", "source", "status", "first", "last",
+                                           "last_value", "age_days", "stale", "rows")}
+    (DATA / "latest.json").write_text(json.dumps({"updated_at": now, "series": meta},
+                                                 ensure_ascii=False, indent=1), encoding="utf-8")
+    write_report(results, now)
+
+    ok = sum(1 for r in results.values() if r["status"] == "OK")
+    print(f"{ok}/{len(results)} series OK")
+    for sid, r in results.items():
+        print(f"  {r['status']:6} {sid:12} rows={r.get('rows')} last={r.get('last')} {r.get('error', '')}")
+    return 0
+
+
+def write_report(results: dict, now: str):
+    L = [f"# דוח נתונים - GZ Raw Materials", "", f"הרצה: {now}", "",
+         "| מדד | מקור | סטטוס | שורות | מתאריך | עד תאריך | ערך אחרון | מכסה מ-2019 | לא עדכני | קפיצות >15% | פערים >6 ימים |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for sid, r in results.items():
+        L.append("| {n} | {src} | {st} | {rows} | {f} | {l} | {v} | {c} | {stale} | {j} | {g} |".format(
+            n=r["name"], src=r["source"], st="✅" if r["status"] == "OK" else "❌ " + r.get("error", "")[:80],
+            rows=r.get("rows", 0), f=r.get("first", "-"), l=r.get("last", "-"),
+            v=f"{r['last_value']:,.4f}" if r.get("last_value") is not None else "-",
+            c="כן" if r.get("covers_start") else "לא", stale="כן" if r.get("stale") else "לא",
+            j=len(r.get("jumps", [])), g=len(r.get("gaps_over_6_days", []))))
+    L += ["", "## פירוט"]
+    for sid, r in results.items():
+        L.append(f"\n### {r['name']} (`{sid}`)")
+        if r.get("reconciliation"):
+            L.append(f"- השוואה למקור בלתי תלוי: {r['reconciliation']}")
+        for k, title in (("jumps", "קפיצות חריגות"), ("gaps_over_6_days", "פערים בנתונים")):
+            if r.get(k):
+                L.append(f"- {title}: " + "; ".join(r[k][:15]) + (" ..." if len(r[k]) > 15 else ""))
+        if r.get("trace"):
+            L.append("```\n" + r["trace"] + "\n```")
+    (ROOT / "data_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

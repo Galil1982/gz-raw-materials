@@ -1,0 +1,23 @@
+{
+  "start_date": "2019-01-01",
+  "brass_alloy": { "cu": 0.60, "zn": 0.40 },
+  "max_daily_move_pct": 15,
+  "stale_after_days": 4,
+  "series": [
+    { "id": "lme_cu_3m",   "name_he": "נחושת LME 3 חודשים",   "unit": "USD/t",  "source": "westmetall", "field": "LME_Cu_cash", "column": "3m" },
+    { "id": "lme_cu_cash", "name_he": "נחושת LME Cash",       "unit": "USD/t",  "source": "westmetall", "field": "LME_Cu_cash", "column": "cash" },
+    { "id": "lme_zn_3m",   "name_he": "אבץ LME 3 חודשים",     "unit": "USD/t",  "source": "westmetall", "field": "LME_Zn_cash", "column": "3m" },
+    { "id": "lme_zn_cash", "name_he": "אבץ LME Cash",         "unit": "USD/t",  "source": "westmetall", "field": "LME_Zn_cash", "column": "cash" },
+    { "id": "comex_hg",    "name_he": "נחושת COMEX",          "unit": "USD/lb", "source": "yahoo", "ticker": "HG=F" },
+    { "id": "dce_pp",      "name_he": "פוליפרופילן DCE",       "unit": "CNY/t",  "source": "akshare", "symbol": "PP0" },
+    { "id": "usd_cny",     "name_he": "דולר-יואן (יואן לדולר)", "unit": "CNY per USD", "source": "yahoo", "ticker": "CNY=X", "fred_check": "DEXCHUS" },
+    { "id": "usd_twd",     "name_he": "דולר-טאיוואני (TWD לדולר)", "unit": "TWD per USD", "source": "yahoo", "ticker": "TWD=X", "fred_check": "DEXTAUS" },
+    { "id": "jintian",     "name_he": "מניית Ningbo Jintian (משלים)", "unit": "CNY/share", "source": "yahoo", "ticker": "601609.SS" }
+  ],
+  "derived": [
+    { "id": "cny_usd",   "name_he": "יואן מול דולר (CNY/USD)", "unit": "USD per CNY", "formula": "inverse", "from": "usd_cny" },
+    { "id": "twd_usd",   "name_he": "טאיוואני מול דולר (TWD/USD)", "unit": "USD per TWD", "formula": "inverse", "from": "usd_twd" },
+    { "id": "comex_hg_t","name_he": "נחושת COMEX בטון", "unit": "USD/t", "formula": "lb_to_t", "from": "comex_hg" },
+    { "id": "brass_idx", "name_he": "מדד פליז מחושב (הערכה)", "unit": "USD/t", "formula": "brass", "from": ["lme_cu_3m", "lme_zn_3m"] }
+  ]
+}
