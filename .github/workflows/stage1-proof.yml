@@ -1,0 +1,28 @@
+name: Stage 1 candidate proof
+on:
+  push:
+    branches: [stage1-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy requests lxml
+      - name: Offline tests
+        run: python -m unittest -v test_stage1_candidate
+      - name: Fetch authorized data and report blocked sources
+        run: python stage1_candidate.py
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage1-candidate-report
+          path: stage1_candidate_report.md
+          if-no-files-found: warn
