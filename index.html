@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GZ חומרי גלם</title>
+<meta name="theme-color" content="#0f3460">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GZ חומרי גלם">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<link rel="icon" href="app/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">GZ <span>חומרי גלם</span></div>
+  <div id="updated" class="updated">טוען נתונים…</div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="overview" class="active">מחירים</button>
+  <button data-view="compare">השוואה</button>
+  <button data-view="supplier">בדיקת ספק</button>
+</nav>
+
+<main>
+  <!-- ===== 1. Overview ===== -->
+  <section id="view-overview" class="view active">
+    <div class="ranges" id="ov-ranges"></div>
+    <div class="custom-range hidden" id="ov-custom">
+      <label>מתאריך <input type="date" id="ov-from"></label>
+      <label>עד תאריך <input type="date" id="ov-to"></label>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="panel" id="detail">
+      <div class="panel-head">
+        <h2 id="detail-title"></h2>
+        <div id="detail-sub" class="muted"></div>
+      </div>
+      <div id="detail-chart" class="chart"></div>
+      <div id="detail-stats" class="stats"></div>
+    </div>
+  </section>
+
+  <!-- ===== 2. Compare ===== -->
+  <section id="view-compare" class="view">
+    <div class="panel">
+      <div class="muted small">בחר מדדים להשוואה. כל מדד מוצג כמדד בסיס 100 בתחילת התקופה, כך שאפשר להשוות שינוי באחוזים בין מדדים ביחידות שונות.</div>
+      <div class="chips" id="cmp-select"></div>
+      <div class="ranges" id="cmp-ranges"></div>
+      <div class="custom-range hidden" id="cmp-custom">
+        <label>מתאריך <input type="date" id="cmp-from"></label>
+        <label>עד תאריך <input type="date" id="cmp-to"></label>
+      </div>
+    </div>
+    <div class="panel">
+      <div id="cmp-chart" class="chart tall"></div>
+    </div>
+    <div class="panel">
+      <table class="tbl" id="cmp-table"></table>
+    </div>
+  </section>
+
+  <!-- ===== 3. Supplier claim ===== -->
+  <section id="view-supplier" class="view">
+    <div class="panel">
+      <h2>בדיקת דרישת ספק להעלאת מחיר</h2>
+      <div class="muted small">הזן את מבנה העלות של המוצר אצל הספק. החישוב מתבצע בדולר. מדדים ביואן מומרים לדולר לפי שער CNY/USD של כל תאריך. מה שתזין נשמר רק במכשיר הזה.</div>
+      <div class="form-grid">
+        <label>מועד המחיר הקודם (בסיס)<input type="date" id="sp-base"></label>
+        <label>מועד הבדיקה<input type="date" id="sp-now"></label>
+        <label>העלאה שהספק דורש (%)<input type="number" id="sp-demand" step="0.1" placeholder="לדוגמה 8"></label>
+        <label>מחיר נוכחי ליחידה (אופציונלי)<input type="number" id="sp-price" step="0.01" placeholder="לדוגמה 12.50"></label>
+      </div>
+      <h3>רכיבי העלות</h3>
+      <table class="tbl" id="sp-rows"></table>
+      <div class="row-actions">
+        <button class="btn ghost" id="sp-add">+ הוסף רכיב</button>
+        <button class="btn ghost" id="sp-reset">איפוס</button>
+      </div>
+    </div>
+    <div class="panel verdict" id="sp-result"></div>
+  </section>
+</main>
+
+<footer class="foot muted small">
+  מקורות: Westmetall (LME), Yahoo Finance, AKShare/Sina (DCE). מחירי סגירה יומיים, לא זמן אמת. אין לראות בנתונים ייעוץ.
+</footer>
+
+<script src="app/vendor/echarts.min.js"></script>
+<script src="app/app.js"></script>
+</body>
+</html>
