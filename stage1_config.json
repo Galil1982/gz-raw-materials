@@ -1,0 +1,123 @@
+{
+  "start_date": "2019-01-01",
+  "max_daily_move_pct": 15,
+  "stale_after_days": 4,
+  "series": [
+    {
+      "id": "lme_cu_cash",
+      "name_he": "נחושת LME cash",
+      "symbol": "cu_cash",
+      "unit": "USD/t",
+      "source": "westmetall",
+      "field": "LME_Cu_cash",
+      "column": "cash"
+    },
+    {
+      "id": "lme_cu_3m",
+      "name_he": "נחושת LME 3m",
+      "symbol": "MCU3",
+      "unit": "USD/t",
+      "source": "westmetall",
+      "field": "LME_Cu_cash",
+      "column": "3m"
+    },
+    {
+      "id": "lme_zn_cash",
+      "name_he": "אבץ LME cash",
+      "symbol": "zn_cash",
+      "unit": "USD/t",
+      "source": "westmetall",
+      "field": "LME_Zn_cash",
+      "column": "cash"
+    },
+    {
+      "id": "lme_zn_3m",
+      "name_he": "אבץ LME 3m",
+      "symbol": "zn_3m",
+      "unit": "USD/t",
+      "source": "westmetall",
+      "field": "LME_Zn_cash",
+      "column": "3m"
+    },
+    {
+      "id": "comex_hg",
+      "name_he": "נחושת COMEX",
+      "symbol": "HG=F",
+      "unit": "USD/lb",
+      "source": "yahoo",
+      "ticker": "HG=F"
+    },
+    {
+      "id": "dce_pp",
+      "name_he": "פוליפרופילן DCE",
+      "symbol": "PP0",
+      "unit": "CNY/t",
+      "source": "akshare",
+      "symbol_src": "PP0"
+    },
+    {
+      "id": "usd_cny",
+      "name_he": "יואן לדולר",
+      "symbol": "USD/CNY",
+      "unit": "CNY per USD",
+      "source": "fx",
+      "fred_id": "DEXCHUS",
+      "ticker": "CNY=X",
+      "internal": true,
+      "check": "ecb:CNY"
+    },
+    {
+      "id": "usd_twd",
+      "name_he": "טאיוואני לדולר",
+      "symbol": "USD/TWD",
+      "unit": "TWD per USD",
+      "source": "fx",
+      "fred_id": "DEXTAUS",
+      "ticker": "TWD=X",
+      "internal": true
+    },
+    {
+      "id": "jintian",
+      "name_he": "Ningbo Jintian - משלים",
+      "symbol": "601609.SS",
+      "unit": "CNY/share",
+      "source": "yahoo",
+      "ticker": "601609.SS"
+    }
+  ],
+  "derived": [
+    {
+      "id": "cny_usd",
+      "name_he": "יואן מול דולר",
+      "symbol": "CNY/USD",
+      "unit": "USD per CNY",
+      "formula": "inverse",
+      "from": "usd_cny"
+    },
+    {
+      "id": "twd_usd",
+      "name_he": "טאיוואני מול דולר",
+      "symbol": "TWD/USD",
+      "unit": "USD per TWD",
+      "formula": "inverse",
+      "from": "usd_twd"
+    },
+    {
+      "id": "comex_hg_t",
+      "name_he": "נחושת COMEX לטון",
+      "unit": "USD/t",
+      "formula": "lb_to_t",
+      "from": "comex_hg"
+    },
+    {
+      "id": "brass_idx",
+      "name_he": "פליז 60/40 - הערכה ללא פרמיה ועיבוד",
+      "unit": "USD/t",
+      "formula": "brass",
+      "from": [
+        "lme_cu_cash",
+        "lme_zn_cash"
+      ]
+    }
+  ]
+}
