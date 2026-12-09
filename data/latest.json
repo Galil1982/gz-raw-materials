@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09 07:00 UTC",
+ "updated_at": "2026-12-09 20:38 UTC",
  "series": {
   "lme_cu_3m": {
    "name": "נחושת LME 3 חודשים",
@@ -23,11 +23,11 @@
    "source": "akshare",
    "status": "OK",
    "first": "2019-01-02",
-   "last": "2026-12-08",
-   "last_value": 9198.0,
-   "age_days": 1,
+   "last": "2026-12-09",
+   "last_value": 9156.0,
+   "age_days": 0,
    "stale": false,
-   "rows": 1923
+   "rows": 1924
   },
   "comex_hg": {
    "name": "נחושת COMEX",
@@ -38,7 +38,7 @@
    "status": "OK",
    "first": "2019-01-02",
    "last": "2026-12-09",
-   "last_value": 5.598999977111816,
+   "last_value": 5.61299991607666,
    "age_days": 0,
    "stale": false,
    "rows": 1999
@@ -52,7 +52,7 @@
    "status": "OK",
    "first": "2019-01-01",
    "last": "2026-12-09",
-   "last_value": 6.6757001876831055,
+   "last_value": 6.673399925231934,
    "age_days": 0,
    "stale": false,
    "rows": 2065
@@ -66,7 +66,7 @@
    "status": "OK",
    "first": "2019-01-01",
    "last": "2026-12-09",
-   "last_value": 33.01900100708008,
+   "last_value": 33.051998138427734,
    "age_days": 0,
    "stale": false,
    "rows": 2066
@@ -94,7 +94,7 @@
    "status": "OK",
    "first": "2020-04-22",
    "last": "2026-12-09",
-   "last_value": 9.079999923706055,
+   "last_value": 9.08,
    "age_days": 0,
    "stale": false,
    "rows": 1609
@@ -108,7 +108,7 @@
    "status": "OK",
    "first": "2019-01-01",
    "last": "2026-12-09",
-   "last_value": 0.1497970208196339,
+   "last_value": 0.14984865453949922,
    "age_days": 0,
    "stale": false,
    "rows": 2065
@@ -122,7 +122,7 @@
    "status": "OK",
    "first": "2019-01-01",
    "last": "2026-12-09",
-   "last_value": 0.03028559221963062,
+   "last_value": 0.030255356901928272,
    "age_days": 0,
    "stale": false,
    "rows": 2066
