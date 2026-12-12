@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11 20:41 UTC",
+ "updated_at": "2026-12-12 06:46 UTC",
  "series": {
   "lme_cu_3m": {
    "name": "נחושת LME 3 חודשים",
@@ -9,11 +9,11 @@
    "source": "westmetall",
    "status": "OK",
    "first": "2019-01-02",
-   "last": "2026-12-10",
-   "last_value": 12291.0,
+   "last": "2026-12-11",
+   "last_value": 12055.5,
    "age_days": 1,
    "stale": false,
-   "rows": 2009
+   "rows": 2010
   },
   "dce_pp": {
    "name": "פוליפרופילן DCE",
@@ -25,7 +25,7 @@
    "first": "2019-01-02",
    "last": "2026-12-11",
    "last_value": 9251.0,
-   "age_days": 0,
+   "age_days": 1,
    "stale": false,
    "rows": 1926
   },
@@ -38,8 +38,8 @@
    "status": "OK",
    "first": "2019-01-02",
    "last": "2026-12-11",
-   "last_value": 5.475500106811523,
-   "age_days": 0,
+   "last_value": 5.388999938964844,
+   "age_days": 1,
    "stale": false,
    "rows": 2001
   },
@@ -51,11 +51,11 @@
    "source": "yahoo",
    "status": "OK",
    "first": "2019-01-01",
-   "last": "2026-12-11",
-   "last_value": 6.680300235748291,
+   "last": "2026-12-12",
+   "last_value": 6.676199913024902,
    "age_days": 0,
    "stale": false,
-   "rows": 2067
+   "rows": 2068
   },
   "usd_twd": {
    "name": "טאיוואני לדולר (חישוב ביניים)",
@@ -66,8 +66,8 @@
    "status": "OK",
    "first": "2019-01-01",
    "last": "2026-12-11",
-   "last_value": 33.053001403808594,
-   "age_days": 0,
+   "last_value": 33.036598205566406,
+   "age_days": 1,
    "stale": false,
    "rows": 2068
   },
@@ -81,7 +81,7 @@
    "first": "2019-01-04",
    "last": "2026-12-11",
    "last_value": 628.0,
-   "age_days": 0,
+   "age_days": 1,
    "stale": false,
    "rows": 1935
   },
@@ -94,8 +94,8 @@
    "status": "OK",
    "first": "2020-04-22",
    "last": "2026-12-11",
-   "last_value": 9.0,
-   "age_days": 0,
+   "last_value": 9.0600004196167,
+   "age_days": 1,
    "stale": false,
    "rows": 1611
   },
@@ -107,11 +107,11 @@
    "source": "calculated",
    "status": "OK",
    "first": "2019-01-01",
-   "last": "2026-12-11",
-   "last_value": 0.14969387074082388,
+   "last": "2026-12-12",
+   "last_value": 0.14978580824835017,
    "age_days": 0,
    "stale": false,
-   "rows": 2067
+   "rows": 2068
   },
   "twd_usd": {
    "name": "TWD/USD",
@@ -122,8 +122,8 @@
    "status": "OK",
    "first": "2019-01-01",
    "last": "2026-12-11",
-   "last_value": 0.03025443855409673,
-   "age_days": 0,
+   "last_value": 0.030269460365671304,
+   "age_days": 1,
    "stale": false,
    "rows": 2068
   }
