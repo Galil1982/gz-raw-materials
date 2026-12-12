@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12 06:46 UTC",
+ "updated_at": "2026-12-12 20:37 UTC",
  "series": {
   "lme_cu_3m": {
    "name": "נחושת LME 3 חודשים",
@@ -52,7 +52,7 @@
    "status": "OK",
    "first": "2019-01-01",
    "last": "2026-12-12",
-   "last_value": 6.676199913024902,
+   "last_value": 6.672299861907959,
    "age_days": 0,
    "stale": false,
    "rows": 2068
@@ -108,7 +108,7 @@
    "status": "OK",
    "first": "2019-01-01",
    "last": "2026-12-12",
-   "last_value": 0.14978580824835017,
+   "last_value": 0.14987336011515043,
    "age_days": 0,
    "stale": false,
    "rows": 2068
