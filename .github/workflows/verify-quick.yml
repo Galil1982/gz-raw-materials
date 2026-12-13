@@ -1,52 +1,82 @@
-name: Check public daily exchange rates against the monthly history
+name: Check supplier comparisons, data sources and privacy
 on:
   push:
     branches: [verify-quick-20261213]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  rates:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify and export ECB reference rates
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit tests, release contracts and formulas
         run: |
-          python -m pip install -q lxml requests openpyxl xlrd python-dateutil
-          python -m unittest discover -s tests -p 'test_labor*.py' -v
-          python -u labor_data.py --quick-fx-only --strict
-          python - <<'PY'
-          import csv,json,math,collections,statistics
-          from pathlib import Path
-          fx=json.loads(Path('data/quick_fx.json').read_text())
-          assert fx['version']==1 and fx['status']=='ok' and fx['source']=='ECB'
-          rows=list(csv.DictReader(open('data/quick_fx.csv')))
-          assert len(rows)==sum(len(r) for r in fx['rates'].values())
-          monthly=json.loads(Path('data/labor.json').read_text())['fx']
-          assert set(fx['rates'])==set(monthly)
-          count=0
-          for code,values in fx['rates'].items():
-              bymonth=collections.defaultdict(list)
-              for day,v in values:
-                  bymonth[day[:7]].append(v)
-              print('PASS ECB',code,len(values),values[0][0],values[-1][0])
-              for r in monthly[code]:
-                  seq=bymonth[r['period']]
-                  assert len(seq)==r['days'] and math.isclose(statistics.mean(seq),r['value'],rel_tol=1e-12),(code,r['period'])
-                  count+=1
-          print("PASS daily rates",len(rows),"monthly checks",count)
+          python -m pip install -q -r requirements.txt playwright
+          python -m unittest discover -s tests -v
+          for x in app/*.js sw.js; do node --check "$x"; done
+          node --test tests/*.test.cjs
+      - name: Verify public quick comparison and labor in Chrome and WebKit
+        run: |
+          python -m playwright install --with-deps webkit > /dev/null
+          python tests/browser_quick.py --webkit
+          python tests/browser_labor.py --webkit
+  private:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Verify original market and private comparisons with ephemeral credentials
+        run: |
+          python -m pip install -q -r requirements.txt playwright
+          python -u publish_data.py --browser
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Capture public comparison for layout review
+        run: |
+          python -m pip install -q playwright pillow
+          PYTHONPATH=tests python - <<'PY'
+          from browser_labor import site
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from io import BytesIO
+          from base64 import b64encode
+          with site(False) as url,sync_playwright() as pw:
+              browser=pw.chromium.launch(channel="chrome",headless=True)
+              for w,h in ((390,850),(1320,930)):
+                  ctx=browser.new_context(viewport={'width':w,'height':h},service_workers='block')
+                  page=ctx.new_page()
+                  page.set_default_timeout(6000)
+                  page.on("pageerror",lambda e:print("js failure",e))
+                  page.goto(url+"#supplier",wait_until="networkidle")
+                  print("PUBLIC TEXT",page.locator("body").inner_text()[:550])
+                  im=Image.open(BytesIO(page.screenshot()))
+                  if w>1000: im.thumbnail((1000,840))
+                  output=BytesIO()
+                  im.save(output,format="WEBP",quality=77)
+                  data=b64encode(output.getvalue()).decode()
+                  for i in range(0,len(data),2400):
+                      print(f"PIC{w} "+data[i:i+2400])
+                  ctx.close()
+              browser.close()
           PY
-      - name: Stage checked public exchange rates
-        if: github.ref == 'refs/heads/verify-quick-20261213'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh auth setup-git
-          git config user.name 'gz-data-bot'
-          git config user.email 'gz-data-bot@users.noreply.github.com'
-          git add data/quick_fx.json data/quick_fx.csv
-          git diff --cached --quiet && exit 0
-          git commit -m "Validate ECB daily rates for supplier comparisons in run $GITHUB_RUN_ID"
-          git push origin "HEAD:$GITHUB_REF"

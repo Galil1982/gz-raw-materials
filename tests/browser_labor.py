@@ -121,6 +121,7 @@ def exercise(context, base):
     loc('#home-tiles [data-id="cny_usd"]').wait_for()
     assert not loc('#home-tiles [data-id="lme_cu_3m"]').count()
     loc('#tabs [data-view="supplier"]').click()
+    loc("#qc-advanced").click()
     toggle.wait_for()
     assert panel.is_hidden()
     remove.first.wait_for()
