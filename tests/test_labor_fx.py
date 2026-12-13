@@ -1,8 +1,14 @@
 """Synthetic quotes. Dates exercise the TARGET calendar, not observed prices."""
 from datetime import date
 from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import csv
+import json
 import unittest
 from zipfile import ZipFile
+import labor_data as ld
 import labor_fx as fx
 
 
@@ -23,6 +29,63 @@ def archive(end=date(2019, 3, 1), edit=lambda s:s, filename="eurofxref-hist.csv"
 
 
 class Tests(unittest.TestCase):
+    def test_daily_includes_partial_month_and_published_today(self):
+        today=date(2019,2,28)
+        morning=fx.parse_daily(archive(end=today),today,ld.FX)
+        evening=fx.parse_daily(archive(),today,ld.FX)
+        self.assertEqual(set(evening),set(ld.FX))
+        self.assertEqual(morning["ILS"][-1],["2019-02-27",0.3])
+        self.assertEqual(evening["ILS"][-1],["2019-02-28",0.3])
+        self.assertEqual(evening["ILS"][0],["2019-01-02",0.5])
+        self.assertEqual(evening["EUR"][0],["2019-01-02",1.0])
+        self.assertEqual(evening["EUR"][1],["2019-01-03",1.2])
+        self.assertEqual(evening["PLN"][0],["2019-01-02",0.25])
+        self.assertEqual(len(evening["EUR"]),42)
+
+    def test_daily_rejects_stale_duplicate_future_and_holiday(self):
+        today=date(2019,2,28)
+        for blob in (archive(end=date(2019,2,27)),
+                     archive(end=date(2019,3,2)),
+                     archive(edit=lambda s:s.replace("2019-02-26","2019-02-25")),
+                     archive(edit=lambda s:s.replace("2019-02-26","2019-02-24")),
+                     archive(edit=lambda s:s.replace("2019-02-26,4.00","2019-02-26,0")),
+                     archive(edit=lambda s:s.replace("2019-02-26,4.00","2019-02-26,N/A"))):
+            with self.assertRaises(ValueError):
+                fx.parse_daily(blob,today,ld.FX)
+
+    def test_daily_excludes_superseded_currencies(self):
+        until=date(2026,2,1)
+        data=fx.parse_daily(archive(until),until,ld.FX)
+        self.assertEqual(data["HRK"][-1][0],"2022-12-30")
+        self.assertEqual(data["BGN"][-1][0],"2025-12-31")
+        self.assertEqual(data["EUR"][-1][0],"2026-01-30")
+
+    @patch("builtins.print")
+    def test_daily_exports_and_failure(self, _log):
+        today=date(2019,2,28)
+        with TemporaryDirectory() as root:
+            root=Path(root)
+            ld.publish_quick_fx(root,True,archive,today)
+            path=root/"data"/"quick_fx.json"
+            sheet=root/"data"/"quick_fx.csv"
+            self.assertEqual(set((root/"data").iterdir()),{path,sheet})
+            doc=json.loads(path.read_text())
+            self.assertEqual(doc["source"],"ECB")
+            self.assertEqual(doc["checked"],"2019-02-28")
+            self.assertEqual(doc["status"],"ok")
+            with sheet.open() as stream:
+                rows=[[r["currency"],r["date"],float(r["usd_per_unit"])] for r in csv.DictReader(stream)]
+            self.assertEqual(rows,[[k,*row] for k in ld.FX for row in doc["rates"][k]])
+            with self.assertRaises(ValueError):
+                ld.publish_quick_fx(root,True,lambda:archive(today),today)
+            self.assertEqual(json.loads(path.read_text()),doc)
+            ld.publish_quick_fx(root,False,lambda:b"invalid",today)
+            doc=json.loads(path.read_text())
+            self.assertEqual(doc["status"],"unavailable")
+            self.assertEqual(doc["last_success"],"2019-02-28")
+            self.assertEqual(rows,[[k,*row] for k in ld.FX for row in doc["rates"][k]])
+            self.assertEqual(len(sheet.read_text().splitlines()),1+len(rows))
+
     def test_cross_daily_then_mean_and_month_not_finished(self):
         rates = fx.parse_archive(archive(),date(2019,2,28))
         row, = rates["ILS"]
