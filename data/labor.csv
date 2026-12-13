@@ -1,0 +1,132 @@
+id,period,value,unit,status,asof,source
+cn,2019,52858.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html
+cn,2020,57910.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html
+cn,2021,63946.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html
+cn,2022,67352.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html
+cn,2023,71762.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html
+cn,2024,71467.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html
+cn,2025,76055.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html
+east,2019,59471.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html
+east,2020,63601.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html
+east,2021,69706.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html
+east,2022,72965.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html
+east,2023,76017.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html
+east,2024,77585.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html
+east,2025,80149.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html
+west,2019,46777.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html
+west,2020,50510.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html
+west,2021,54278.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html
+west,2022,55781.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html
+west,2023,59037.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html
+west,2024,60047.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html
+west,2025,60923.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html
+central,2019,43927.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html
+central,2020,48861.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html
+central,2021,52698.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html
+central,2022,53477.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html
+central,2023,56496.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html
+central,2024,57363.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html
+central,2025,58627.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html
+northeast,2019,39861.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html
+northeast,2020,43928.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html
+northeast,2021,48106.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html
+northeast,2022,49895.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html
+northeast,2023,51622.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html
+northeast,2024,53058.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html
+northeast,2025,54430.0,CNY/year,ok,2026-12-13,https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html
+zj,2023,72552.0,CNY/year,ok,2026-12-13,https://www.148hz.com/laodongrenshi/13180.html
+zj,2024,75464.0,CNY/year,ok,2026-12-13,https://www.dblive.org/Other/tjj/art/2025/6/11/art_1229129205_5528012.html
+zj,2025,80199.0,CNY/year,ok,2026-12-13,https://zc.51shebao.com/detail/841260
+tw,2019-01,198.6,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2019-02,157.06,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2019-03,97.25,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2019-04,99.29,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2019-05,105.51,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2019-06,105.26,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2019-07,125.1,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2019-08,106.27,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2019-09,106.33,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2019-10,95.44,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2019-11,100.3,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2019-12,101.4,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-01,219.3,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-02,113.42,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-03,90.19,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-04,96.74,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-05,101.31,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-06,100.05,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-07,114.04,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-08,98.37,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-09,93.1,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-10,90.07,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-11,92.77,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2020-12,90.38,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-01,130.24,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-02,172.14,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-03,79.48,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-04,87.99,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-05,89.9,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-06,87.46,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-07,109.42,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-08,98.1,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-09,92.2,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-10,90.71,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-11,88.17,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2021-12,91.35,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-01,177.0,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-02,102.94,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-03,81.55,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-04,89.88,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-05,96.88,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-06,92.77,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-07,123.78,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-08,107.97,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-09,101.0,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-10,97.59,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-11,103.86,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2022-12,108.86,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-01,232.44,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-02,120.85,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-03,97.64,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-04,113.8,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-05,113.37,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-06,112.57,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-07,139.93,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-08,112.32,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-09,106.93,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-10,96.1,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-11,100.06,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2023-12,110.36,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-01,152.8,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-02,182.01,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-03,93.71,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-04,101.33,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-05,99.87,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-06,100.71,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-07,131.0,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-08,107.23,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-09,99.24,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-10,90.9,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-11,99.57,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2024-12,96.76,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-01,195.87,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-02,112.46,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-03,84.06,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-04,82.97,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-05,88.5,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-06,82.64,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-07,120.9,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-08,97.56,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-09,85.75,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-10,84.44,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-11,89.46,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2025-12,80.22,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2026-01,101.46,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2026-02,164.55,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2026-03,68.69,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2026-04,74.75,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2026-05,81.88,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2026-06,73.74,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2026-07,111.18,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2026-08,89.77,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099
+tw,2026-09,77.52,index 2021=100,ok,2026-12-13,https://data.gov.tw/dataset/6099

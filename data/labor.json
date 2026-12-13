@@ -1,0 +1,724 @@
+{
+ "version": 1,
+ "checked": "2026-12-13",
+ "series": {
+  "cn": {
+   "label": "NBS",
+   "unit": "CNY/year",
+   "kind": "manufacturing",
+   "asof": "2026-12-13",
+   "status": "ok",
+   "rows": [
+    {
+     "period": "2019",
+     "value": 52858.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html"
+    },
+    {
+     "period": "2020",
+     "value": 57910.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html"
+    },
+    {
+     "period": "2021",
+     "value": 63946.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html"
+    },
+    {
+     "period": "2022",
+     "value": 67352.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html"
+    },
+    {
+     "period": "2023",
+     "value": 71762.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html"
+    },
+    {
+     "period": "2024",
+     "value": 71467.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    },
+    {
+     "period": "2025",
+     "value": 76055.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    }
+   ]
+  },
+  "east": {
+   "label": "NBS",
+   "unit": "CNY/year",
+   "kind": "all_private",
+   "asof": "2026-12-13",
+   "status": "ok",
+   "rows": [
+    {
+     "period": "2019",
+     "value": 59471.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html"
+    },
+    {
+     "period": "2020",
+     "value": 63601.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html"
+    },
+    {
+     "period": "2021",
+     "value": 69706.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html"
+    },
+    {
+     "period": "2022",
+     "value": 72965.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html"
+    },
+    {
+     "period": "2023",
+     "value": 76017.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html"
+    },
+    {
+     "period": "2024",
+     "value": 77585.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    },
+    {
+     "period": "2025",
+     "value": 80149.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    }
+   ]
+  },
+  "west": {
+   "label": "NBS",
+   "unit": "CNY/year",
+   "kind": "all_private",
+   "asof": "2026-12-13",
+   "status": "ok",
+   "rows": [
+    {
+     "period": "2019",
+     "value": 46777.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html"
+    },
+    {
+     "period": "2020",
+     "value": 50510.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html"
+    },
+    {
+     "period": "2021",
+     "value": 54278.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html"
+    },
+    {
+     "period": "2022",
+     "value": 55781.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html"
+    },
+    {
+     "period": "2023",
+     "value": 59037.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html"
+    },
+    {
+     "period": "2024",
+     "value": 60047.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    },
+    {
+     "period": "2025",
+     "value": 60923.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    }
+   ]
+  },
+  "central": {
+   "label": "NBS",
+   "unit": "CNY/year",
+   "kind": "all_private",
+   "asof": "2026-12-13",
+   "status": "ok",
+   "rows": [
+    {
+     "period": "2019",
+     "value": 43927.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html"
+    },
+    {
+     "period": "2020",
+     "value": 48861.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html"
+    },
+    {
+     "period": "2021",
+     "value": 52698.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html"
+    },
+    {
+     "period": "2022",
+     "value": 53477.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html"
+    },
+    {
+     "period": "2023",
+     "value": 56496.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html"
+    },
+    {
+     "period": "2024",
+     "value": 57363.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    },
+    {
+     "period": "2025",
+     "value": 58627.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    }
+   ]
+  },
+  "northeast": {
+   "label": "NBS",
+   "unit": "CNY/year",
+   "kind": "all_private",
+   "asof": "2026-12-13",
+   "status": "ok",
+   "rows": [
+    {
+     "period": "2019",
+     "value": 39861.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html"
+    },
+    {
+     "period": "2020",
+     "value": 43928.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901109.html"
+    },
+    {
+     "period": "2021",
+     "value": 48106.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html"
+    },
+    {
+     "period": "2022",
+     "value": 49895.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202305/t20230509_1939286.html"
+    },
+    {
+     "period": "2023",
+     "value": 51622.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html"
+    },
+    {
+     "period": "2024",
+     "value": 53058.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    },
+    {
+     "period": "2025",
+     "value": 54430.0,
+     "source": "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    }
+   ]
+  },
+  "zj": {
+   "label": "Zhejiang Statistics",
+   "unit": "CNY/year",
+   "kind": "manufacturing",
+   "asof": "2026-12-13",
+   "status": "ok",
+   "rows": [
+    {
+     "period": "2023",
+     "value": 72552.0,
+     "source": "https://www.148hz.com/laodongrenshi/13180.html"
+    },
+    {
+     "period": "2024",
+     "value": 75464.0,
+     "source": "https://www.dblive.org/Other/tjj/art/2025/6/11/art_1229129205_5528012.html"
+    },
+    {
+     "period": "2025",
+     "value": 80199.0,
+     "source": "https://zc.51shebao.com/detail/841260"
+    }
+   ]
+  },
+  "tw": {
+   "label": "NDC",
+   "unit": "index 2021=100",
+   "kind": "unit_cost",
+   "asof": "2026-12-13",
+   "status": "ok",
+   "rows": [
+    {
+     "period": "2019-01",
+     "value": 198.6,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2019-02",
+     "value": 157.06,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2019-03",
+     "value": 97.25,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2019-04",
+     "value": 99.29,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2019-05",
+     "value": 105.51,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2019-06",
+     "value": 105.26,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2019-07",
+     "value": 125.1,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2019-08",
+     "value": 106.27,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2019-09",
+     "value": 106.33,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2019-10",
+     "value": 95.44,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2019-11",
+     "value": 100.3,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2019-12",
+     "value": 101.4,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-01",
+     "value": 219.3,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-02",
+     "value": 113.42,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-03",
+     "value": 90.19,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-04",
+     "value": 96.74,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-05",
+     "value": 101.31,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-06",
+     "value": 100.05,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-07",
+     "value": 114.04,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-08",
+     "value": 98.37,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-09",
+     "value": 93.1,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-10",
+     "value": 90.07,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-11",
+     "value": 92.77,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2020-12",
+     "value": 90.38,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-01",
+     "value": 130.24,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-02",
+     "value": 172.14,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-03",
+     "value": 79.48,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-04",
+     "value": 87.99,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-05",
+     "value": 89.9,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-06",
+     "value": 87.46,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-07",
+     "value": 109.42,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-08",
+     "value": 98.1,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-09",
+     "value": 92.2,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-10",
+     "value": 90.71,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-11",
+     "value": 88.17,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2021-12",
+     "value": 91.35,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-01",
+     "value": 177.0,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-02",
+     "value": 102.94,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-03",
+     "value": 81.55,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-04",
+     "value": 89.88,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-05",
+     "value": 96.88,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-06",
+     "value": 92.77,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-07",
+     "value": 123.78,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-08",
+     "value": 107.97,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-09",
+     "value": 101.0,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-10",
+     "value": 97.59,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-11",
+     "value": 103.86,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2022-12",
+     "value": 108.86,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-01",
+     "value": 232.44,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-02",
+     "value": 120.85,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-03",
+     "value": 97.64,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-04",
+     "value": 113.8,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-05",
+     "value": 113.37,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-06",
+     "value": 112.57,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-07",
+     "value": 139.93,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-08",
+     "value": 112.32,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-09",
+     "value": 106.93,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-10",
+     "value": 96.1,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-11",
+     "value": 100.06,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2023-12",
+     "value": 110.36,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-01",
+     "value": 152.8,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-02",
+     "value": 182.01,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-03",
+     "value": 93.71,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-04",
+     "value": 101.33,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-05",
+     "value": 99.87,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-06",
+     "value": 100.71,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-07",
+     "value": 131.0,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-08",
+     "value": 107.23,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-09",
+     "value": 99.24,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-10",
+     "value": 90.9,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-11",
+     "value": 99.57,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2024-12",
+     "value": 96.76,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-01",
+     "value": 195.87,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-02",
+     "value": 112.46,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-03",
+     "value": 84.06,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-04",
+     "value": 82.97,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-05",
+     "value": 88.5,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-06",
+     "value": 82.64,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-07",
+     "value": 120.9,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-08",
+     "value": 97.56,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-09",
+     "value": 85.75,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-10",
+     "value": 84.44,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-11",
+     "value": 89.46,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2025-12",
+     "value": 80.22,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2026-01",
+     "value": 101.46,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2026-02",
+     "value": 164.55,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2026-03",
+     "value": 68.69,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2026-04",
+     "value": 74.75,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2026-05",
+     "value": 81.88,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2026-06",
+     "value": 73.74,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2026-07",
+     "value": 111.18,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2026-08",
+     "value": 89.77,
+     "source": "https://data.gov.tw/dataset/6099"
+    },
+    {
+     "period": "2026-09",
+     "value": 77.52,
+     "source": "https://data.gov.tw/dataset/6099"
+    }
+   ]
+  }
+ }
+}
