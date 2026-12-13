@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13 10:18 UTC",
+ "updated_at": "2026-12-13 20:26 UTC",
  "series": {
   "lme_cu_cash": {
    "name": "נחושת LME cash",
@@ -13,7 +13,7 @@
    "last_source": "Westmetall LME_Cu_cash cash",
    "status": "OK",
    "private": true,
-   "sha256": "022da95505a461a4d1c1c75402a61e0bc225db9abd84fc580aaf5b3b1933c3d0"
+   "sha256": "798e43de287832c49b70b1abd2bff8664f8e7c8dfe98eaf609aea0924c931a7b"
   },
   "lme_cu_3m": {
    "name": "נחושת LME 3m",
@@ -27,7 +27,7 @@
    "last_source": "Westmetall LME_Cu_cash 3m",
    "status": "OK",
    "private": true,
-   "sha256": "1078ed360d928a8e89b7db1fc4be7c2efac9900eca10bca5374320a5bd67a11d"
+   "sha256": "25efd0debd670f3176a826786d0dfc49f9e3468c02e4f8a34626678f9f5b4789"
   },
   "lme_zn_cash": {
    "name": "אבץ LME cash",
@@ -41,7 +41,7 @@
    "last_source": "Westmetall LME_Zn_cash cash",
    "status": "OK",
    "private": true,
-   "sha256": "e08926dc049e8945ac97fed53a000f2e183dcefd5346fac17f3dcfb25052b056"
+   "sha256": "ee0e824bec8f7144c05b22f2d09455223792785e2bef4c28c57b32f8b13f1b0b"
   },
   "lme_zn_3m": {
    "name": "אבץ LME 3m",
@@ -55,7 +55,7 @@
    "last_source": "Westmetall LME_Zn_cash 3m",
    "status": "OK",
    "private": true,
-   "sha256": "2860ebc7b29c1b6ab6ffcf1956a36115f42a7cdcd05ced365323372a04ce0e8d"
+   "sha256": "472cbb0ee4f394345e692efe9392278e71fe76733c289dbf5e4ee93e9777413c"
   },
   "comex_hg": {
    "name": "נחושת COMEX",
@@ -181,7 +181,7 @@
    "last_source": "Westmetall Cash 60% Cu + 40% Zn",
    "status": "OK",
    "private": true,
-   "sha256": "2aa650a1bca931d4288d355f4b1df8a0c4ff55ae741c53ef1420502f61e77bc3"
+   "sha256": "93d13ec8695d9d62d2691f83bbd08692b6e60784e77f2210034a4a3fb1318490"
   },
   "lme_cu_close": {
    "name": "נחושת LME ל־3 חודשים · סגירה",
@@ -194,7 +194,7 @@
    "last": "2026-12-11",
    "rows": 30,
    "private": true,
-   "sha256": "5a42d115b30d75a1c772d948b6a73eb0d9f2b1e623a95bbe5eb9898d1a16f86a"
+   "sha256": "c43db16b758976fb75b900f6dcfe6548c8c6d8c953b51789251e103d73f09836"
   }
  }
 }
