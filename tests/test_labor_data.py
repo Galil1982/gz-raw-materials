@@ -17,7 +17,10 @@ class Publication(unittest.TestCase):
                 ld.validate("cn",[self.r[0],{**self.r[1],**bad}],self.now)
 
     def test_failure_marks_previous_unavailable(self):
-        with patch.object(ld.labor_cn,"collect",side_effect=ValueError("fixture")), \
+        with patch.object(ld.labor_eu,"collect",return_value={k:[dict(r,period="2019-Q"+str(i+1)) for i,r in enumerate(self.r)] for k in ld.EU}), \
+             patch.object(ld.labor_il,"collect",return_value=[dict(r,period="2019-0"+str(i+1)) for i,r in enumerate(self.r)]), \
+             patch.object(ld.labor_fx,"collect",return_value={k:[] for k in ld.FX}), \
+             patch.object(ld.labor_cn,"collect",side_effect=ValueError("fixture")), \
              patch.object(ld.labor_zj,"collect",return_value=self.r), \
              patch.object(ld.labor_cn,"collect_regions",return_value={k:self.r for k in ld.EAST}), \
              patch.object(ld.labor_tw,"collect",return_value=[]):

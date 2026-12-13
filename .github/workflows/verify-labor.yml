@@ -1,33 +1,31 @@
-name: Check historical European, Israeli and ECB sources
+name: Verify regional wages and unit costs, including Europe and Israel
 on:
   push:
     branches: [verify-labor-20261213]
 permissions:
-  contents: read
+  contents: write
 jobs:
-  source:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Confirm costs and exchange rates
+      - name: Download complete series from official releases
         run: |
-          python -m pip install -q requests python-dateutil xlrd
-          python - <<'PY'
-          import requests, xlrd, labor_eu, labor_fx, traceback
-          for lib in [labor_eu,labor_fx]:
-              try:
-                  print("SERIES",lib.__name__, [(k,len(rows),rows[0]["period"],rows[-1]["period"],rows[-1]["value"]) for k,rows in lib.collect().items()])
-              except Exception: traceback.print_exc()
-          for y,m in [(2021,3),(2020,7),(2021,7)]:
-              try:
-                  u=f'https://www.cbs.gov.il/he/publications/DocLib/{y}/y_labor{m:02d}{y%100:02d}/e1_06.xls'
-                  r=requests.get(u,timeout=14)
-                  print("CBS",y,m,r.status_code,len(r.content),r.content[:8])
-                  sh=xlrd.open_workbook(file_contents=r.content).sheet_by_index(0)
-                  for n in (0,4,6,7,8,9,10,11,12,13,14,15,39):
-                      print("TAB",y,m,n,sh.row_values(n)[:4] if n>=9 else sh.row_values(n))
-              except Exception: traceback.print_exc()
-          PY
+          python -m pip install -q lxml requests openpyxl xlrd python-dateutil
+          python -m unittest discover -s tests -p 'test_labor*.py' -v
+          python -u labor_data.py --strict
+      - name: Record checked public benchmarks
+        if: github.ref == 'refs/heads/verify-labor-20261213'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git config user.name 'gz-data-bot'
+          git config user.email 'gz-data-bot@users.noreply.github.com'
+          git add data/labor.json data/labor.csv labor_report.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish validated labor series from run $GITHUB_RUN_ID"
+          git push origin "HEAD:$GITHUB_REF"
