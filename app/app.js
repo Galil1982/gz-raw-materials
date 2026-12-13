@@ -75,10 +75,10 @@ function change(s, from, to) {
   return { a, b, d0: s.d[a], v0: s.v[a], d1: s.d[b], v1: s.v[b], r: s.v[b] / s.v[a] - 1 };
 }
 async function loadAll(force) {
-  const {meta,data,missing,unlocked}=await Market.load(CATALOG);
+  const [{meta,data,missing,unlocked},benchmarks]=await Promise.all([Market.load(CATALOG),LaborForm.load()]);
   if(force && missing.length) throw Error("partial refresh");
   Object.keys(DATA).forEach(id=>delete DATA[id]);
-  Object.assign(DATA, data); META=meta;
+  Object.assign(DATA, data); META=meta; LaborForm.setData(benchmarks);
   monthly=Months.build(data,meta.updated_at);
   monthOptions=Months.list("2019-01",monthly.end).reverse().map(m=>`<option value="${m}">${Months.label(m)}</option>`).join("");
   SERIES=CATALOG.filter(s=>DATA[s.id]);
@@ -532,9 +532,10 @@ function renderCompare() {
 
 /* ---------- SUPPLIER ---------- */
 const SP_DEFAULT = () => { const end = lastDateAll();
-  return { base: addPeriod(end, "1Y"), now: end, demand: "", price: "", rows: [{ id: "lme_cu_3m", w: 55, usd: true }, { id: "cny_usd", w: 15, usd: true }] }; };
+  return { base: addPeriod(end, "1Y"), now: end, demand: "", price: "", rows: DATA.lme_cu_3m ? [{ id: "lme_cu_3m", w: 55, usd: true }, { id: "cny_usd", w: 15, usd: true }] : [{id:"dce_pp",w:0,usd:true}] }; };
 let sp = null;
-const spSum = () => sp.rows.reduce((a, r) => a + (+r.w || 0), 0);
+const activeCosts = () => LaborForm.isolate()?[]:sp.rows;
+const spSum = () => activeCosts().reduce((a,r)=>a+(+r.w||0),LaborForm.active()?(+sp.labor.weight||0):0);
 function spRowsHtml() {
   const opts=id=>(!DATA[id] || id==="jtgroup"?'<option selected disabled>בחרו מדד זמין</option>':"") + SERIES.filter(s=>s.id!=="jtgroup").map(s => `<option value="${s.id}" ${s.id === id ? "selected" : ""}>${s.sym} · ${s.name}</option>`).join("");
   const sum = spSum();
@@ -542,7 +543,7 @@ function spRowsHtml() {
     const conv = !DATA[r.id] ? `<span class="conv">חסר מדד</span>` : s.ccy === "CNY" ? `<label class="conv"><input type="checkbox" data-i="${i}" data-k="usd" ${r.usd ? "checked" : ""}> המרה לדולר</label>`
       : `<span class="conv">בדולר</span>`;
     return `<div class="sp-row" style="border-inline-start:4px solid ${s.color}"><select data-i="${i}" data-k="id" aria-label="מדד">${opts(r.id)}</select>
-      <input type="number" min="0" max="100" step="1" data-i="${i}" data-k="w" value="${r.w}" aria-label="משקל באחוזים">${conv}
+      <input type="number" min="0" max="100" step="1" data-i="${i}" data-k="w" value="${Number.isFinite(+r.w)? +r.w:0}" aria-label="משקל באחוזים">${conv}
       <button class="x" data-del="${i}" title="מחק">×</button></div>`; }).join("") +
     `<div class="sp-row fixed"><span>עלויות שלא השתנו (קבוע)</span><b id="sp-fixed" style="color:${sum > 100 ? "var(--red)" : "inherit"}">${Math.max(0, 100 - sum)}%</b></div>`;
 }
@@ -561,6 +562,7 @@ function renderSupplier() {
     setMonths("sp",sp.fromMonth,sp.toMonth);
   }
   $("#sp-base").value = sp.base; $("#sp-now").value = sp.now; $("#sp-demand").value = sp.demand; $("#sp-price").value = sp.price;
+  LaborForm.configure();
   $("#sp-rows").innerHTML = spRowsHtml(); calcSupplier();
 }
 function calcSupplier() {
@@ -569,19 +571,31 @@ function calcSupplier() {
   const D = sp.demand === "" ? null : +sp.demand / 100;
   const answer = (color, q, a, p) => `<div class="answer" style="--sc:${color}"><span class="q">${q}</span><span class="a">${a}</span>${p ? `<p>${p}</p>` : ""}</div>`;
   const stop = msg => { out.innerHTML = `<h2>התשובה</h2>` + answer("var(--muted)", "לא ניתן לחשב", msg); };
-  const range=sp.monthly ? (validYM(sp.fromMonth)&&validYM(sp.toMonth)?Months.label(sp.fromMonth)+" עד "+Months.label(sp.toMonth):"") : dmy(sp.base)+" עד "+dmy(sp.now);
-  if(sp.monthly && (!range || sp.fromMonth>=sp.toMonth)) return stop("בחר שני חודשים שהסתיימו, מהמוקדם למאוחר.");
-  if (!sp.monthly && (!sp.base || !sp.now || sp.base >= sp.now)) return stop("בחר תאריך בסיס מוקדם מתאריך הבדיקה.");
-  if (sum > 100) return stop(`סך המשקלות ${sum}%, יותר מ-100%. תקן את המשקלות.`);
-  if(sum<=0 || sp.rows.some(r=>+r.w<0 || !Number.isFinite(+r.w))) return stop("נדרש משקל חיובי לכל רכיב פעיל.");
+  const fixed=$("#sp-fixed");
+  if(fixed){fixed.textContent=Number(Math.max(0,100-sum).toFixed(6))+"%"; fixed.style.color=sum>100?"var(--red)":"inherit";}
+  const labor=LaborForm.active()?LaborForm.read():null;
+  if(labor?.error) return stop(labor.error);
+  if(labor && sp.demand!=="" && (!Number.isFinite(D)||D<0))return stop("הזן דרישת התייקרות תקינה.");
+  const range=labor?labor.range:sp.monthly ? (validYM(sp.fromMonth)&&validYM(sp.toMonth)?Months.label(sp.fromMonth)+" עד "+Months.label(sp.toMonth):"") : dmy(sp.base)+" עד "+dmy(sp.now);
+  if(!labor && sp.monthly && (!range || sp.fromMonth>=sp.toMonth)) return stop("בחר שני חודשים שהסתיימו, מהמוקדם למאוחר.");
+  if (!labor && !sp.monthly && (!sp.base || !sp.now || sp.base >= sp.now)) return stop("בחר תאריך בסיס מוקדם מתאריך הבדיקה.");
+  if (sum > 100 + 1e-9) return stop(`סך המשקלות ${sum}%, יותר מ-100%. תקן את המשקלות.`);
+  if(sum<=0 || activeCosts().some(r=>+r.w<0 || !Number.isFinite(+r.w))) return stop("נדרש משקל חיובי לכל רכיב פעיל.");
   let J = 0; const lines = [];
-  for (const r of sp.rows) {
+  for (const r of activeCosts()) {
     const s = BYID[r.id], w = (+r.w || 0) / 100; if (!w) continue;
     if(!s || !DATA[r.id] || r.id==="jtgroup") return stop("מדד שנשמר אינו זמין לחישוב. יש לבחור מדד אחר.");
     const usd = r.usd && s.ccy === "CNY";
     const series=DATA[r.id];
     let a,b;
-    if(sp.monthly) {
+    if(labor) {
+      const buckets=monthly.buckets(r.id,usd);
+      const periodValue=p=>Labor.aggregate(p,m=>buckets.get(m));
+      const first=periodValue(sp.labor.from),last=periodValue(sp.labor.to);
+      if(!first || !last) return stop(`אין כיסוי מלא ל${s.name} או לשער ההמרה בתקופות שנבחרו. ${s.short?"אפשר לבחור במחיר הייחוס במקום בסגירה. ":""}אין מסקנה.`);
+      a={v:first.mean};b={v:last.mean};
+      notes.push(`${s.name} · ${sourceAt(s,series,last.stop)}${usd?" × FRED":""} · ${labor.range} · <bdi>${fmt(a.v,Math.max(2,s.dec))}</bdi> לעומת <bdi>${fmt(b.v,Math.max(2,s.dec))}</bdi> ${usd?"דולר לטון":s.unit} · עד ${dmy(last.last)}`);
+    } else if(sp.monthly) {
       const rows=monthly.buckets(r.id,usd);
       const first=rows.get(sp.fromMonth),last=rows.get(sp.toMonth);
       for(const [ym,row] of [[sp.fromMonth,first],[sp.toMonth,last]]) {
@@ -597,12 +611,24 @@ function calcSupplier() {
     }
     if (s.ccy === "CNY" && !usd) notes.push(`${s.name} מחושב ביואן ללא המרה לדולר.`);
     const rr = b.v / a.v - 1; J += w * rr;
-    lines.push(`<tr><td><span class="dot" style="--c:${s.color}"></span>${s.name} <span class="muted small ltr">${s.sym}</span></td><td class="n">${(w * 100).toFixed(0)}%</td>
+    lines.push(`<tr><td><span class="dot" style="--c:${s.color}"></span>${s.name} <span class="muted small ltr">${s.sym}</span></td><td class="n">${Number((w * 100).toFixed(6))}%</td>
       <td class="n ${cls(rr)}">${pct(rr)}</td><td class="n ${cls(w * rr)}"><b>${pct(w * rr)}</b></td></tr>`);
+  }
+  let laborHTML="";
+  if(labor){
+    const r=LaborForm.result(labor,J,D);
+    if(!r)return stop("לא ניתן לחשב את תרומת העבודה. בדוק את הקלט.");
+    J=r.x.total; laborHTML=r.html;
+    lines.push(`<tr><td>כוח אדם · ${labor.fxName}</td><td class="n">${Number(sp.labor.weight)}%</td><td class="n">${pct(r.x.usd)}</td><td class="n"><b>${pct(r.x.contribution)}</b></td></tr>`);
   }
   const price = +sp.price > 0 ? +sp.price : null;
   let color, a, p;
-  if (D == null) { color = "var(--brand)"; a = J===0?"העלות לא השתנתה":`העלות ${J>0?"עלתה":"ירדה"} ב־<bdi>${pctT(Math.abs(J))}</bdi>`; p = "הזן כמה אחוז הספק מבקש כדי לקבל מסקנה."; }
+  if(labor && LaborForm.isolate() && D!=null) {
+    color="var(--brand)";
+    a=J+1e-12>=D?"רכיב העבודה לבדו יכול להסביר את הדרישה":"רכיב העבודה לבדו אינו מסביר את הדרישה";
+    p=`הספק מבקש <bdi>${pctT(D)}</bdi>. השינוי המחושב בעלות המוצר עקב העבודה הוא <bdi>${pct(J)}</bdi>.`;
+  }
+  else if (D == null) { color = "var(--brand)"; a = J===0?"העלות לא השתנתה":`העלות ${J>0?"עלתה":"ירדה"} ב־<bdi>${pctT(Math.abs(J))}</bdi>`; p = "הזן כמה אחוז הספק מבקש כדי לקבל מסקנה."; }
   else if (D <= J + 1e-12) { color = "var(--green)"; a = "הדרישה נתמכת"; p = `הספק מבקש ${pctT(D)} והשינוי המחושב הוא ${pctT(J)} לפי המשקלות שהוזנו.`; }
   else if (J <= 0) { color = "var(--red)"; a = "הדרישה לא נתמכת"; p = `העלויות לפי השוק ירדו או לא השתנו (${pctT(J)}), והספק מבקש ${pctT(D)}. מומלץ לדחות ולבקש פירוט עלויות.`; }
   else if (D - J <= 0.02) { color = "var(--amber)"; a = "נתמכת חלקית"; p = `הספק מבקש ${pctT(D)} והשוק תומך ב-${pctT(J)}. מומלץ להציע עד ${pctT(J)}.`; }
@@ -615,25 +641,29 @@ function calcSupplier() {
       ${price ? `<div class="nb"><span class="l">אומדן מחיר ליחידה</span><span class="v">${fmt(price * (1 + J), 2)}</span><span class="s">במקום ${fmt(price, 2)} היום</span></div>
       <div class="nb"><span class="l">מחיר שהספק מבקש</span><span class="v">${D == null ? "—" : fmt(price * (1 + D), 2)}</span><span class="s">${D == null || D <= J ? "" : "חיסכון אפשרי " + fmt(price * (D - J), 2) + " ליחידה"}</span></div>` : ""}
     </div>
+    ${laborHTML}
     <details class="how" open><summary>פירוט החישוב</summary>
       <div class="tbl"><table><thead><tr><th>רכיב</th><th>משקל</th><th>שינוי במדד</th><th>השפעה</th></tr></thead><tbody>${lines.join("")}
-      <tr><td>קבוע</td><td class="n">${100 - sum}%</td><td class="n">0.00%</td><td class="n">0.00%</td></tr>
+      <tr><td>קבוע</td><td class="n">${Number(Math.max(0,100-sum).toFixed(6))}%</td><td class="n">0.00%</td><td class="n">0.00%</td></tr>
       <tr><td><b>סה"כ</b></td><td></td><td></td><td class="n ${cls(J)}"><b>${pct(J)}</b></td></tr></tbody></table></div></details>
     ${notes.length ? `<ul class="warn sources">${notes.map(n => `<li>${n}</li>`).join("")}</ul>` : ""}
-    <p class="muted small" style="margin:0">רמת ודאות: ${notes.length ? "בינונית" : "תלויה בדיוק המשקלות"}. החישוב מניח שהמשקלות נכונים ושהספק קונה במחירי שוק. הוא לא כולל מלאי ישן, חוזים קבועים, גידור, הובלה ושינויים ברווחיות.</p>`;
+    <p class="muted small" style="margin:0">רמת הוודאות ${labor?labor.quality:notes.length ? "בינונית" : "תלויה בדיוק המשקלות"}. החישוב מניח שהמשקלות נכונים ושהספק קונה במחירי שוק. הוא לא כולל מלאי ישן, חוזים קבועים, גידור, הובלה ושינויים ברווחיות.</p>`;
 }
 function bindSupplier() {
+  LaborForm.bind();
   ["base", "now", "demand", "price"].forEach(k => $("#sp-" + k).addEventListener("input", e => { sp[k] = e.target.value; calcSupplier(); }));
   $("#sp-rows").addEventListener("input", e => {
     const t = e.target, i = +t.dataset.i, k = t.dataset.k; if (k == null) return;
+    if (sp.labor) sp.labor.confirm=false;
+    if (sp.labor) $("#lb-confirm").checked=false;
     if (k === "usd") sp.rows[i].usd = t.checked; else if (k === "w") sp.rows[i].w = t.value; else { sp.rows[i].id = t.value; sp.rows[i].usd = true; }
     if (k === "id") $("#sp-rows").innerHTML = spRowsHtml();
     else if (k === "w") { const sum = spSum(), f = $("#sp-fixed"); f.textContent = Math.max(0, 100 - sum) + "%"; f.style.color = sum > 100 ? "var(--red)" : "inherit"; }
     calcSupplier();
   });
-  $("#sp-rows").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (!b) return; sp.rows.splice(+b.dataset.del, 1); renderSupplier(); });
+  $("#sp-rows").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (!b) return; sp.rows.splice(+b.dataset.del, 1); if(sp.labor)sp.labor.confirm=false; renderSupplier(); });
   $("#sp-add").onclick = () => { sp.rows.push({ id: "dce_pp", w: 0, usd: true }); renderSupplier(); };
-  $("#sp-reset").onclick = () => { sp = SP_DEFAULT(); renderSupplier(); };
+  $("#sp-reset").onclick = () => { sp = SP_DEFAULT(); LaborForm.clear(); renderSupplier(); };
 }
 
 /* ---------- info bubbles ---------- */
@@ -685,7 +715,7 @@ async function init() {
   ["#home-up", "#home-down"].forEach(s => { $(s).onclick = e => { const t = e.target.closest(".drow"); if (t) openPrices(t.dataset.id); }; });
   $("#cmp-select").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; const id = b.dataset.id;
     cmpSel = cmpSel.includes(id) ? cmpSel.filter(x => x !== id) : [...cmpSel, id]; store.set("cmpSel", cmpSel); renderCompare(); };
-  $("#q-go").onclick = () => { sp.monthly=false; sp.demand = $("#q-demand").value; if ($("#q-base").value) sp.base = $("#q-base").value; sp.now = lastDateAll(); store.set("sp", sp); location.hash = "supplier"; };
+  $("#q-go").onclick = () => { if(sp.labor)sp.labor.on=false; sp.monthly=false; sp.demand = $("#q-demand").value; if ($("#q-base").value) sp.base = $("#q-base").value; sp.now = lastDateAll(); store.set("sp", sp); location.hash = "supplier"; };
   $("#refresh").onclick = async () => { const b = $("#refresh"); b.classList.add("busy"); b.disabled = true;
     try { await loadAll(true); route(); } catch { $("#stamp").textContent = "אין חיבור. מוצגים הנתונים האחרונים"; }
     b.classList.remove("busy"); b.disabled = false; };
