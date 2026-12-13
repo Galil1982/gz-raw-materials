@@ -1,52 +1,11 @@
-name: Validate material names, supplier demand, weighted labor and mobile layout
+name: Verify production assets, refresh and three-tab application on GitHub Pages
 on:
   push:
     branches: [verify-offer-20261213]
 permissions:
   contents: read
 jobs:
-  verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Unit tests, release contracts and formulas
-        run: |
-          python -m pip install -q -r requirements.txt playwright
-          python -m unittest discover -s tests -v
-          for x in app/*.js sw.js; do node --check "$x"; done
-          node --test tests/*.test.cjs
-      - name: Verify public quick comparison and labor in Chrome and WebKit
-        run: |
-          python -m playwright install --with-deps webkit > /dev/null
-          python tests/browser_quick.py --webkit
-          python tests/browser_labor.py --webkit
-  offers:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Check labor and supplier prices against independent calculations
-        run: |
-          python -m pip install -q playwright
-          python -m playwright install --with-deps webkit > /dev/null
-          python tests/browser_offer.py --webkit
-          python tests/browser_three.py --webkit
-  private:
+  live:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -56,11 +15,42 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: pip
-      - run: python -m pip install -q -r requirements.txt playwright
-      - name: Verify original market, personal view and supplier checks with ephemeral credentials
-        run: python -u publish_data.py --browser
-
+      - name: Check published files against checked release
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          import time
+          root='https://galil1982.github.io/gz-raw-materials/'
+          for name in ['index.html', 'sw.js', 'manifest.webmanifest', 'app/apple-touch-icon.png', 'app/icon-192.png', 'app/style.css?v=5.4', 'app/vendor/echarts.min.js', 'app/market.js?v=5.4', 'app/months.js?v=5.4', 'app/labor.js?v=5.4', 'app/labor-form.js?v=5.4', 'app/quick-math.js?v=5.4', 'app/supplier-math.js?v=5.4', 'app/offer.js?v=5.4', 'app/quick.js?v=5.4', 'app/compare.js?v=5.4', 'app/home.js?v=5.4', 'app/refresh.js?v=5.4', 'app/app.js?v=5.4', 'data/quick_fx.json', 'data/quick_fx.csv', 'data/labor.json', 'data/latest.json']:
+              expected=Path(name.split('?')[0]).read_bytes()
+              for n in range(15):
+                  try:
+                      if urlopen(root+("" if name=="index.html" else name),timeout=12).read()==expected:break
+                  except OSError: pass
+                  time.sleep(8)
+              else: raise AssertionError('Check release assets '+name)
+              print('PASS live file',name)
+          PY
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [offer, quick, three]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check live workflows on both engines
+        run: |
+          python -m pip install -q playwright
+          python -m playwright install --with-deps webkit > /dev/null
+          python tests/browser_${{ matrix.suite }}.py --live --webkit
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 6
@@ -69,46 +59,57 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install -q playwright
-      - run: python tests/browser_refresh.py
-  layout:
+      - run: python tests/browser_refresh.py --live
+  upgrade:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Capture public comparison for layout review
+      - uses: actions/checkout@v4
+        with:
+          ref: 05e1ebccd7ac00d6333d533f19d7add8d480da2f
+          path: previous
+          persist-credentials: false
+      - name: Upgrade an existing user profile from the original 5.2 cache to 5.4 on a temporary local server
         run: |
-          python -m pip install -q playwright pillow
+          python -m pip install -q playwright
           PYTHONPATH=tests python - <<'PY'
-          from browser_labor import site
+          from browser_refresh import site
+          from pathlib import Path
+          import shutil
           from playwright.sync_api import sync_playwright
-          from PIL import Image
-          from io import BytesIO
-          from base64 import b64encode
-          with site(False) as url,sync_playwright() as pw:
+          def install(folder):
+              for file in ('index.html','sw.js','manifest.webmanifest'):
+                  shutil.copyfile(folder / file, root / file)
+              shutil.copytree(folder / 'app',root / 'app',dirs_exist_ok=True)
+          with site(False) as (url,root),sync_playwright() as pw:
+              install(Path("previous"))
               browser=pw.chromium.launch(channel="chrome",headless=True)
-              for w,h in ((390,1450),(1320,1320)):
-                  ctx=browser.new_context(viewport={'width':w,'height':h},service_workers='block')
-                  page=ctx.new_page()
-                  page.set_default_timeout(6000)
-                  page.on("pageerror",lambda e:print("js failure",e))
-                  page.goto(url+"#home",wait_until="networkidle")
-                  page.locator("#home-preview-chart canvas").first.wait_for()
-                  page.locator("#home-market .ib").first.click()
-                  assert page.locator("#ib-pop").is_visible()
-                  page.locator("#ib-dismiss").click()
-                  assert page.locator("#ib-pop").is_hidden()
-                  print("PASS help on mobile and desktop",w)
-                  page.evaluate("scrollTo(0,0)")
-                  page.wait_for_timeout(200)
-                  im=Image.open(BytesIO(page.screenshot()))
-                  if w>1000: im.thumbnail((1030,1040))
-                  output=BytesIO()
-                  im.save(output,format="WEBP",quality=77)
-                  data=b64encode(output.getvalue()).decode()
-                  for i in range(0,len(data),2400):
-                      print(f"PIC{w} "+data[i:i+2400])
-                  ctx.close()
+              ctx=browser.new_context(viewport=dict(width=390,height=844))
+              page=ctx.new_page()
+              page.set_default_timeout(30000)
+              p=page.locator
+              errors=[]
+              page.on("pageerror",lambda e:errors.append(str(e)))
+              page.goto(url,wait_until='networkidle')
+              page.wait_for_function("() => navigator.serviceWorker.controller !== null")
+              assert page.evaluate("async () => (await caches.keys()).includes('gz-v5.2-quick')")
+              p('#home-country').select_option("tw")
+              assert p('#home-country').input_value()=="tw"
+              page.evaluate("localStorage.setItem('gz_check','kept')")
+              install(Path("."))
+              page.reload(wait_until="networkidle")
+              p('#home-preview-chart canvas').first.wait_for()
+              page.wait_for_function("async () => !(await caches.keys()).includes('gz-v5.2-quick')")
+              assert p('#tabs a').count()==3 and p('#home-country').input_value()=="tw"
+              with page.expect_navigation(wait_until="load",timeout=85000):
+                  p('#refresh').click()
+              p('#home-preview-chart canvas').first.wait_for()
+              assert page.url==url and p("#home-country").input_value()=="tw"
+              assert page.evaluate("localStorage.getItem('gz_check')==='kept'")
+              assert not errors,errors
+              print("PASS same URL 5.2 to 5.4 installed worker, selected country, preview, cache and refresh")
               browser.close()
           PY
