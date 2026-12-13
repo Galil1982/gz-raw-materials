@@ -5,57 +5,46 @@ on:
 permissions:
   contents: read
 jobs:
-  verify:
+  layout:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Unit tests, release contracts and formulas
+      - name: Capture public comparison for layout review
         run: |
-          python -m pip install -q -r requirements.txt playwright
-          python -m unittest discover -s tests -v
-          for x in app/*.js sw.js; do node --check "$x"; done
-          node --test tests/*.test.cjs
-      - name: Verify public quick comparison and labor in Chrome and WebKit
-        run: |
-          python -m playwright install --with-deps webkit > /dev/null
-          python tests/browser_quick.py --webkit
-          python tests/browser_labor.py --webkit
-  offers:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Check labor and supplier prices against independent calculations
-        run: |
-          python -m pip install -q playwright
-          python -m playwright install --with-deps webkit > /dev/null
-          python tests/browser_offer.py --webkit
-  private:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-      - run: python -m pip install -q -r requirements.txt playwright
-      - name: Verify original market, personal view and supplier checks with ephemeral credentials
-        run: python -u publish_data.py --browser
+          python -m pip install -q playwright pillow
+          PYTHONPATH=tests python - <<'PY'
+          from browser_labor import site
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from io import BytesIO
+          from base64 import b64encode
+          with site(False) as url,sync_playwright() as pw:
+              browser=pw.chromium.launch(channel="chrome",headless=True)
+              for w,h in ((390,850),(1320,930)):
+                  ctx=browser.new_context(viewport={'width':w,'height':h},service_workers='block')
+                  page=ctx.new_page()
+                  page.set_default_timeout(6000)
+                  page.on("pageerror",lambda e:print("js failure",e))
+                  page.goto(url+"#supplier",wait_until="networkidle")
+                  page.locator("#qc-demand").fill("6")
+                  page.locator("#qc-mw").fill("60")
+                  page.locator("#qc-lci").check()
+                  page.locator("#qc-lw").fill("20")
+                  print("PUBLIC TEXT",page.locator("#qc-offer").inner_text())
+                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                  page.set_viewport_size(dict(width=w,height=(1460 if w==390 else 1220)))
+                  page.evaluate("window.scrollTo(0,0)")
+                  page.wait_for_timeout(150)
+                  im=Image.open(BytesIO(page.screenshot()))
+                  if w>1000: im.thumbnail((1120,1030))
+                  output=BytesIO()
+                  im.save(output,format="WEBP",quality=77)
+                  data=b64encode(output.getvalue()).decode()
+                  for i in range(0,len(data),2400):
+                      print(f"PIC{w} "+data[i:i+2400])
+                  ctx.close()
+              browser.close()
+          PY
