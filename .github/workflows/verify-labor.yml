@@ -1,4 +1,4 @@
-name: Check Israeli and European manufacturing cost data
+name: Check historical European, Israeli and ECB sources
 on:
   push:
     branches: [verify-labor-20261213]
@@ -9,28 +9,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Confirm public data schemas
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm costs and exchange rates
         run: |
-          python -m pip install -q requests openpyxl
+          python -m pip install -q requests python-dateutil xlrd
           python - <<'PY'
-          import requests,io,openpyxl
-          from concurrent.futures import ThreadPoolExecutor
-          def eu(adj):
-              url=f'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj={adj}&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1'
+          import requests, xlrd, labor_eu, labor_fx, traceback
+          for lib in [labor_eu,labor_fx]:
               try:
-                  r=requests.get(url,timeout=35)
-                  j=r.json()
-                  print('EU',adj,r.status_code,j.get('id'),j.get('size'),j['dimension']['geo']['category']['index'],list(j['dimension']['time']['category']['index'])[-2:],len(j['value']),j.get('updated'))
-              except Exception as ex: print('EUerr',str(ex),r.text[:240] if 'r' in locals() else '')
-          def il(key):
-              y,m=key
-              url=f'https://www.cbs.gov.il/he/publications/DocLib/{y}/y_labor{m:02d}{y%100:02d}/e1_06.xlsx'
+                  print("SERIES",lib.__name__, [(k,len(rows),rows[0]["period"],rows[-1]["period"],rows[-1]["value"]) for k,rows in lib.collect().items()])
+              except Exception: traceback.print_exc()
+          for y,m in [(2021,3),(2020,7),(2021,7)]:
               try:
-                  r=requests.get(url,timeout=21);print('IL',y,m,r.status_code,len(r.content),r.content[:8]); book=openpyxl.load_workbook(io.BytesIO(r.content),read_only=True,data_only=True);print('ILtab',y,m,book.sheetnames);t=list(book.worksheets[0].values)
-                  for i,xx in enumerate(t[:51]):
-                      if i in [0,4,6,7,8,9,10,11,12,13,14]: print("ILrow",y,m,i,repr(xx if i<10 else xx[:4]))
-              except Exception as exc: print('ILerr',y,m,str(exc)[:100])
-          with ThreadPoolExecutor(4) as e:
-              futures=[e.submit(il,k) for k in [(2021,3),(2023,3),(2025,3),(2020,7),(2022,7),(2024,7),(2026,9)]]
-              for f in futures:f.result()
+                  u=f'https://www.cbs.gov.il/he/publications/DocLib/{y}/y_labor{m:02d}{y%100:02d}/e1_06.xls'
+                  r=requests.get(u,timeout=14)
+                  print("CBS",y,m,r.status_code,len(r.content),r.content[:8])
+                  sh=xlrd.open_workbook(file_contents=r.content).sheet_by_index(0)
+                  for n in (0,4,6,7,8,9,10,11,12,13,14,15,39):
+                      print("TAB",y,m,n,sh.row_values(n)[:4] if n>=9 else sh.row_values(n))
+              except Exception: traceback.print_exc()
           PY
