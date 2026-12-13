@@ -1,10 +1,7 @@
 "use strict";
 // The home preview and the cards share a window. Rankings are independently selectable.
 const Home=(()=>{
-  const ranges=RANGES.map(r=>r[0]);
-  let period=store.get("homeRange","3M"),dates=store.get("homeDates",{}),rank=store.get("rankRange","3M");
-  if(!ranges.includes(period))period="3M";
-  if(!["1M","3M","6M"].includes(rank))rank="3M";
+  let period="3M",dates={},rank="3M";
   const windowDates=()=>rangeDates(period,dates);
   const valid=()=>period!=="CUSTOM"||(QuickMath.validDay(dates.from)&&QuickMath.validDay(dates.to)&&dates.from<dates.to&&dates.to<=lastDateAll());
   function pick(r){
@@ -12,6 +9,10 @@ const Home=(()=>{
     redraw();
   }
   function bind(){
+    const ranges=RANGES.map(r=>r[0]);
+    period=store.get("homeRange","3M");dates=store.get("homeDates",{});rank=store.get("rankRange","3M");
+    if(!ranges.includes(period))period="3M";
+    if(!["1M","3M","6M"].includes(rank))rank="3M";
     const end=lastDateAll();
     if(!dates?.from||!dates?.to)dates={from:addPeriod(end,"3M"),to:end};
     for(const k of ["home","preview"]){
