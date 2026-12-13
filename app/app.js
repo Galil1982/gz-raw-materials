@@ -534,7 +534,8 @@ function renderCompare() {
 const SP_DEFAULT = () => { const end = lastDateAll();
   return { base: addPeriod(end, "1Y"), now: end, demand: "", price: "", rows: DATA.lme_cu_3m ? [{ id: "lme_cu_3m", w: 55, usd: true }, { id: "cny_usd", w: 15, usd: true }] : [{id:"dce_pp",w:0,usd:true}] }; };
 let sp = null;
-const spSum = () => sp.rows.reduce((a,r)=>a+(+r.w||0),LaborForm.active()?(+sp.labor.weight||0):0);
+const activeCosts = () => LaborForm.isolate()?[]:sp.rows;
+const spSum = () => activeCosts().reduce((a,r)=>a+(+r.w||0),LaborForm.active()?(+sp.labor.weight||0):0);
 function spRowsHtml() {
   const opts=id=>(!DATA[id] || id==="jtgroup"?'<option selected disabled>בחרו מדד זמין</option>':"") + SERIES.filter(s=>s.id!=="jtgroup").map(s => `<option value="${s.id}" ${s.id === id ? "selected" : ""}>${s.sym} · ${s.name}</option>`).join("");
   const sum = spSum();
@@ -579,9 +580,9 @@ function calcSupplier() {
   if(!labor && sp.monthly && (!range || sp.fromMonth>=sp.toMonth)) return stop("בחר שני חודשים שהסתיימו, מהמוקדם למאוחר.");
   if (!labor && !sp.monthly && (!sp.base || !sp.now || sp.base >= sp.now)) return stop("בחר תאריך בסיס מוקדם מתאריך הבדיקה.");
   if (sum > 100 + 1e-9) return stop(`סך המשקלות ${sum}%, יותר מ-100%. תקן את המשקלות.`);
-  if(sum<=0 || sp.rows.some(r=>+r.w<0 || !Number.isFinite(+r.w))) return stop("נדרש משקל חיובי לכל רכיב פעיל.");
+  if(sum<=0 || activeCosts().some(r=>+r.w<0 || !Number.isFinite(+r.w))) return stop("נדרש משקל חיובי לכל רכיב פעיל.");
   let J = 0; const lines = [];
-  for (const r of sp.rows) {
+  for (const r of activeCosts()) {
     const s = BYID[r.id], w = (+r.w || 0) / 100; if (!w) continue;
     if(!s || !DATA[r.id] || r.id==="jtgroup") return stop("מדד שנשמר אינו זמין לחישוב. יש לבחור מדד אחר.");
     const usd = r.usd && s.ccy === "CNY";
@@ -622,7 +623,12 @@ function calcSupplier() {
   }
   const price = +sp.price > 0 ? +sp.price : null;
   let color, a, p;
-  if (D == null) { color = "var(--brand)"; a = J===0?"העלות לא השתנתה":`העלות ${J>0?"עלתה":"ירדה"} ב־<bdi>${pctT(Math.abs(J))}</bdi>`; p = "הזן כמה אחוז הספק מבקש כדי לקבל מסקנה."; }
+  if(labor && LaborForm.isolate() && D!=null) {
+    color="var(--brand)";
+    a=J+1e-12>=D?"רכיב העבודה לבדו יכול להסביר את הדרישה":"רכיב העבודה לבדו אינו מסביר את הדרישה";
+    p=`הספק מבקש <bdi>${pctT(D)}</bdi>. השינוי המחושב בעלות המוצר עקב העבודה הוא <bdi>${pct(J)}</bdi>.`;
+  }
+  else if (D == null) { color = "var(--brand)"; a = J===0?"העלות לא השתנתה":`העלות ${J>0?"עלתה":"ירדה"} ב־<bdi>${pctT(Math.abs(J))}</bdi>`; p = "הזן כמה אחוז הספק מבקש כדי לקבל מסקנה."; }
   else if (D <= J + 1e-12) { color = "var(--green)"; a = "הדרישה נתמכת"; p = `הספק מבקש ${pctT(D)} והשינוי המחושב הוא ${pctT(J)} לפי המשקלות שהוזנו.`; }
   else if (J <= 0) { color = "var(--red)"; a = "הדרישה לא נתמכת"; p = `העלויות לפי השוק ירדו או לא השתנו (${pctT(J)}), והספק מבקש ${pctT(D)}. מומלץ לדחות ולבקש פירוט עלויות.`; }
   else if (D - J <= 0.02) { color = "var(--amber)"; a = "נתמכת חלקית"; p = `הספק מבקש ${pctT(D)} והשוק תומך ב-${pctT(J)}. מומלץ להציע עד ${pctT(J)}.`; }

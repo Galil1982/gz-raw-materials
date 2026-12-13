@@ -197,6 +197,7 @@
             <div id="lb-chart" class="cv"></div>
             <div id="lb-history" class="tbl"></div>
           </details>
+          <label class="lb-only"><input type="checkbox" id="lb-only"> לבודד את השפעת העבודה בלבד <small>יתר העלויות ייחשבו קבועות</small></label>
           <label class="hwarn" id="lb-overlap" hidden><input type="checkbox" id="lb-confirm"> <span id="lb-overlap-label"></span></label>
         </section>
         <div id="sp-regular">
@@ -220,11 +221,13 @@
           <div class="field"><label for="sp-demand">העלאה שהספק דורש (%)</label><input type="number" id="sp-demand" step="0.1" inputmode="decimal" placeholder="לדוגמה 8"></div>
           <div class="field"><label for="sp-price">מחיר נוכחי ליחידה</label><input type="number" id="sp-price" step="0.01" inputmode="decimal" placeholder="אופציונלי"></div>
         </div>
+        <div id="sp-rest">
         <h3 class="sub-h">רכיבי העלות<button class="ib" data-ib="weights">?</button></h3>
         <div id="sp-rows" class="sp-rows"></div>
         <div class="seg">
           <button class="btn ghost" id="sp-add">+ הוסף רכיב</button>
           <button class="btn ghost" id="sp-reset">איפוס</button>
+        </div>
         </div>
         <details id="lb-store" class="lb-fold" hidden>
           <summary>שמירת בדיקה לפי ספק ומוצר</summary>

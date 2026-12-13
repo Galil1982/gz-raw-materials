@@ -313,3 +313,10 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
  #sp-regular .filters{gap:10px}
  #lb-saved{flex:1 1 135px}
 }
+
+#sp-rest{display:grid;gap:12px;min-width:0}
+.lb-only{font-size:14px;font-weight:700;cursor:pointer}
+.lb-only small{font-weight:400;color:#435676;display:block;padding-inline-start:28px}
+#lb-overlap{cursor:pointer}
+#lb-panel input[type=checkbox]{margin-inline:0 5px}
+#lb-panel .field{grid-template-columns:minmax(0,1fr)}

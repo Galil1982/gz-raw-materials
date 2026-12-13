@@ -26,10 +26,12 @@ const LaborForm=(()=>{
     l.confirm=false;l.claim="";l.productivity="";
     if(clearDates){l.from="";l.to="";}
   }
-  const overlap=l=>sp.rows.some(r=>+r.w>0&&r.id===(l.country==="cn"?"cny_usd":l.country==="tw"?"twd_usd":null));
+  const isolate=()=>active()&&sp.labor.only===true;
+  const currencyRows=()=>isolate()?[]:sp.rows.filter(r=>+r.w>0 && ["cny_usd","twd_usd"].includes(r.id));
   function configure(){
     const on=active(),l=sp.labor;
     el("panel").hidden=!on; el("store").hidden=!on;
+    $("#sp-rest").hidden=isolate();
     $("#sp-regular").hidden=on;$("#sp-hint").hidden=on;
     el("toggle").setAttribute("aria-expanded",String(on));
     el("toggle").textContent=on?"− הסר כוח אדם":"+ הוסף כוח אדם";
@@ -46,6 +48,7 @@ const LaborForm=(()=>{
     el("area").value=l.area;
     for(const key of ["from","to"]) choose(el(key),list,period,l[key]||"");
     el("weight").value=l.weight;el("claim").value=l.claim;el("prod").value=l.productivity;
+    el("only").checked=isolate();
     el("confirm").checked=l.confirm;
     const unit=id==="tw",hour=s?.kind==="hourly",aggregate=id==="eu";
     el("productivity").hidden=unit;
@@ -91,9 +94,10 @@ const LaborForm=(()=>{
   function read(){
     const l=sp.labor,id=idOf(l),s=Labor.series(pkg,id),[metric,source,note,unit,dec]=info(id);
     const typed=id==="tw";
-    const check=overlap(l);
+    const rows=currencyRows(),check=rows.length>0;
+    const currencies=Array.from(new Set(rows.map(r=>r.id==="cny_usd"?"יואן":"דולר טייוואני"))).join(" ו");
     el("overlap").hidden=!check;
-    el("overlap-label").textContent="וידאתי שמשקל "+(id==="tw"?"הדולר הטייוואני":"היואן")+" ברכיבי העלות מתייחס רק להוצאות נוספות, ללא שכר.";
+    el("overlap-label").textContent="וידאתי שלמוצר יש הוצאות נוספות במטבע שנבחר ("+currencies+") ומשקלן אינו כולל את העבודה.";
     el("metric").textContent=metric;el("local").textContent="—";el("figures").textContent="";
     el("fx").textContent="";el("note").textContent=note;el("source").textContent=source;
     if(!s) return {error:"המדד לא זמין או שבדיקת המקור נכשלה. אין מסקנה."};
@@ -105,7 +109,11 @@ const LaborForm=(()=>{
     el("figures").textContent=fmt(first.value,dec)+" "+unit+" בתחילת ההשוואה לעומת "+fmt(last.value,dec)+" "+unit+" בסופה";
     const flags=[first.status,last.status].filter(Boolean).join("");
     if(flags.includes("p"))el("note").textContent+=" אחד הנתונים זמני.";
-    if(flags.includes("b"))el("note").textContent+=" המקור מציין שינוי בשיטה.";
+    const broken=s.rows.some(r=>r.period>l.from && r.period<=l.to && r.status?.includes("b"));
+    if(broken){
+      el("local").textContent="—";
+      el("note").textContent+=" שיטת המדידה השתנתה בטווח הנבחר.";
+    }
     if(flags.includes("e"))el("note").textContent+=" כולל אומדן של המקור.";
     if(l.from.slice(4)!==l.to.slice(4))el("note").textContent+=" מומלץ לבדוק גם את התקופה המקבילה בגלל עונתיות.";
     if(id==="eu")return {error:"האיחוד כולל מדינות עם מטבעות שונים. לחישוב בדולר בחר את מדינת המפעל."};
@@ -114,7 +122,7 @@ const LaborForm=(()=>{
     if(!a||!b)return {error:"חסרים שערי מטבע לחישוב באותה תקופה. אין מסקנה."};
     const fx=b.mean/a.mean,fxName=Labor.currency(country);
     el("fx").innerHTML=`שינוי בשער <bdi>${fxName}/USD</bdi> · <bdi>${pct(fx-1)}</bdi> · ${["cn","tw"].includes(country)?"FRED":"ECB"}`;
-    if(flags.includes("b"))return {error:"המקור מסמן שינוי בשיטת המדידה. בחר תקופות אחרות."};
+    if(broken)return {error:"המקור מסמן שינוי בשיטת המדידה. בחר תקופות אחרות."};
     const weight=Number(l.weight)/100;
     if(!Number.isFinite(weight)||weight<=0||weight>1)return {error:"הזן את משקל העבודה בעלות המוצר באחוזים."};
     if(check&&!l.confirm)return {error:"יש לוודא שרכיב המטבע הנפרד אינו כולל את שכר העובדים."};
@@ -136,8 +144,9 @@ const LaborForm=(()=>{
       const cmp=diff<0.005?"תואם למדד":`${x.claimGap>0?"גבוה":"נמוך"} מהמדד ב־${fmt(diff,2)} נקודות אחוז`;
       lines.push(`<p id="lb-gap">השינוי ב${term} לפי הספק ${num(ctx.input.claim)} · ${cmp}. לפי טענתו השינוי בעלות הכוללת היה ${num(x.scenario)}.</p>`);
     }
+    if(isolate())lines.push("<p>בבדיקה זו רק עלות העבודה משתנה. יתר העלויות הוחזקו קבועות.</p>");
     if(x.threshold!==null) {
-      const explanation=x.threshold<=0?"יתר הרכיבים, המטבע והפריון מסבירים את הדרישה גם בלי עלייה במדד העבודה.":
+      const explanation=x.threshold<=0?"לפי החישוב, אין צורך בעלייה במדד העבודה המקומי כדי להסביר את הדרישה.":
         `כדי להסביר את דרישת הספק, נדרשת עלייה של <bdi>${pctT(x.threshold)}</bdi> במדד המקומי (${term}), בהנחה שכל היתר נשאר כפי שחושב.`;
       lines.push(`<p id="lb-reverse">${explanation}</p>`);
     }
@@ -178,6 +187,7 @@ const LaborForm=(()=>{
     for(const key of ["weight","claim","prod"])el(key).oninput=e=>{
       sp.labor[key==="prod"?"productivity":key]=e.target.value;calcSupplier();
     };
+    el("only").onchange=e=>{sp.labor.only=e.target.checked;sp.labor.confirm=false;renderSupplier();};
     el("confirm").onchange=e=>{sp.labor.confirm=e.target.checked;calcSupplier();};
     el("saved").onchange=e=>{
       if(e.target.value==="")return;
@@ -202,5 +212,5 @@ const LaborForm=(()=>{
     };
   }
   function clear(){el("name").value="";el("msg").textContent="";menu();}
-  return {load,setData,active,bind,configure,read,result,clear};
+  return {load,setData,active,isolate,bind,configure,read,result,clear};
 })();

@@ -29,7 +29,8 @@ class Tests(unittest.TestCase):
             zj.parse_release(page+page.replace("23456","65432"), 2025)
 
     @patch.object(zj, "_download")
-    def test_fallback_provenance_and_strict_mode(self, get):
+    @patch("builtins.print")
+    def test_fallback_provenance_and_strict_mode(self, _log, get):
         get.side_effect = lambda url: "" if url.startswith(zj.BASE) else next(
             fixture(year) for year, urls in zj.RELEASES.items() if url in urls)
         self.assertEqual(zj.collect(), [

@@ -16,7 +16,8 @@ class Publication(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ld.validate("cn",[self.r[0],{**self.r[1],**bad}],self.now)
 
-    def test_failure_marks_previous_unavailable(self):
+    @patch("builtins.print")
+    def test_failure_marks_previous_unavailable(self, _log):
         with patch.object(ld.labor_eu,"collect",return_value={k:[dict(r,period="2019-Q"+str(i+1)) for i,r in enumerate(self.r)] for k in ld.EU}), \
              patch.object(ld.labor_il,"collect",return_value=[dict(r,period="2019-0"+str(i+1)) for i,r in enumerate(self.r)]), \
              patch.object(ld.labor_fx,"collect",return_value={k:[] for k in ld.FX}), \
