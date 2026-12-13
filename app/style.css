@@ -209,3 +209,65 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .tile .f{align-self:end}
 #pr-sub{margin-top:6px;max-width:68ch;line-height:1.65}
 @media(max-width:640px){.tile .h{display:grid;gap:1px}.tile .sym{text-align:right}.tile .s{font-size:11px}.tile .v{font-size:clamp(16px,5vw,20px)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .f{flex-wrap:wrap}}
+
+/* Calendar and daily controls share one chart, each retains its own date selection. */
+.price-intro,.price-tools,.month-controls,.basis,.month-fields,.quick{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;min-width:0
+}
+.price-intro{justify-content:flex-start;gap:18px;scroll-margin-block-start:90px}
+#pr-index{font-weight:700;min-width:min(100%,280px);max-width:100%}
+#pr-detail,.view[data-view=compare]>.card,.view[data-view=supplier] .card{grid-template-columns:minmax(0,1fr)}
+.price-tools{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.basis{font-size:14px;gap:8px;justify-content:flex-start}
+.basis select{font-weight:700;padding:6px 10px}
+.mode{display:inline-flex;gap:4px;border-radius:13px;background:#eef2f8;padding:4px;justify-self:start;max-width:100%}
+.mode button{flex:auto;border:none;font:700 14px var(--body);cursor:pointer;color:#435676;background:none;padding:10px 20px;border-radius:10px;min-height:40px}
+.mode button[aria-pressed=true]{color:white;background:#183666;box-shadow:0 2px 5px #142f5630}
+.month-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.month-fields select{min-width:0;width:100%;font-size:15px}
+#pr-monthly .field,#cmp-monthly .field{min-width:min(145px,100%)}
+#pr-custom,#cmp-custom{margin-top:12px}
+#pr-summary{font-size:18px;line-height:1.45;font-weight:700;color:#193867}
+#pr-summary:empty,#pr-kpis:empty{display:none}
+#pr-partial{font-size:14px;background:#fffaee;border-inline-start:3px solid #d49326;border-radius:9px;padding:9px 12px;color:#765010}
+#pr-partial bdi{font-weight:bold;margin-inline-start:6px}
+#pr-history summary{color:#2151a7;font-size:14px;font-weight:bold;cursor:pointer;padding-block:6px}
+#pr-detail .cv{direction:ltr}
+.quick{cursor:pointer;color:#1d4176;text-align:right;font:700 14px var(--body);border:1px solid #ccdcf3;background:linear-gradient(110deg,#f5f9ff,#edf4ff);border-radius:14px;padding:13px 16px}
+.quick b{font-size:16px}
+.quick small{font-size:14px;line-height:1.6;font-weight:400;display:block;margin-top:4px}
+.quick bdi{font-weight:700}
+.quick:hover{border-color:#82a1d2}
+.quick .down{color:#ae3649}.quick .up{color:#027353}
+.sources{color:#415575;line-height:1.65}
+#sp-monthly p{margin:8px 0 0}
+#sp-rows .conv input{width:auto}
+#pr-pill{font-size:14px}
+#pr-detail .pill.green,#cmp-table .pill.green{color:#057459}
+#pr-detail .pill.red,#cmp-table .pill.red{color:#b02e47}
+#pr-title .ltr{font-size:15px;color:var(--muted)}
+@media(max-width:640px){
+  .price-intro{gap:10px;flex-wrap:nowrap;scroll-margin-block-start:70px}
+  #pr-index{min-width:0;flex:1;font-size:15px}
+  .price-tools{padding-bottom:10px;gap:8px}
+  .mode,.month-fields,.basis{width:100%}
+  .mode button{font-size:14px;padding:6px 4px}
+  .month-fields{gap:8px}
+  .month-fields select,.basis select{font-size:14px;padding:8px 3px}
+  .basis{justify-content:space-between;font-size:13px}
+  .month-controls .seg,#pr-ranges,#cmp-ranges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .seg .btn{justify-content:center;padding:8px 6px;font-size:13px;min-height:36px}
+  #pr-summary{font-size:16px}
+  #pr-detail .detail-head h2{font-size:18px}
+  #pr-detail .detail-head{gap:4px}
+  #pr-sub{font-size:12px;line-height:1.5;margin-top:2px}
+  #pr-detail{gap:10px}
+  #pr-partial{font-size:13px;padding:7px 10px}
+  #pr-detail .kpi{min-width:0;padding:10px 8px}
+  #pr-detail .kpi .v{font-size:clamp(15px,4.6vw,19px)}
+  #pr-detail .kpi:only-child{grid-column:1/-1}
+  .quick{gap:6px;padding:10px 12px}
+  #pr-pill{font-size:13px}
+  #sp-rows .sp-row.fixed{grid-template-columns:1fr auto}
+  #sp-rows .sp-row select{padding-inline:4px;font-size:13.5px}
+}

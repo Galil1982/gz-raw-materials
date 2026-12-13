@@ -79,6 +79,8 @@ async function loadAll(force) {
   if(force && missing.length) throw Error("partial refresh");
   Object.keys(DATA).forEach(id=>delete DATA[id]);
   Object.assign(DATA, data); META=meta;
+  monthly=Months.build(data,meta.updated_at);
+  monthOptions=Months.list("2019-01",monthly.end).reverse().map(m=>`<option value="${m}">${Months.label(m)}</option>`).join("");
   SERIES=CATALOG.filter(s=>DATA[s.id]);
   if(!DATA[prSel]) prSel=SERIES[0].id;
   cmpSel=cmpSel.filter(id=>DATA[id]);
@@ -124,8 +126,8 @@ function segButtons(el, get, set) {
   el.onclick = e => { const b = e.target.closest("button"); if (!b) return;
     el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); set(b.dataset.r); };
 }
-function tileHtml(s, d, sub, chg, idPrefix, pressed) {
-  const n = d.v.length - 1;
+function tileHtml(s, d, sub, chg, idPrefix, pressed, n=d.v.length-1) {
+  if(n<0) return `<button class="tile" data-id="${s.id}" style="--tc:${s.color}" aria-pressed="${!!pressed}"><span class="l">${s.name} · ${s.sym}</span><span class="s">אין נתון בטווח שנבחר</span></button>`;
   const latest=d.d[n], prev=d.d[n-1], fx=s.ccy==="FX";
   const near=prev && (Date.parse(latest)-Date.parse(prev))<=86400000;
   const different=fx && d.src[n]!==d.src[n-1];
@@ -147,6 +149,7 @@ function tileHtml(s, d, sub, chg, idPrefix, pressed) {
 
 /* ---------- HOME ---------- */
 function renderHome() {
+  monthlyHome();
   const end = lastDateAll(), from1m = addPeriod(end, "1M");
   const nOk = SERIES.filter(s => DATA[s.id]).length;
   $("#home-facts").innerHTML = [[nOk, "מדדים במעקב"], ["2019", "תחילת המעקב"], ["×2", "בדיקות מתוכננות ביום"], [dmy(end), "נתון אחרון"]]
@@ -166,21 +169,286 @@ function renderHome() {
   if (!$("#q-base").value) $("#q-base").value = addPeriod(end, "1Y");
 }
 
+/* Monthly views always aggregate a single source series before limiting the dates. */
+const CU_REF="lme_cu_3m", CU_CLOSE="lme_cu_close";
+const copper=id=>id===CU_REF || id===CU_CLOSE;
+let monthly, monthOptions="";
+let prMonthly=store.get("prMonthly",false), cmpMonthly=store.get("cmpMonthly",false);
+const monthRange={pr:store.get("prMonthRange",{n:12}),cmp:store.get("cmpMonthRange",{n:12})};
+const monthlyPresets=[[3,"3 חודשים"],[6,"חצי שנה"],[12,"שנה"],[36,"3 שנים"],[60,"5 שנים"],[0,"הכול"]];
+const validYM=v=>/^\d{4}-(?:0[1-9]|1[012])$/.test(v) && v>="2019-01" && v<=monthly.end;
+function setMode(prefix,mode) {
+  document.querySelectorAll("#"+prefix+"-modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+  $("#"+prefix+"-daily").hidden=mode==="monthly";
+  $("#"+prefix+"-monthly").hidden=mode!=="monthly";
+}
+function setMonths(prefix,from,to) {
+  for (const [name,v] of [["from",from],["to",to]]) {
+    const sel=$("#"+prefix+"-month-"+name);
+    if(sel.dataset.end!==monthly.end) {
+      sel.innerHTML=monthOptions;
+      sel.dataset.end=monthly.end;
+    }
+    sel.value=validYM(v)?v:"";
+  }
+}
+function monthBounds(prefix) {
+  const state=monthRange[prefix];
+  const end=validYM(state.to) ? state.to : monthly.end;
+  const start=validYM(state.from) ? state.from : state.n===0?"2019-01":Months.shift(end,1-(state.n||12));
+  setMonths(prefix,start,end);
+  $("#"+prefix+"-month-ranges").innerHTML=monthlyPresets.map(([n,t])=>
+    `<button class="btn ghost" aria-pressed="${state.n===n}" data-n="${n}">${t}</button>`).join("");
+  return [start,end];
+}
+function selectPrice(id,asMonth=false) {
+  if(!DATA[id]) return;
+  prSel=id; prMonthly=asMonth;
+  store.set("ovSel",id);store.set("prMonthly",asMonth);
+  if(location.hash==="#prices") renderPrices();
+  else location.hash="prices";
+}
+function bindMonths() {
+  for(const [prefix,fn] of [["pr",renderPrices],["cmp",renderCompare]]) {
+    const changeRange=range=>{monthRange[prefix]=range;store.set(prefix+"MonthRange",range);fn();};
+    $("#"+prefix+"-month-ranges").onclick=e=>{
+      const btn=e.target.closest("button[data-n]");
+      if(btn) changeRange({n:Number(btn.dataset.n)});
+    };
+    for(const name of ["from","to"]) $("#"+prefix+"-month-"+name).onchange=()=>changeRange({
+      from:$("#"+prefix+"-month-from").value,to:$("#"+prefix+"-month-to").value
+    });
+  }
+  $("#pr-modes").onclick=e=>{
+    const mode=e.target.closest("button")?.dataset.mode;
+    if(mode==="monthly" && !prMonthly) selectPrice(copper(prSel)&&DATA[CU_REF]?CU_REF:prSel,true);
+    else if(mode==="close") selectPrice(CU_CLOSE);
+    else if(mode==="reference") selectPrice(CU_REF);
+    else if(mode==="daily") selectPrice(prSel);
+  };
+  $("#pr-index").onchange=e=>{
+    const id=e.target.value;
+    selectPrice(copper(id)&&prMonthly&&DATA[CU_REF]?CU_REF:id,prMonthly);
+  };
+  $("#pr-month-source").onchange=e=>selectPrice(e.target.value,true);
+  $("#monthly-link").onclick=()=>{
+    monthRange.pr={n:12}; store.set("prMonthRange",monthRange.pr);
+    selectPrice(CU_REF,true);
+  };
+  $("#cmp-modes").onclick=e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    cmpMonthly=b.dataset.mode==="monthly";store.set("cmpMonthly",cmpMonthly);renderCompare();
+  };
+  $("#sp-modes").onclick=e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    sp.monthly=b.dataset.mode==="monthly";renderSupplier();
+  };
+  for(const k of ["from","to"]) $("#sp-month-"+k).onchange=e=>{sp[k+"Month"]=e.target.value;calcSupplier();};
+}
+function renderPriceOptions(){
+  const cu=copper(prSel), primary=DATA[CU_CLOSE]?CU_CLOSE:CU_REF;
+  $("#pr-index").innerHTML=SERIES.filter(s=>!copper(s.id)||s.id===primary).map(s=>
+    `<option value="${s.id}">${copper(s.id)?"נחושת לשלושה חודשים · LME":s.name+" · "+s.sym}</option>`).join("");
+  $("#pr-index").value=cu?primary:prSel;
+  const mode=prMonthly?"monthly":!cu?"daily":prSel===CU_CLOSE?"close":"reference";
+  setMode("pr",mode);
+  for(const [name,id] of [["close",CU_CLOSE],["reference",CU_REF]]) {
+    $("#pr-modes [data-mode="+name+"]").hidden=!cu || !DATA[id];
+    $("#pr-month-source [value="+id+"]").disabled=!DATA[id];
+  }
+  $("#pr-modes [data-mode=daily]").hidden=cu;
+  $("#pr-basis").hidden=!prMonthly||!cu;
+  if(cu) $("#pr-month-source").value=prSel;
+  $("#pr-all").hidden=prMonthly;
+  $("#pr-history").hidden=true;
+  $("#pr-partial").hidden=true;
+  $("#pr-summary").textContent="";
+  $("#pr-chart").hidden=false;
+  $("#pr-kpis").innerHTML="";
+}
+function monthlyHome() {
+  const btn=$("#monthly-link");
+  btn.hidden=!DATA[CU_REF];
+  if(btn.hidden) return;
+  const rows=monthly.buckets(CU_REF), end=rows.get(monthly.end), prev=rows.get(Months.shift(monthly.end,-1));
+  $("#month-preview").innerHTML=end?.ok?
+    `${Months.label(end.ym)} · <bdi>${fmt(end.mean,2)}</bdi> דולר לטון`+
+    (prev?.ok?` · <bdi class="${cls(end.mean/prev.mean-1)}">${pct(end.mean/prev.mean-1)}</bdi> לעומת ${Months.label(prev.ym)}`:"")+
+    ` · ייחוס · Westmetall · עד ${dmy(end.last)}`:"לצפייה בממוצעי הייחוס של Westmetall";
+}
+const kpi=(l,v,sub)=>`<div class="kpi"><span class="l">${l}</span><span class="v">${v}</span><span class="s">${sub}</span></div>`;
+function priceMonths(from,to) {
+  const s=BYID[prSel], d=DATA[prSel], rows=monthly.buckets(prSel);
+  const months=Months.list(from,to), points=months.map(k=>rows.get(k));
+  const ok=points.filter(p=>p?.ok), a=ok.at(0), b=ok.at(-1);
+  const complete=ok.length===months.length && ok.length>1;
+  const dec=Math.max(2,s.dec), price=p=>fmt(p.mean,dec);
+  const source=p=>sourceAt(s,d,p.stop);
+  const change=complete?b.mean/a.mean-1:null;
+  const pill=$("#pr-pill"), summary=$("#pr-summary");
+  $("#pr-title").innerHTML=`${s.name} <span class="muted ltr">${s.sym}</span> · ממוצע חודשי`;
+  $("#pr-sub").textContent=`${s.unit} · ממוצע המחירים שפורסמו בכל חודש · ${sourceAt(s,d,d.d.length-1)} · נתון אחרון ${dmy(d.d.at(-1))}`;
+  const current=rows.get(monthly.current);
+  if(current && current.count && to===monthly.end && from<=to) {
+    const partial=$("#pr-partial");
+    partial.hidden=false;
+    partial.innerHTML=`<strong>${Months.label(monthly.current)} · חודש חלקי</strong> <bdi>${price(current)}</bdi> ${s.unit} · ${current.count} תצפיות עד ${dmy(current.last)} · ${source(current)}. מחוץ להשוואה.`;
+  }
+  pill.className="pill "+(change>0?"green":change<0?"red":"gray");
+  pill.innerHTML=complete?`<bdi>${pct(change)}</bdi> בתקופה`:`${ok.length} חודשים זמינים`;
+  if(!months.length) summary.textContent="חודש ההתחלה מאוחר מחודש הסיום. יש לשנות את הטווח.";
+  else if(!ok.length) summary.textContent="אין חודש שהסתיים עם מספיק נתונים בטווח שנבחר."+(s.short?" להיסטוריה ארוכה יותר בחר במחירי ייחוס.":"");
+  else if(ok.length<months.length) summary.textContent=`יש נתונים ל־${ok.length} מתוך ${months.length} חודשים. אין שינוי מחושב לכל הטווח.`+(s.short?" להיסטוריה משנת 2019 בחר במחירי ייחוס.":"");
+  else if(ok.length===1) summary.textContent="בחר שני חודשים שונים כדי לחשב את השינוי.";
+  else {
+    const direction=change>0?"עלה":change<0?"ירד":"נשאר ללא שינוי";
+    summary.innerHTML=`הממוצע ${direction}${change?` ב־<bdi>${pctT(Math.abs(change))}</bdi>`:""} בין ${Months.label(a.ym)} ל${Months.label(b.ym)}.`;
+  }
+  if(b) {
+    const prev=rows.get(Months.shift(b.ym,-1));
+    const one=p=>kpi(Months.label(p.ym),price(p),p.count+" תצפיות · עד "+dmy(p.last));
+    $("#pr-kpis").innerHTML=(a!==b ? one(a) : "")+one(b)+
+      (complete?kpi("שינוי בממוצע",`<span class="${cls(change)}">${pct(change)}</span>`,ok.length+" חודשים"):"")+
+      (prev?.ok && ok.length>2 && prev.ym>=from ? kpi("לעומת החודש הקודם",pct(b.mean/prev.mean-1),Months.label(b.ym)+" מול "+Months.label(prev.ym)):"");
+  }
+  const cv=$("#pr-chart");
+  cv.hidden=ok.length<2;
+  if(!cv.hidden) {
+    const o=baseOpt();
+    o.grid.left=innerWidth<600?72:95;
+    o.xAxis={...o.xAxis,type:"category",data:months.map(Months.label),boundaryGap:false};
+    o.yAxis={...axisStyle,type:"value",scale:true,axisLabel:{color:"#67708A",formatter:v=>fmt(v,s.ccy==="FX"?5:0)}};
+    o.dataZoom[1].labelFormatter=i=>Months.label(months[i]||from);
+    o.tooltip.confine=true;
+    o.tooltip.valueFormatter=v=>fmt(v,dec);
+    o.series=[{name:"ממוצע",type:"line",symbol:"circle",symbolSize:6,showSymbol:ok.length<25,connectNulls:false,
+      data:points.map(p=>p?.ok?p.mean:null),lineStyle:{width:2.6,color:s.color},itemStyle:{color:s.color},areaStyle:{color:s.color+"16"}}];
+    const c=chart(cv); c.setOption(o,true);c.resize();
+  } else charts["pr-chart"]?.clear();
+  $("#pr-history").hidden=!months.length;
+  $("#pr-month-table").innerHTML='<thead><tr><th>חודש</th><th>ממוצע</th><th>תצפיות</th><th>עד תאריך</th><th>מקור</th></tr></thead><tbody>'+
+    months.slice().reverse().map(k=>{
+      const p=rows.get(k);
+      return `<tr><td>${Months.label(k)}</td>`+(p?.ok?
+        `<td class="n">${price(p)}</td><td>${p.count}</td><td>${dmy(p.last)}</td><td>${source(p)}</td>`:
+        `<td colspan="4">${p?.reason||"אין נתונים"}</td>`)+"</tr>";
+    }).join("")+"</tbody>";
+}
+
+function renderMonthCompare(from, to) {
+  const el = $("#cmp-chart"), table = $("#cmp-table"), note = $("#cmp-note");
+  const validMonth = ym => /^\d{4}-(0[1-9]|1[0-2])$/.test(ym);
+  const keys = validMonth(from) && validMonth(to) && from < to && to <= monthly.end
+    ? Months.list(from, to) : [];
+  const ranked = [], excluded = [];
+  if (keys.length) for (const id of new Set(cmpSel)) {
+    const s = BYID[id];
+    if (!s) continue;
+    const buckets = monthly.buckets(id), rows = keys.map(key => buckets.get(key));
+    const gap = rows.findIndex(row => !row?.ok);
+    if (gap !== -1) {
+      const reason = rows[gap]?.reason || "אין נתונים לחודש זה";
+      excluded.push({s, reason: Months.label(keys[gap]) + " · " + reason});
+      continue;
+    }
+    const first = rows[0], last = rows.at(-1);
+    ranked.push({s, first, last, change: last.mean / first.mean - 1,
+      values: rows.map(row => 100 * (row.mean / first.mean))});
+  }
+  ranked.sort((a,b) => b.change - a.change);
+  note.hidden = false;
+  note.textContent = !keys.length ? "בחרו שני חודשים שונים שכבר הסתיימו, מהמוקדם למאוחר."
+    : !cmpSel.length ? "בחרו מדדים להשוואה."
+    : !ranked.length ? "אין מדד עם נתונים מלאים לכל התקופה. נסו לקצר אותה או לבחור מדד אחר."
+    : "ממוצע " + Months.label(from) + " נקבע ל־100 בכל מדד. השינוי נמדד עד ממוצע " + Months.label(to) + "."
+      + (excluded.length ? " מדדים עם חודשים חסרים מופיעים בנפרד בתחתית הטבלה." : "");
+
+  table.replaceChildren();
+  const add = (parent, tag, text, css = "") => {
+    const node = document.createElement(tag);
+    node.className = css; node.textContent = text;
+    parent.append(node); return node;
+  };
+  const head = table.createTHead().insertRow(), body = table.createTBody();
+  for (const title of ["#", "מדד וממוצעים", "שינוי"]) add(head, "th", title);
+  if (keys.length && (ranked.length || excluded.length)) {
+    [...ranked, ...excluded].forEach(({s, first, last, change, reason}, i) => {
+      const tr = body.insertRow();
+      add(tr, "td", reason ? "—" : String(i + 1));
+      const desc = add(tr, "td", "");
+      desc.style.whiteSpace = "normal"; desc.style.overflowWrap = "anywhere";
+      add(desc, "span", "", "dot").style.setProperty("--c", s.color);
+      add(desc, "strong", s.name + " ");
+      add(desc, "bdi", s.sym, "small muted ltr");
+      if (reason) {
+        add(desc, "div", reason, "small");
+      } else {
+        const prices = add(desc, "div", "", "small"), places = Math.max(2, s.dec);
+        prices.append(Months.label(from) + " ");
+        add(prices, "bdi", fmt(first.mean, places), "ltr");
+        prices.append(" · " + Months.label(to) + " ");
+        add(prices, "bdi", fmt(last.mean, places), "ltr");
+        prices.append(" " + s.unit);
+      }
+      const d = DATA[s.id];
+      if (d) {
+        const idx = last?.stop ?? d.d.length - 1;
+        add(desc, "div", sourceAt(s,d,idx) + " · " + (last ? "עד " : "נתון אחרון ") + dmy(d.d[idx]), "muted small");
+      }
+      const value = add(tr, "td", "", "n");
+      if (reason) value.textContent = "—";
+      else add(value, "span", pct(change), "pill " + (change > 0 ? "green" : change < 0 ? "red" : "gray"));
+    });
+  } else {
+    const empty = add(body.insertRow(), "td", note.textContent, "muted");
+    empty.colSpan = 3; empty.style.whiteSpace = "normal";
+  }
+
+  if (!ranked.length) {
+    echarts.getInstanceByDom(el)?.clear();
+    el.hidden = true; return;
+  }
+  el.hidden = false;
+  const o = baseOpt();
+  o.grid = {left: 8, right: 26, top: 46, bottom: 48, containLabel: true};
+  o.legend = {top: 0, type: "scroll", icon: "roundRect", textStyle: {color: "#1A2440"}};
+  const ticks = new Map(keys.map(key => [Months.label(key), key.slice(5) + "/" + key.slice(2,4)]));
+  o.xAxis = {type: "category", data: [...ticks.keys()], boundaryGap: false,
+    axisLabel: {color: "#67708A", hideOverlap: true, formatter: label => ticks.get(label)}};
+  o.yAxis = {type: "value", scale: true, splitNumber: 4, ...axisStyle};
+  o.tooltip.confine = true;
+  o.tooltip.renderMode = "richText";
+  o.tooltip.valueFormatter = v => fmt(v,2);
+  delete o.dataZoom[1].labelFormatter;
+  o.series = ranked.map(({s, values}, i) => ({
+    name: s.name + " " + s.sym, type: "line", data: values, showSymbol: keys.length <= 12,
+    symbol: "circle", symbolSize: 6, lineStyle: {width: 2.2, color: s.color}, itemStyle: {color: s.color},
+    markLine: i ? undefined : {silent: true, symbol: "none", label: {show: false},
+      lineStyle: {type: "dashed", color: "#AFC0DB"}, data: [{yAxis: 100}]}
+  }));
+  const graph = chart(el);
+  graph.resize(); graph.setOption(o, true);
+}
+
 /* ---------- PRICES ---------- */
-let prRange = store.get("ovRange", "1Y"), prCustom = store.get("ovCustom", {}), prSel = store.get("ovSel", "lme_cu_close");
+let prRange = store.get("ovRange", "1M"), prCustom = store.get("ovCustom", {}), prSel = store.get("ovSel", "lme_cu_close");
 function renderPrices() {
+  renderPriceOptions();
+  if(prMonthly) return priceMonths(...monthBounds("pr"));
   const [from, to] = rangeDates(prRange, prCustom);
   $("#pr-custom").classList.toggle("hidden", prRange !== "CUSTOM");
   $("#pr-tiles").innerHTML = SERIES.map(s=>{
     const d=DATA[s.id], c=change(d,from,to);
     const label=!c?"אין השוואה":Date.parse(c.d0)-Date.parse(from)>3*864e5?"מ־"+dmy(c.d0):"בתקופה";
-    return tileHtml(s,d,label,c?.r,"ps",s.id===prSel);
+    const i=idxLE(d,to);
+    return tileHtml(s,d,label,c?.r,"ps",s.id===prSel,i>=0 && d.d[i]>=from ? i : -1);
   }).join("");
   SERIES.forEach(s => { const el = document.getElementById("ps_" + s.id); if (el && DATA[s.id] && el.offsetParent) spark(el, DATA[s.id], from, to, s.color); });
   renderDetail(from, to);
 }
 function renderDetail(from, to) {
   const s = BYID[prSel], d = DATA[prSel];
+  if(!d) return;
   $("#pr-title").innerHTML = `${s.name} <span class="muted ltr" style="font-size:15px">${s.sym}</span>` + ((s.id==="lme_cu_3m" || s.id==="lme_cu_close") ? '<button class="ib" data-ib="mcu">?</button>' : "");
   const tail=d.d.length-1;
   const details=[s.unit, sideLabel(s,d,tail),sourceAt(s,d,tail),"נתון אחרון "+dmy(d.d[tail])];
@@ -191,13 +459,22 @@ function renderDetail(from, to) {
   $("#pr-sub").textContent=details.join(" · ");
   if(s.id.startsWith("comex_hg")) $("#pr-sub").textContent+=" סדרת החוזים עשויה לעבור מחודש מסירה אחד לאחר.";
   const pill = $("#pr-pill");
-  if (!d) { chart($("#pr-chart")).clear(); $("#pr-kpis").innerHTML = ""; pill.className = "pill gray"; pill.textContent = "אין נתונים"; return; }
+  
   const c = change(d, from, to);
   pill.className = "pill " + (!c ? "gray" : c.r > 0 ? "green" : c.r < 0 ? "red" : "gray");
   pill.textContent = c ? (c.r >= 0 ? "▲ " : "▼ ") + pctT(c.r) + " בתקופה" : "אין נתונים בטווח";
-  if(!c) {chart($("#pr-chart")).clear(); $("#pr-kpis").innerHTML='<p class="muted">בטווח זה אין שתי תצפיות להשוואה.</p>';return;}
+  if(!c) {
+    const i=idxLE(d,to),single=i>=0 && d.d[i]>=from;
+    charts["pr-chart"]?.clear(); $("#pr-chart").hidden=true;
+    pill.textContent=single?"תצפית יחידה":"אין נתונים בטווח";
+    if(single) $("#pr-kpis").innerHTML=kpi(dmy(d.d[i]),fmt(d.v[i],s.dec),sourceAt(s,d,i));
+    $("#pr-summary").textContent=from>to?"תאריך ההתחלה מאוחר מתאריך הסיום.":"אין שתי תצפיות להשוואה בטווח שנבחר.";
+    return;
+  }
   const a=c.a,b=c.b;
-  if(d.d[0]>from && (Date.parse(d.d[0])-Date.parse(from))>3*864e5) pill.textContent="מ־"+dmy(c.d0)+" · "+pct(c.r);
+  const truncated=d.d[0]>from && (Date.parse(d.d[0])-Date.parse(from))>3*864e5;
+  if(truncated) pill.innerHTML=`מ־${dmy(c.d0)} · <bdi>${pct(c.r)}</bdi>`;
+  $("#pr-summary").innerHTML=`<bdi>${fmt(c.v1,s.dec)}</bdi> ${s.unit} ב־${dmy(c.d1)} · ${c.r===0?"ללא שינוי":(c.r>0?"עלייה":"ירידה")+" של <bdi>"+pctT(Math.abs(c.r))+"</bdi>"} לעומת ${dmy(c.d0)}.`+(truncated?" מוצג החלק הזמין בלבד.":"");
   if(s.ccy==="FX") $("#pr-sub").textContent+=" התחלה · "+sourceAt(s,d,a)+" · סוף · "+sourceAt(s,d,b);
   const pts = []; let hi = -Infinity, lo = Infinity, hiD, loD;
   for (let i = a; i <= b; i++) { pts.push([d.d[i], d.v[i]]); if (d.v[i] > hi) { hi = d.v[i]; hiD = d.d[i]; } if (d.v[i] < lo) { lo = d.v[i]; loD = d.d[i]; } }
@@ -206,7 +483,12 @@ function renderDetail(from, to) {
   o.yAxis = { type: "value", scale: true, ...axisStyle, axisLabel: { color: "#67708A", formatter: v => fmt(v, Math.min(s.dec, 3)) } };
   o.series = [{ type: "line", data: pts, symbol: "none", lineStyle: { width: 2.2, color: s.color },
     areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: s.color + "30" }, { offset: 1, color: s.color + "00" }]) } }];
+  o.tooltip.confine=true;
+  o.grid.left=s.ccy==="FX"?82:70;
+  o.grid.right=28;
+  o.yAxis.axisLabel.formatter=v=>fmt(v,s.ccy==="FX"?6:Math.min(4,s.dec));
   chart($("#pr-chart")).setOption(o, true);
+  chart($("#pr-chart")).resize();
   $("#pr-kpis").innerHTML = c ? [
     ["תחילת תקופה", fmt(c.v0, s.dec), dmy(c.d0)], ["סוף תקופה", fmt(c.v1, s.dec), dmy(c.d1)],
     ['שינוי מצטבר<button class="ib" data-ib="chg">?</button>', `<span class="${cls(c.r)}">${pct(c.r)}</span>`, `${(b - a + 1).toLocaleString()} תצפיות`],
@@ -220,6 +502,9 @@ function renderDetail(from, to) {
 let cmpSel = store.get("cmpSel", ["lme_cu_3m", "comex_hg", "cny_usd"]), cmpRange = store.get("cmpRange", "1Y"), cmpCustom = store.get("cmpCustom", {});
 function renderCompare() {
   $("#cmp-select").innerHTML = SERIES.map(s => `<button class="chip" data-id="${s.id}" style="--c:${s.color}" aria-pressed="${cmpSel.includes(s.id)}"><i></i>${s.name} <small class="ltr">${s.sym}</small></button>`).join("");
+  setMode("cmp",cmpMonthly?"monthly":"daily");
+  if(cmpMonthly) return renderMonthCompare(...monthBounds("cmp"));
+  $("#cmp-note").hidden=true;$("#cmp-chart").hidden=false;
   $("#cmp-custom").classList.toggle("hidden", cmpRange !== "CUSTOM");
   const [from, to] = rangeDates(cmpRange, cmpCustom);
   const o = baseOpt(); const rows = [];
@@ -236,7 +521,7 @@ function renderCompare() {
     const pts = []; for (let i = c.a; i <= c.b; i++) pts.push([d.d[i], d.v[i] / c.v0 * 100]);
     o.series.push({ name: `${s.name} ${s.sym}`, type: "line", data: pts, symbol: "none", lineStyle: { width: 2.2, color: s.color }, itemStyle: { color: s.color } });
   });
-  chart($("#cmp-chart")).setOption(o, true);
+  chart($("#cmp-chart")).setOption(o, true);chart($("#cmp-chart")).resize();
   rows.sort((x, y) => (y.c ? y.c.r : -9) - (x.c ? x.c.r : -9));
   $("#cmp-table").innerHTML = `<thead><tr><th>#</th><th>מדד</th><th>מתאריך</th><th class="hide-m">ערך</th><th>עד תאריך</th><th class="hide-m">ערך</th><th>שינוי</th></tr></thead><tbody>` +
     rows.map(({ s, c }, i) => c ? `<tr><td>${i + 1}</td><td><span class="dot" style="--c:${s.color}"></span><span class="tk">${s.name}</span> <span class="muted small ltr">${s.sym}</span><small class="muted" style="display:block">${sourceAt(s,DATA[s.id],c.b)}</small>${(new Date(c.d0) - new Date(from)) > 10 * 864e5 ? ` <span class="pill yellow">נתונים מ-${dmy(c.d0)}</span>` : ""}</td>
@@ -269,6 +554,12 @@ function valAt(id, date, usd) {
   return { v, used, lag: (new Date(date) - new Date(used)) / 864e5 };
 }
 function renderSupplier() {
+  setMode("sp",sp.monthly?"monthly":"daily");
+  if(sp.monthly) {
+    if(!sp.fromMonth) sp.fromMonth=Months.shift(monthly.end,-1);
+    if(!sp.toMonth) sp.toMonth=monthly.end;
+    setMonths("sp",sp.fromMonth,sp.toMonth);
+  }
   $("#sp-base").value = sp.base; $("#sp-now").value = sp.now; $("#sp-demand").value = sp.demand; $("#sp-price").value = sp.price;
   $("#sp-rows").innerHTML = spRowsHtml(); calcSupplier();
 }
@@ -278,7 +569,9 @@ function calcSupplier() {
   const D = sp.demand === "" ? null : +sp.demand / 100;
   const answer = (color, q, a, p) => `<div class="answer" style="--sc:${color}"><span class="q">${q}</span><span class="a">${a}</span>${p ? `<p>${p}</p>` : ""}</div>`;
   const stop = msg => { out.innerHTML = `<h2>התשובה</h2>` + answer("var(--muted)", "לא ניתן לחשב", msg); };
-  if (!sp.base || !sp.now || sp.base >= sp.now) return stop("בחר תאריך בסיס מוקדם מתאריך הבדיקה.");
+  const range=sp.monthly ? (validYM(sp.fromMonth)&&validYM(sp.toMonth)?Months.label(sp.fromMonth)+" עד "+Months.label(sp.toMonth):"") : dmy(sp.base)+" עד "+dmy(sp.now);
+  if(sp.monthly && (!range || sp.fromMonth>=sp.toMonth)) return stop("בחר שני חודשים שהסתיימו, מהמוקדם למאוחר.");
+  if (!sp.monthly && (!sp.base || !sp.now || sp.base >= sp.now)) return stop("בחר תאריך בסיס מוקדם מתאריך הבדיקה.");
   if (sum > 100) return stop(`סך המשקלות ${sum}%, יותר מ-100%. תקן את המשקלות.`);
   if(sum<=0 || sp.rows.some(r=>+r.w<0 || !Number.isFinite(+r.w))) return stop("נדרש משקל חיובי לכל רכיב פעיל.");
   let J = 0; const lines = [];
@@ -286,11 +579,22 @@ function calcSupplier() {
     const s = BYID[r.id], w = (+r.w || 0) / 100; if (!w) continue;
     if(!s || !DATA[r.id] || r.id==="jtgroup") return stop("מדד שנשמר אינו זמין לחישוב. יש לבחור מדד אחר.");
     const usd = r.usd && s.ccy === "CNY";
-    const a = valAt(r.id, sp.base, usd), b = valAt(r.id, sp.now, usd);
-    if (!a || !b) return stop(`אין נתונים ל-${s.name} בתאריכים שנבחרו, ולכן אין מסקנה.`);
     const series=DATA[r.id];
-    notes.push(s.name+" · "+sourceAt(s,series,idxLE(series,a.used))+" עד "+sourceAt(s,series,idxLE(series,b.used))+" · "+dmy(b.used));
-
+    let a,b;
+    if(sp.monthly) {
+      const rows=monthly.buckets(r.id,usd);
+      const first=rows.get(sp.fromMonth),last=rows.get(sp.toMonth);
+      for(const [ym,row] of [[sp.fromMonth,first],[sp.toMonth,last]]) {
+        if(!row?.ok) return stop(`${s.name} · ${Months.label(ym)} · ${row?.reason||"אין נתונים לחודש זה"}. אין מסקנה.`);
+      }
+      a={v:first.mean};b={v:last.mean};
+      const print=p=>`${Months.label(p.ym)} · <bdi>${fmt(p.mean,Math.max(s.dec,2))}</bdi> (${p.count} תצפיות עד ${dmy(p.last)})`;
+      notes.push(`${s.name} · ${sourceAt(s,series,last.stop)}${usd?" × FRED · המרה יומית לדולר":""} · ${usd?"דולר לטון":s.unit}<br>${print(first)}<br>${print(last)}`);
+    } else {
+      a=valAt(r.id,sp.base,usd); b=valAt(r.id,sp.now,usd);
+      if (!a || !b) return stop(`אין נתונים ל${s.name} בתאריכים שנבחרו, ולכן אין מסקנה.`);
+      notes.push(s.name+" · "+sourceAt(s,series,idxLE(series,a.used))+" עד "+sourceAt(s,series,idxLE(series,b.used))+" · "+dmy(b.used));
+    }
     if (s.ccy === "CNY" && !usd) notes.push(`${s.name} מחושב ביואן ללא המרה לדולר.`);
     const rr = b.v / a.v - 1; J += w * rr;
     lines.push(`<tr><td><span class="dot" style="--c:${s.color}"></span>${s.name} <span class="muted small ltr">${s.sym}</span></td><td class="n">${(w * 100).toFixed(0)}%</td>
@@ -298,24 +602,24 @@ function calcSupplier() {
   }
   const price = +sp.price > 0 ? +sp.price : null;
   let color, a, p;
-  if (D == null) { color = "var(--brand)"; a = `העלות השתנתה ב-${pctT(J)}`; p = "הזן כמה אחוז הספק מבקש כדי לקבל מסקנה."; }
-  else if (D <= J + 0.005) { color = "var(--green)"; a = "הדרישה נתמכת"; p = `הספק מבקש ${pctT(D)} והשינוי המחושב הוא ${pctT(J)} לפי המשקלות שהוזנו.`; }
+  if (D == null) { color = "var(--brand)"; a = J===0?"העלות לא השתנתה":`העלות ${J>0?"עלתה":"ירדה"} ב־<bdi>${pctT(Math.abs(J))}</bdi>`; p = "הזן כמה אחוז הספק מבקש כדי לקבל מסקנה."; }
+  else if (D <= J + 1e-12) { color = "var(--green)"; a = "הדרישה נתמכת"; p = `הספק מבקש ${pctT(D)} והשינוי המחושב הוא ${pctT(J)} לפי המשקלות שהוזנו.`; }
   else if (J <= 0) { color = "var(--red)"; a = "הדרישה לא נתמכת"; p = `העלויות לפי השוק ירדו או לא השתנו (${pctT(J)}), והספק מבקש ${pctT(D)}. מומלץ לדחות ולבקש פירוט עלויות.`; }
   else if (D - J <= 0.02) { color = "var(--amber)"; a = "נתמכת חלקית"; p = `הספק מבקש ${pctT(D)} והשוק תומך ב-${pctT(J)}. מומלץ להציע עד ${pctT(J)}.`; }
   else { color = "var(--red)"; a = `גבוהה ב-${((D - J) * 100).toFixed(1)} נק' אחוז`; p = `השוק תומך ב-${pctT(J)} בלבד. מומלץ להציע עד ${pctT(J)} ולבקש מהספק פירוט מבנה עלויות.`; }
-  out.innerHTML = `<div class="card-h"><h2>התשובה</h2><span class="muted small">${dmy(sp.base)} עד ${dmy(sp.now)}</span></div>
+  out.innerHTML = `<div class="card-h"><h2>התשובה</h2><span class="muted small">${range}</span></div>
     ${answer(color, "האם השוק תומך בדרישת הספק?", a, p)}
     <div class="nums">
-      <div class="nb"><span class="l">שינוי עלות מוצדק</span><span class="v ${cls(J)}">${pct(J)}</span><span class="s">לפי המדדים והמשקלות</span></div>
+      <div class="nb"><span class="l">שינוי עלות משוקלל</span><span class="v ${cls(J)}">${pct(J)}</span><span class="s">לפי המדדים והמשקלות</span></div>
       <div class="nb"><span class="l">הספק מבקש</span><span class="v">${D == null ? "—" : pct(D)}</span><span class="s">${D == null ? "לא הוזן" : "פער " + pct(D - J)}</span></div>
-      ${price ? `<div class="nb"><span class="l">מחיר מוצדק ליחידה</span><span class="v">${fmt(price * (1 + J), 2)}</span><span class="s">במקום ${fmt(price, 2)} היום</span></div>
+      ${price ? `<div class="nb"><span class="l">אומדן מחיר ליחידה</span><span class="v">${fmt(price * (1 + J), 2)}</span><span class="s">במקום ${fmt(price, 2)} היום</span></div>
       <div class="nb"><span class="l">מחיר שהספק מבקש</span><span class="v">${D == null ? "—" : fmt(price * (1 + D), 2)}</span><span class="s">${D == null || D <= J ? "" : "חיסכון אפשרי " + fmt(price * (D - J), 2) + " ליחידה"}</span></div>` : ""}
     </div>
     <details class="how" open><summary>פירוט החישוב</summary>
       <div class="tbl"><table><thead><tr><th>רכיב</th><th>משקל</th><th>שינוי במדד</th><th>השפעה</th></tr></thead><tbody>${lines.join("")}
       <tr><td>קבוע</td><td class="n">${100 - sum}%</td><td class="n">0.00%</td><td class="n">0.00%</td></tr>
       <tr><td><b>סה"כ</b></td><td></td><td></td><td class="n ${cls(J)}"><b>${pct(J)}</b></td></tr></tbody></table></div></details>
-    ${notes.length ? `<ul class="warn">${notes.map(n => `<li>${n}</li>`).join("")}</ul>` : ""}
+    ${notes.length ? `<ul class="warn sources">${notes.map(n => `<li>${n}</li>`).join("")}</ul>` : ""}
     <p class="muted small" style="margin:0">רמת ודאות: ${notes.length ? "בינונית" : "תלויה בדיוק המשקלות"}. החישוב מניח שהמשקלות נכונים ושהספק קונה במחירי שוק. הוא לא כולל מלאי ישן, חוזים קבועים, גידור, הובלה ושינויים ברווחיות.</p>`;
 }
 function bindSupplier() {
@@ -362,6 +666,7 @@ async function init() {
   try { await loadAll(); }
   catch (e) { $("#stamp").textContent = "שגיאה בטעינת נתונים"; console.error(e); return; }
   sp = store.get("sp", null) || SP_DEFAULT();
+  bindMonths();
   segButtons($("#pr-ranges"), () => prRange, r => { prRange = r; store.set("ovRange", r); renderPrices(); });
   segButtons($("#cmp-ranges"), () => cmpRange, r => { cmpRange = r; store.set("cmpRange", r); renderCompare(); });
   const end = lastDateAll();
@@ -370,15 +675,17 @@ async function init() {
     obj.from = $(`#${p}-from`).value; obj.to = $(`#${p}-to`).value;
     [["from", `#${p}-from`], ["to", `#${p}-to`]].forEach(([k, sel]) => $(sel).addEventListener("change", e => { obj[k] = e.target.value; store.set(key, obj); fn(); }));
   });
-  $("#pr-tiles").onclick = e => { const t = e.target.closest(".tile[data-id]"); if (!t) return; prSel = t.dataset.id; store.set("ovSel", prSel);
-    document.querySelectorAll("#pr-tiles .tile").forEach(x => x.setAttribute("aria-pressed", x === t)); renderDetail(...rangeDates(prRange, prCustom));
-    if (innerWidth < 900) $("#pr-detail").scrollIntoView({ behavior: "smooth" }); };
-  const openPrices = id => { prSel = id; store.set("ovSel", id); location.hash = "prices"; };
+  $("#pr-tiles").onclick=e=>{
+    const t=e.target.closest(".tile[data-id]"); if(!t) return;
+    selectPrice(t.dataset.id);
+    $(".price-intro").scrollIntoView({behavior:"smooth"});
+  };
+  const openPrices=id=>selectPrice(id);
   $("#home-tiles").onclick = e => { const t = e.target.closest(".tile[data-id]"); if (t) openPrices(t.dataset.id); };
   ["#home-up", "#home-down"].forEach(s => { $(s).onclick = e => { const t = e.target.closest(".drow"); if (t) openPrices(t.dataset.id); }; });
   $("#cmp-select").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; const id = b.dataset.id;
     cmpSel = cmpSel.includes(id) ? cmpSel.filter(x => x !== id) : [...cmpSel, id]; store.set("cmpSel", cmpSel); renderCompare(); };
-  $("#q-go").onclick = () => { sp.demand = $("#q-demand").value; if ($("#q-base").value) sp.base = $("#q-base").value; sp.now = lastDateAll(); store.set("sp", sp); location.hash = "supplier"; };
+  $("#q-go").onclick = () => { sp.monthly=false; sp.demand = $("#q-demand").value; if ($("#q-base").value) sp.base = $("#q-base").value; sp.now = lastDateAll(); store.set("sp", sp); location.hash = "supplier"; };
   $("#refresh").onclick = async () => { const b = $("#refresh"); b.classList.add("busy"); b.disabled = true;
     try { await loadAll(true); route(); } catch { $("#stamp").textContent = "אין חיבור. מוצגים הנתונים האחרונים"; }
     b.classList.remove("busy"); b.disabled = false; };
