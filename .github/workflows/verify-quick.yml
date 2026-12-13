@@ -1,36 +1,11 @@
-name: Check supplier comparisons, data sources and privacy
+name: Verify deployed material and supplier-currency comparisons
 on:
   push:
     branches: [verify-quick-20261213]
 permissions:
   contents: read
 jobs:
-  verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Unit tests, release contracts and formulas
-        run: |
-          python -m pip install -q -r requirements.txt playwright
-          python -m unittest discover -s tests -v
-          for x in app/*.js sw.js; do node --check "$x"; done
-          node --test tests/*.test.cjs
-      - name: Verify public quick comparison and labor in Chrome and WebKit
-        run: |
-          python -m playwright install --with-deps webkit > /dev/null
-          python tests/browser_quick.py --webkit
-          python tests/browser_labor.py --webkit
-  private:
+  live:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -40,43 +15,92 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: pip
-      - name: Verify original market and private comparisons with ephemeral credentials
+      - name: Check published files against checked release
         run: |
-          python -m pip install -q -r requirements.txt playwright
-          python -u publish_data.py --browser
-  layout:
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          import time
+          root='https://galil1982.github.io/gz-raw-materials/'
+          for name in ['index.html','sw.js','app/labor-form.js?v=5.2','app/labor.js?v=5.2','app/app.js?v=5.2','app/style.css?v=5.2','app/quick-math.js?v=5.2','app/quick.js?v=5.2','data/quick_fx.json','data/quick_fx.csv']:
+              expected=Path(name.split('?')[0]).read_bytes()
+              for n in range(15):
+                  try:
+                      if urlopen(root+name,timeout=12).read()==expected:break
+                  except OSError: pass
+                  time.sleep(8)
+              else: raise AssertionError('Check release assets '+name)
+              print('PASS live file',name)
+          PY
+      - name: Exercise published calculator and check privacy
+        run: |
+          python -m pip install -q playwright
+          python -m playwright install --with-deps webkit > /dev/null
+          python tests/browser_quick.py --live --webkit
+  direct:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Capture public comparison for layout review
-        run: |
-          python -m pip install -q playwright pillow
-          PYTHONPATH=tests python - <<'PY'
-          from browser_labor import site
-          from playwright.sync_api import sync_playwright
-          from PIL import Image
-          from io import BytesIO
-          from base64 import b64encode
-          with site(False) as url,sync_playwright() as pw:
-              browser=pw.chromium.launch(channel="chrome",headless=True)
-              for w,h in ((390,850),(1320,930)):
-                  ctx=browser.new_context(viewport={'width':w,'height':h},service_workers='block')
-                  page=ctx.new_page()
-                  page.set_default_timeout(6000)
-                  page.on("pageerror",lambda e:print("js failure",e))
-                  page.goto(url+"#supplier",wait_until="networkidle")
-                  print("PUBLIC TEXT",page.locator("body").inner_text()[:550])
-                  im=Image.open(BytesIO(page.screenshot()))
-                  if w>1000: im.thumbnail((1000,840))
-                  output=BytesIO()
-                  im.save(output,format="WEBP",quality=77)
-                  data=b64encode(output.getvalue()).decode()
-                  for i in range(0,len(data),2400):
-                      print(f"PIC{w} "+data[i:i+2400])
-                  ctx.close()
-              browser.close()
-          PY
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Open the exact shared comparison and check country mappings offline
+      run: |
+        python -m pip install -q playwright
+        python - <<'PY'
+        from playwright.sync_api import sync_playwright
+        import time, json,csv
+        from pathlib import Path
+        d=json.loads(Path('data/quick_fx.json').read_text())
+        with open('data/quick_fx.csv') as f:
+            raw=list(csv.DictReader(f))
+        rows={(r['currency'],r['date']):float(r['usd_per_unit']) for r in raw}
+        assert len(rows)==len(raw)
+        for code,values in d['rates'].items():
+            for day,v in values:
+                assert rows.pop((code,day))==v
+        assert not rows
+        print('PASS CSV and JSON',len(raw))
+        with sync_playwright() as pw:
+            url='https://galil1982.github.io/gz-raw-materials/'
+            browser=pw.chromium.launch(channel='chrome',headless=True)
+            ctx=browser.new_context(viewport={'width':390,'height':844})
+            page=ctx.new_page()
+            errs=[]
+            p=page.locator
+            page.on('pageerror',lambda e:errs.append(str(e)))
+            page.set_default_timeout(12500)
+            page.goto(url+'#copper-china',wait_until='networkidle')
+            page.wait_for_function('() => navigator.serviceWorker.controller !== null')
+            p('#qc-local').wait_for()
+            assert page.url==url+'#supplier'
+            print('PASS public view',p('#qc-period').inner_text(),p('#qc-summary').inner_text(),p('#qc-effect').inner_text())
+            assert p('#qc-basis').input_value()=='comex_hg_t' and p('#qc-country').input_value()=='cn'
+            assert p('#qc-local').bounding_box()['y'] + p('#qc-local').bounding_box()['height'] < p('#tabs').bounding_box()['y']
+            page.reload(wait_until="networkidle")
+            p('#qc-local').wait_for()
+            cached=p('#qc-numbers').inner_text()
+            ctx.set_offline(True)
+            page.reload(wait_until="networkidle")
+            p('#qc-local').wait_for()
+            assert p('#qc-numbers').inner_text()==cached
+            countries=p('#qc-country option').evaluate_all("opts=>opts.map(o=>o.value)")
+            assert len(countries)==30
+            mapping=dict(cn='CNY',il='ILS',tw='TWD',pl='PLN',cz='CZK',hu='HUF',ro='RON',se='SEK',dk='DKK')
+            n=0
+            for country in countries:
+                p('#qc-country').select_option(country)
+                cc=mapping.get(country,'EUR')
+                assert p('#qc-pair').input_value()=='USD' and cc+'/USD' in p('#qc-pair option:checked').inner_text()
+                for quote in ['USD','EUR','ILS']:
+                    if quote==cc:continue
+                    p('#qc-pair').select_option(quote)
+                    assert p('#qc-local').is_visible() and '%' in p('#qc-local').inner_text(),(country,quote)
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                    n+=1
+            print('PASS live link, offline reopening,',len(countries),'countries and',n,'currency combinations')
+            assert not errs
+            browser.close()
+        PY
