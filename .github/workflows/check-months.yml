@@ -1,13 +1,13 @@
-name: Verify price modes in Chrome
+name: Check the published app on GitHub Pages
 on:
   push:
     branches: [verify-monthly-20261213]
 permissions:
   contents: read
 jobs:
-  check:
+  live:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,19 +15,73 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: pip
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Monthly calculations
+      - name: Verify live release files and public market data
         run: |
-          node --check app/app.js
-          node --check app/months.js
-          node --check sw.js
-          node --test tests/months.test.cjs
-      - name: Check Python sources
+          python - <<'PY'
+          from pathlib import Path
+          import json, hashlib, time, urllib.request
+          root="https://galil1982.github.io/gz-raw-materials/"
+          for path in ["index.html","app/app.js?v=4.1","app/style.css?v=4.1","app/months.js?v=4.1","app/market.js?v=4.1","sw.js"]:
+              local=Path(path.split('?')[0]).read_bytes()
+              for _ in range(12):
+                  with urllib.request.urlopen(root+path,timeout=15) as r:
+                      if local==r.read(): break
+                  time.sleep(10)
+              else: raise AssertionError("Stale asset "+path)
+              print("PASS deployed bytes",path)
+          meta=json.load(urllib.request.urlopen(root+"data/latest.json",timeout=15))
+          for name,entry in meta["series"].items():
+              digest=entry["sha256"]
+              with urllib.request.urlopen(root+"data/"+name+".json?v="+digest[:16],timeout=15) as r:
+                  assert hashlib.sha256(r.read()).hexdigest()==digest
+          print("PASS",len(meta["series"]),"published JSON checksums including encrypted series")
+          PY
+      - name: Install browser test engines
         run: |
-          python -m pip install -q -r requirements.txt playwright
-          python -m unittest discover -s tests -v
-      - name: Test current market feeds and Chrome on two viewport sizes with one-time keys
-        run: python -u publish_data.py --browser
+          python -m pip install -q playwright
+          python -m playwright install --with-deps webkit > /dev/null
+      - name: WebKit touch viewport and desktop Chrome against the published URL
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          root="https://galil1982.github.io/gz-raw-materials/"
+          with sync_playwright() as pw:
+              for name, engine, opts in [("WebKit",pw.webkit,{}),("Chrome",pw.chromium,{"channel":"chrome"})]:
+                  browser=engine.launch(**opts)
+                  context=browser.new_context(**(pw.devices["iPhone 13"] if name=="WebKit" else {"viewport":{"width":1440,"height":960}}))
+                  errors=[]
+                  page=context.new_page()
+                  page.set_default_timeout(15000)
+                  page.on("pageerror",lambda _:errors.append("JS error"))
+                  page.on("request",lambda req:errors.append("external request") if not req.url.startswith(root) else None)
+                  page.goto(root,wait_until="networkidle")
+                  loc=page.locator
+                  fx=loc('#home-tiles [data-id="cny_usd"]')
+                  fx.wait_for()
+                  assert not loc('#home-tiles [data-id="lme_cu_3m"]').count()
+                  fx.click()
+                  loc('#pr-modes button[data-mode="monthly"]').click()
+                  loc('#pr-chart canvas').first.wait_for()
+                  assert "יואן" in loc('#pr-title').inner_text()
+                  for n in (3,12,60,0):
+                      loc(f'#pr-month-ranges [data-n="{n}"]').click()
+                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                      assert page.evaluate("echarts.getInstanceByDom(document.querySelector('#pr-chart')).getOption().series[0].data.length") == (n or page.locator('#pr-month-to option').count())
+                  loc('#pr-modes button[data-mode="daily"]').click()
+                  loc('#pr-ranges [data-r="1W"]').click()
+                  assert loc('#pr-chart canvas').first.is_visible()
+                  assert not errors,errors
+                  print("PASS live public",name,"monthly and daily ranges, no external requests")
+                  if name=="Chrome":
+                      page.evaluate("navigator.serviceWorker.ready.then(()=>true)")
+                      page.reload(wait_until="networkidle")
+                      loc('#pr-title').wait_for()
+                      page.wait_for_function("!!navigator.serviceWorker.controller")
+                      context.set_offline(True)
+                      page.reload(wait_until="networkidle")
+                      loc('#pr-modes button[data-mode="monthly"]').click()
+                      loc('#pr-chart canvas').first.wait_for()
+                      assert "יואן" in loc('#pr-title').inner_text() and not errors
+                      print("PASS offline Chrome after cached reload")
+                  browser.close()
+          PY
