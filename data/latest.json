@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12 20:37 UTC",
+ "updated_at": "2026-12-13 07:21 UTC",
  "series": {
   "lme_cu_3m": {
    "name": "נחושת LME 3 חודשים",
@@ -11,7 +11,7 @@
    "first": "2019-01-02",
    "last": "2026-12-11",
    "last_value": 12055.5,
-   "age_days": 1,
+   "age_days": 2,
    "stale": false,
    "rows": 2010
   },
@@ -25,7 +25,7 @@
    "first": "2019-01-02",
    "last": "2026-12-11",
    "last_value": 9251.0,
-   "age_days": 1,
+   "age_days": 2,
    "stale": false,
    "rows": 1926
   },
@@ -38,8 +38,8 @@
    "status": "OK",
    "first": "2019-01-02",
    "last": "2026-12-11",
-   "last_value": 5.388999938964844,
-   "age_days": 1,
+   "last_value": 5.464000225067139,
+   "age_days": 2,
    "stale": false,
    "rows": 2001
   },
@@ -51,11 +51,11 @@
    "source": "yahoo",
    "status": "OK",
    "first": "2019-01-01",
-   "last": "2026-12-12",
-   "last_value": 6.672299861907959,
+   "last": "2026-12-13",
+   "last_value": 6.676199913024902,
    "age_days": 0,
    "stale": false,
-   "rows": 2068
+   "rows": 2069
   },
   "usd_twd": {
    "name": "טאיוואני לדולר (חישוב ביניים)",
@@ -67,7 +67,7 @@
    "first": "2019-01-01",
    "last": "2026-12-11",
    "last_value": 33.036598205566406,
-   "age_days": 1,
+   "age_days": 2,
    "stale": false,
    "rows": 2068
   },
@@ -81,7 +81,7 @@
    "first": "2019-01-04",
    "last": "2026-12-11",
    "last_value": 628.0,
-   "age_days": 1,
+   "age_days": 2,
    "stale": false,
    "rows": 1935
   },
@@ -95,7 +95,7 @@
    "first": "2020-04-22",
    "last": "2026-12-11",
    "last_value": 9.0600004196167,
-   "age_days": 1,
+   "age_days": 2,
    "stale": false,
    "rows": 1611
   },
@@ -107,11 +107,11 @@
    "source": "calculated",
    "status": "OK",
    "first": "2019-01-01",
-   "last": "2026-12-12",
-   "last_value": 0.14987336011515043,
+   "last": "2026-12-13",
+   "last_value": 0.14978580824835017,
    "age_days": 0,
    "stale": false,
-   "rows": 2068
+   "rows": 2069
   },
   "twd_usd": {
    "name": "TWD/USD",
@@ -123,7 +123,7 @@
    "first": "2019-01-01",
    "last": "2026-12-11",
    "last_value": 0.030269460365671304,
-   "age_days": 1,
+   "age_days": 2,
    "stale": false,
    "rows": 2068
   }
