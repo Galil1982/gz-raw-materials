@@ -127,7 +127,50 @@ const Quick=(()=>{
       byId("basis").disabled=opts.length<2;
     }
   }
-  function home(){fields("home");Offer.home();}
+  function preview(){
+    Home.sync();
+    const [from,to]=Home.windowDates(),id=state.basis,s=BYID[id],cc=local(),quote=state.pair;
+    const box=$("#home-preview-summary"),legend=$("#home-preview-legend"),plot=$("#home-preview-chart"),source=$("#home-preview-source");
+    const fail=msg=>{
+      $("#home-preview-ask").hidden=true;box.textContent=msg;legend.replaceChildren();source.textContent="";$("#home-period").textContent="";
+      plot.hidden=true;charts["home-preview-chart"]?.clear();
+    };
+    if(!s||!DATA[id])return fail("יש לבחור מדד זמין.");
+    if(!Offer.on()&&!Home.valid())return fail("בחר תאריך התחלה מוקדם מתאריך הסיום.");
+    const rates={...daily,CNY:DATA.cny_usd,TWD:DATA.twd_usd};
+    Offer.setup();
+    const model=Offer.on()?Offer.compute(rates):QuickMath.calculate({
+      price:DATA[id],base:s.ccy,local:cc,quote,rates,country:state.country,from,to,all:Home.selection().range==="ALL"});
+    if(model.error)return fail(model.error+" לשינוי תקופות עם עבודה, פתח את בדיקת הספק.");
+    const {start,end,changes}=model;
+    const format=Offer.on()?Offer.changeDate:dmy;
+    $("#home-period").textContent=format(start.date)+" עד "+format(end.date);
+    const name=types[state.material][0];
+    box.textContent="מחיר ה"+name+" ב"+money[cc]+" "+directions(changes.localCost)+".";
+    const items=[
+      ["quote","material",name+" ב"+money[quote],"#b5611b",id==="comex_hg"?4:2],
+      ["fx","fx",cc+"/"+quote,"#275fbe",6],
+      ["local","localCost",name+" ב"+money[cc],"#007c72",id==="comex_hg"?4:2]
+    ];
+    if(Offer.on())items.push(["wage","labor","עבודה ב"+quote,"#7047b3",2]);
+    legend.innerHTML=items.map(([_,key,label,c])=>'<span><i class="dot" style="--c:'+c+'"></i><bdi>'+label+'</bdi> <bdi>'+pct(changes[key])+'</bdi></span>').join("");
+    const notes=[labels[id],sourceAt(s,DATA[id],DATA[id].d.length-1)+" · "+dmy(DATA[id].d.at(-1))];
+    for(const cur of new Set([cc,quote,s.ccy])){
+      if(cur==="USD")continue;
+      const f=rates[cur];
+      notes.push(cur+"/USD · "+sourceAt({},f,f.d.length-1)+" · "+dmy(f.d.at(-1)));
+    }
+    if(Offer.on())notes.push(byId("labor-source").textContent,...model.warnings);
+    else if(model.carries)notes.push("נתון קודם מסומן בגרף לפי תאריך המקור.");
+    if(id==="brass_idx")notes.push("הערכה, ללא פרמיה ועיבוד.");
+    source.textContent=notes.join(" · ");
+    Offer.result(model);
+    const extra=$("#home-preview-ask");
+    extra.hidden=byId("offer").hidden;
+    if(!extra.hidden)extra.textContent=byId("breakdown").hidden?"לבדיקת השפעה על המוצר, הזן את משקלות העלות בבדיקת הספק.":byId("outcome").textContent+" עלות משוקללת "+byId("total").textContent;
+    plot.hidden=false;draw(model,items,plot);
+  }
+  function home(){fields("home");Offer.home();preview();}
   function bind(){
     restore();
     Offer.bind(state,render);
@@ -145,7 +188,10 @@ const Quick=(()=>{
         save();
       };
     }
-    byId("compare","home").onclick=()=>{location.hash="supplier";};
+    byId("compare","home").onclick=()=>{
+      if(!Offer.on()&&Home.valid()){Object.assign(state,Home.selection());save();}
+      location.hash="supplier";
+    };
     byId("basis").onchange=e=>pick(e.target.value,"qc");
     for(const k of ["from","to"])byId(k).oninput=e=>{
       state[k]=e.target.value;
@@ -187,9 +233,9 @@ const Quick=(()=>{
     byId("error").hidden=true;byId("result").hidden=false;
     const name=types[state.material][0],pair=cc+"/"+quote;
     const items=[
-      ["quote","material",name+" ב"+money[quote],"#b5611b",2],
+      ["quote","material",name+" ב"+money[quote],"#b5611b",id==="comex_hg"?4:2],
       ["fx","fx",pair,"#275fbe",6],
-      ["local","localCost",name+" ב"+money[cc],"#007c72",2]
+      ["local","localCost",name+" ב"+money[cc],"#007c72",id==="comex_hg"?4:2]
     ];
     byId("summary").textContent="מחיר ה"+name+" ב"+money[cc]+" "+directions(changes.localCost)+".";
     const fx=changes.fx;
@@ -250,8 +296,8 @@ const Quick=(()=>{
     if(id==="comex_hg_t")detail("מחיר חוזה COMEX הרציף הומר מדולר לליברה לדולר לטון לפי מקדם 2,204.62. מחירי LME זמינים בקישור האישי.");
     draw(model,items);
   }
-  function draw({points,start},items){
-    const graph=chart(byId("chart")),opt=baseOpt();
+  function draw({points,start},items,container=byId("chart")){
+    const graph=chart(container),opt=baseOpt();
     graph.resize();
     opt.grid={top:14,left:10,right:20,bottom:12,containLabel:true};
     opt.dataZoom=[];
@@ -274,5 +320,5 @@ const Quick=(()=>{
     }));
     graph.setOption(opt,true);
   }
-  return {bind,render,home,load,setRates,example,option};
+  return {bind,render,home,preview,load,setRates,example,option};
 })();

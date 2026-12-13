@@ -35,6 +35,9 @@ jobs:
           node --check app/labor.js
           node --check app/supplier-math.js
           node --check app/offer.js
+          node --check app/home.js
+          node --check app/compare.js
+          node --check app/refresh.js
           node --check app/quick.js
           node --check app/quick-math.js
           node --test tests/*.test.cjs

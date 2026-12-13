@@ -28,8 +28,8 @@ const Offer=(()=>{
       for(const key of ["demand","mw","lw","from","to"])if(typeof prev[key]==="string")val[key]=prev[key];
     }
     el("lci").onchange=e=>{val.on=e.target.checked;save();render();};
-    $("#home-lci").onchange=e=>{val.on=e.target.checked;save();};
-    $("#q-demand").oninput=e=>{val.demand=e.target.value;save();};
+    $("#home-lci").onchange=e=>{val.on=e.target.checked;save();Quick.preview();};
+    $("#q-demand").oninput=e=>{val.demand=e.target.value;save();Quick.preview();};
     for(const k of ["from","to"])el("l"+k).onchange=e=>{val[k]=e.target.value;save();render();};
     for(const k of ["demand","mw","lw"])el(k).oninput=e=>{
       val[k]=e.target.value;save();weights();summary();
@@ -49,6 +49,7 @@ const Offer=(()=>{
     const country=state.country,[title,source,description]=info(country);
     for(const k of ["demand","mw","lw"])el(k).value=val[k];
     el("lci").checked=on();
+    el("lci-tag").textContent=title.includes("LCI")?"(LCI)":"";
     el("kind").textContent=Labor.countries[country]+" · "+(title.includes("LCI")?"עלות מעסיק לשעה":title);
     el("labor-settings").hidden=!on();
     el("ranges").hidden=on();el("custom").hidden=on()||state.range!=="CUSTOM";
