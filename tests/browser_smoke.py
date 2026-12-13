@@ -38,6 +38,10 @@ def check(browser, base, width, height, key, row):
         for name in PUBLIC + (PRIVATE if unlocked else []):
             tile(name).locator(".v").wait_for()
         assert not loc('[data-id*="2424"]').count() and not issues
+        for fx in ["cny_usd","twd_usd"]:
+            assert "Yahoo" in tile(fx).inner_text() or "FRED" in tile(fx).inner_text()
+            assert "יומי" not in tile(fx).inner_text() or "היסטוריה" not in tile(fx).inner_text()
+        assert page.evaluate("location.hash.indexOf('view=') < 0")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if not unlocked:
             assert all(not tile(name).count() for name in PRIVATE)
@@ -47,6 +51,9 @@ def check(browser, base, width, height, key, row):
         expected = f"{row['value']:,.2f}"
         day = date.fromisoformat(row["date"]).strftime("%d.%m.%Y")
         assert expected in close.locator(".v").inner_text() and day in close.inner_text()
+        assert "ייחוס" in tile("lme_cu_3m").inner_text()
+        assert "ללא פרמיה" in tile("brass_idx").inner_text()
+        assert loc("#market-note").is_hidden()
         close.click()
         page.wait_for_url(base + "#prices")
         loc("#pr-sub").wait_for()

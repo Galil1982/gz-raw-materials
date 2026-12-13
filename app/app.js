@@ -4,8 +4,8 @@
 const CATALOG = [
   {id:"lme_cu_close", name:"נחושת · סגירה", sym:"LME 3M", unit:"$ לטון", ccy:"USD",dec:2,color:"#BD6A28",label:"מחיר סגירה", source:"Stock Market Data",short:true},
   {id:"lme_cu_3m", name:"נחושת · ייחוס", sym:"LME 3M",unit:"$ לטון",ccy:"USD",dec:2,color:"#C98A1E",label:"מחיר ייחוס בצהריים",source:"Westmetall"},
-  {id:"cny_usd", name:"יואן סיני",sym:"CNY/USD",unit:"$ ליואן",ccy:"FX",dec:6,color:"#D5566B"},
-  {id:"twd_usd", name:"דולר טאיוואני",sym:"TWD/USD",unit:"$ לדולר טאיוואני",ccy:"FX",dec:6,color:"#2F6BE0"},
+  {id:"cny_usd", name:"יואן סיני",sym:"CNY/USD",unit:"$ ליואן",ccy:"FX",dec:8,color:"#D5566B"},
+  {id:"twd_usd", name:"דולר טאיוואני",sym:"TWD/USD",unit:"$ לדולר טאיוואני",ccy:"FX",dec:8,color:"#2F6BE0"},
   {id:"dce_pp", name:"פוליפרופילן",sym:"PP0",unit:"יואן לטון",ccy:"CNY",dec:0,color:"#1597A6",source:"AKShare / Sina",label:"סגירת החוזה הראשי"},
   {id:"comex_hg", name:"נחושת COMEX",sym:"HG=F",unit:"$ לליברה",ccy:"USD",dec:4,color:"#6E63D9",source:"Yahoo Finance",label:"סדרת חוזים רציפה"},
   {id:"lme_cu_cash",name:"נחושת · מזומן",sym:"LME Cash",unit:"$ לטון",ccy:"USD",dec:2,color:"#AC6434",source:"Westmetall",label:"מחיר למזומן"},
@@ -131,7 +131,7 @@ function tileHtml(s, d, sub, chg, idPrefix, pressed) {
   const different=fx && d.src[n]!==d.src[n-1];
   if(idPrefix==="hs") {
     sub=prev ? "מ־"+dmy(prev).slice(0,5) : "תצפית יחידה";
-    if(different || s.id.startsWith("comex_hg")) {chg=null;sub=different?"שער אחרון · Yahoo":"חוזה רציף";}
+    if(different || s.id.startsWith("comex_hg")) {chg=null;sub=different?"היסטוריה · FRED":"חוזה רציף";}
     else if(near) sub="שינוי יומי";
   }
   const caption=sideLabel(s,d,n);
@@ -171,7 +171,11 @@ let prRange = store.get("ovRange", "1Y"), prCustom = store.get("ovCustom", {}), 
 function renderPrices() {
   const [from, to] = rangeDates(prRange, prCustom);
   $("#pr-custom").classList.toggle("hidden", prRange !== "CUSTOM");
-  $("#pr-tiles").innerHTML = SERIES.map(s => DATA[s.id] ? tileHtml(s, DATA[s.id], "בתקופה", (change(DATA[s.id], from, to) || {}).r, "ps", s.id === prSel) : "").join("");
+  $("#pr-tiles").innerHTML = SERIES.map(s=>{
+    const d=DATA[s.id], c=change(d,from,to);
+    const label=!c?"אין השוואה":Date.parse(c.d0)-Date.parse(from)>3*864e5?"מ־"+dmy(c.d0):"בתקופה";
+    return tileHtml(s,d,label,c?.r,"ps",s.id===prSel);
+  }).join("");
   SERIES.forEach(s => { const el = document.getElementById("ps_" + s.id); if (el && DATA[s.id] && el.offsetParent) spark(el, DATA[s.id], from, to, s.color); });
   renderDetail(from, to);
 }
@@ -185,6 +189,7 @@ function renderDetail(from, to) {
   if(s.id==="lme_cu_3m") details.push("מחיר ייחוס לשלושה חודשים, נפרד ממחיר הסגירה.");
   if(s.id==="brass_idx") details.push("60% נחושת ו־40% אבץ לפי מחירי מזומן.");
   $("#pr-sub").textContent=details.join(" · ");
+  if(s.id.startsWith("comex_hg")) $("#pr-sub").textContent+=" סדרת החוזים עשויה לעבור מחודש מסירה אחד לאחר.";
   const pill = $("#pr-pill");
   if (!d) { chart($("#pr-chart")).clear(); $("#pr-kpis").innerHTML = ""; pill.className = "pill gray"; pill.textContent = "אין נתונים"; return; }
   const c = change(d, from, to);
@@ -249,8 +254,8 @@ function spRowsHtml() {
   const opts=id=>(!DATA[id] || id==="jtgroup"?'<option selected disabled>בחרו מדד זמין</option>':"") + SERIES.filter(s=>s.id!=="jtgroup").map(s => `<option value="${s.id}" ${s.id === id ? "selected" : ""}>${s.sym} · ${s.name}</option>`).join("");
   const sum = spSum();
   return sp.rows.map((r, i) => { const s = BYID[r.id]||{ccy:"",color:"#9ba3ad"};
-    const conv = s.ccy === "CNY" ? `<label class="conv"><input type="checkbox" data-i="${i}" data-k="usd" ${r.usd ? "checked" : ""}> המרה לדולר</label>`
-      : s.ccy === "JPY" ? `<span class="conv">ביין, ללא המרה</span>` : `<span class="conv">בדולר</span>`;
+    const conv = !DATA[r.id] ? `<span class="conv">חסר מדד</span>` : s.ccy === "CNY" ? `<label class="conv"><input type="checkbox" data-i="${i}" data-k="usd" ${r.usd ? "checked" : ""}> המרה לדולר</label>`
+      : `<span class="conv">בדולר</span>`;
     return `<div class="sp-row" style="border-inline-start:4px solid ${s.color}"><select data-i="${i}" data-k="id" aria-label="מדד">${opts(r.id)}</select>
       <input type="number" min="0" max="100" step="1" data-i="${i}" data-k="w" value="${r.w}" aria-label="משקל באחוזים">${conv}
       <button class="x" data-del="${i}" title="מחק">×</button></div>`; }).join("") +
@@ -285,7 +290,7 @@ function calcSupplier() {
     if (!a || !b) return stop(`אין נתונים ל-${s.name} בתאריכים שנבחרו, ולכן אין מסקנה.`);
     const series=DATA[r.id];
     notes.push(s.name+" · "+sourceAt(s,series,idxLE(series,a.used))+" עד "+sourceAt(s,series,idxLE(series,b.used))+" · "+dmy(b.used));
-    if (s.ccy === "JPY") notes.push(`${s.name} (${s.sym}) הוא מחיר מניה ביפן ולא מחיר חומר גלם.`);
+
     if (s.ccy === "CNY" && !usd) notes.push(`${s.name} מחושב ביואן ללא המרה לדולר.`);
     const rr = b.v / a.v - 1; J += w * rr;
     lines.push(`<tr><td><span class="dot" style="--c:${s.color}"></span>${s.name} <span class="muted small ltr">${s.sym}</span></td><td class="n">${(w * 100).toFixed(0)}%</td>
@@ -349,7 +354,10 @@ function show(v) {
   Object.values(charts).forEach(c => c.resize());
   scrollTo(0, 0);
 }
-const route = () => show(location.hash.slice(1) || "home");
+const route = () => {
+  if (location.hash.startsWith("#view=")) {location.reload(); return;}
+  show(location.hash.slice(1) || "home");
+};
 async function init() {
   try { await loadAll(); }
   catch (e) { $("#stamp").textContent = "שגיאה בטעינת נתונים"; console.error(e); return; }
