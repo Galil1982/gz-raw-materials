@@ -1,7 +1,8 @@
-"""NBS annual nominal wages, employees in urban private manufacturing (CNY).
-No interpolation, estimates, all-industry totals or non-private tables.
+"""NBS annual nominal wages, urban private manufacturing and regional employees (CNY).
+Regional figures cover all industries and are not added to manufacturing.
 """
 from datetime import date
+from functools import lru_cache
 from decimal import Decimal
 import re
 from urllib.parse import urljoin, urlsplit
@@ -29,6 +30,7 @@ def _official(url):
     return p.scheme == "https" and p.netloc == "www.stats.gov.cn" and p.path.startswith("/sj/")
 
 
+@lru_cache(maxsize=32)
 def _download(url):
     import requests
     if not _official(url):
@@ -40,12 +42,17 @@ def _download(url):
     return r.content.decode("utf-8-sig")
 
 
-def parse_release(page, year):
+REGIONS = {"东部地区": "east", "中部地区": "central", "西部地区": "west", "东北地区": "northeast"}
+
+
+def _parse(page, year, regional):
     """Identify the private-industry table by caption, headers, metric and change."""
     doc = html.fromstring(page)
-    caption = re.compile(rf"{year}年城镇私营单位分行业(?:门类)?就业人员年平均工资")
+    group = "区域" if regional else "行业"
+    label = r"(?:四大)?区域" if regional else r"行业(?:门类)?"
+    caption = re.compile(rf"{year}年城镇私营单位分{label}就业人员年平均工资")
     title = ""
-    rows = set()
+    rows = {name: set() for name in (REGIONS if regional else ["制造业"])}
     in_table = None
     # NBS sometimes renders the same article several times for different devices.
     # Keep the nearest visible text even when a caption is split over nested spans.
@@ -56,12 +63,12 @@ def parse_release(page, year):
         cells = [_clean(el.text_content()) for el in part.xpath("./th|./td")]
         if not cells:
             continue
-        if cells[0] == "行业":
+        if cells[0] == group:
             in_table = None
             if (len(cells) == 4 and cells[1:3] == [f"{year}年", f"{year-1}年"]
                     and "增长" in cells[3] and caption.search(title)):
                 in_table = part.xpath("ancestor::table[1]")[0]
-        elif (cells[0] == "制造业" and in_table is not None
+        elif (cells[0] in rows and in_table is not None
               and part.xpath("ancestor::table[1]")[0] is in_table):
             if len(cells) != 4 or not all(re.fullmatch(r"[1-9]\d{3,6}", x) for x in cells[1:3]):
                 raise ValueError(f"Unexpected NBS wage scale in {year}")
@@ -71,11 +78,22 @@ def parse_release(page, year):
                 raise ValueError(f"Missing NBS growth rate in {year}")
             if abs(Decimal(now-old)*100/old - Decimal(growth)) > Decimal("0.055"):
                 raise ValueError(f"NBS wage growth does not reconcile for {year}")
-            rows.add((now, old))
-    if len(rows) != 1:
-        raise ValueError(f"NBS private manufacturing {year}: found {len(rows)} distinct rows")
-    now, old = rows.pop()
-    return {year-1: old, year: now}
+            rows[cells[0]].add((now, old))
+    parsed = {}
+    for name, pairs in rows.items():
+        if len(pairs) != 1:
+            raise ValueError(f"NBS private {name} {year}: found {len(pairs)} distinct rows")
+        now, old = pairs.pop()
+        parsed[REGIONS.get(name, "manufacturing")] = {year-1: old, year: now}
+    return parsed
+
+
+def parse_release(page, year):
+    return _parse(page, year, False)["manufacturing"]
+
+
+def parse_regions(page, year):
+    return _parse(page, year, True)
 
 
 def _discover(today):
@@ -110,14 +128,26 @@ def _discover(today):
     return extra
 
 
-def collect():
+def _collect(regional):
     releases = {**RELEASES, **_discover(date.today())}
-    observations = {}
+    groups = {}
     for y, url in sorted(releases.items()):
-        for yr, amount in parse_release(_download(url), y).items():
-            if yr in observations and observations[yr]["value"] != amount:
-                print(f"NBS revised private manufacturing wages for {yr} in {y} release")
-            observations[yr] = dict(period=str(yr), value=float(amount), source=url)
-    if sorted(observations) != list(range(2019, max(releases)+1)):
+        for group, pair in _parse(_download(url), y, regional).items():
+            obs = groups.setdefault(group, {})
+            for yr, amount in pair.items():
+                if yr in obs and obs[yr]["value"] != amount:
+                    print(f"NBS revised {group} wages for {yr} in {y} release")
+                obs[yr] = dict(period=str(yr), value=float(amount), source=url)
+    if any(sorted(obs) != list(range(2019, max(releases)+1)) for obs in groups.values()):
         raise ValueError("Incomplete NBS annual coverage")
-    return [observations[y] for y in sorted(observations)]
+    return {group: [obs[y] for y in sorted(obs)] for group, obs in groups.items()}
+
+
+def collect():
+    """Annual manufacturing wages nationwide, not regional averages."""
+    return _collect(False)["manufacturing"]
+
+
+def collect_regions():
+    """Independent regional all-industry averages, not industrial wages."""
+    return _collect(True)
