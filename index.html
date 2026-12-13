@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" href="app/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app/style.css?v=4.1">
+<link rel="stylesheet" href="app/style.css?v=5.1">
 </head>
 <body>
 <header class="banner">
@@ -164,6 +164,42 @@
     <div class="intro"><h2>בדיקת דרישת ספק</h2><p class="muted">הזן את מבנה העלות של המוצר אצל הספק. החישוב בדולר, ומה שתזין נשמר רק במכשיר הזה.</p></div>
     <div class="two">
       <div class="card">
+        <div class="labor-bar">
+          <button id="lb-toggle" class="btn ghost" aria-expanded="false" aria-controls="lb-panel">+ הוסף כוח אדם</button>
+          <select id="lb-saved" aria-label="בדיקות שמורות" hidden></select>
+        </div>
+        <section id="lb-panel" hidden aria-label="עלות כוח אדם">
+          <div class="lb-controls">
+            <div class="field"><label for="lb-country">מדינת הייצור</label><select id="lb-country"></select></div>
+            <div class="field"><label for="lb-weight">חלק העבודה בעלות (%)</label><input id="lb-weight" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="לפי המוצר"></div>
+          </div>
+          <div class="field" id="lb-region"><label for="lb-area">בסיס להשוואה בסין</label><select id="lb-area"></select></div>
+          <div class="lb-controls">
+            <div class="field"><label for="lb-from">תקופת הבסיס</label><select id="lb-from"></select></div>
+            <div class="field"><label for="lb-to">תקופת הבדיקה</label><select id="lb-to"></select></div>
+          </div>
+          <div class="labor-readout">
+            <div><b id="lb-metric"></b><strong class="num" id="lb-local"></strong></div>
+            <span id="lb-figures"></span><span id="lb-fx"></span>
+          </div>
+          <div class="small" id="lb-note"></div>
+          <div class="small muted" id="lb-source"></div>
+          <details class="lb-fold" id="lb-extra">
+            <summary>טענת הספק ופריון העבודה</summary>
+            <div class="lb-controls">
+              <div class="field"><label for="lb-claim" id="lb-claim-label">עליית השכר לפי הספק (%)</label><input id="lb-claim" type="number" step="any" inputmode="decimal" placeholder="רשות"></div>
+              <div class="field" id="lb-productivity"><label for="lb-prod" id="lb-prod-label">שינוי בתפוקה (%)</label><input id="lb-prod" type="number" step="any" inputmode="decimal" placeholder="רשות"></div>
+            </div>
+            <p class="small muted" id="lb-explain"></p>
+          </details>
+          <details class="lb-fold" id="lb-trend">
+            <summary>היסטוריה ומקור הנתונים</summary>
+            <div id="lb-chart" class="cv"></div>
+            <div id="lb-history" class="tbl"></div>
+          </details>
+          <label class="hwarn" id="lb-overlap" hidden><input type="checkbox" id="lb-confirm"> <span id="lb-overlap-label"></span></label>
+        </section>
+        <div id="sp-regular">
         <div class="mode" id="sp-modes" role="group" aria-label="שיטת חישוב">
         <button data-mode="daily" aria-pressed="true">לפי תאריכים</button>
         <button data-mode="monthly" aria-pressed="false">ממוצעים חודשיים</button>
@@ -179,6 +215,7 @@
           <div class="field"><label for="sp-base">מועד המחיר הקודם</label><input type="date" id="sp-base"></div>
           <div class="field"><label for="sp-now">מועד הבדיקה</label><input type="date" id="sp-now"></div>
           </div>
+        </div>
         <div class="filters">
           <div class="field"><label for="sp-demand">העלאה שהספק דורש (%)</label><input type="number" id="sp-demand" step="0.1" inputmode="decimal" placeholder="לדוגמה 8"></div>
           <div class="field"><label for="sp-price">מחיר נוכחי ליחידה</label><input type="number" id="sp-price" step="0.01" inputmode="decimal" placeholder="אופציונלי"></div>
@@ -189,7 +226,16 @@
           <button class="btn ghost" id="sp-add">+ הוסף רכיב</button>
           <button class="btn ghost" id="sp-reset">איפוס</button>
         </div>
-        <p class="hwarn">כאשר בוחרים המרה לדולר, עלות חומר הגלם כוללת את השינוי בשער המטבע. הוסף "יואן מול דולר" רק לעלויות המקומיות של הספק (שכר, אנרגיה, תקורה), כדי לא לספור את המטבע פעמיים.</p>
+        <details id="lb-store" class="lb-fold" hidden>
+          <summary>שמירת בדיקה לפי ספק ומוצר</summary>
+          <div class="lb-save-row">
+            <input id="lb-name" type="text" maxlength="60" aria-label="שם הבדיקה" placeholder="שם ספק או מק״ט" autocomplete="off">
+            <button class="btn ghost" id="lb-save">שמירה</button>
+            <button class="btn ghost" id="lb-remove" hidden>מחיקה</button>
+          </div>
+          <span class="small muted" role="status" id="lb-msg">הבדיקות נשמרות רק בדפדפן הזה.</span>
+        </details>
+        <p class="hwarn" id="sp-hint">כאשר בוחרים המרה לדולר, עלות חומר הגלם כוללת את השינוי בשער המטבע. הוסף "יואן מול דולר" רק לעלויות המקומיות של הספק (שכר, אנרגיה, תקורה), כדי לא לספור את המטבע פעמיים.</p>
       </div>
       <div class="card" id="sp-result"></div>
     </div>
@@ -200,8 +246,10 @@
 
 <div class="ib-pop" id="ib-pop" hidden></div>
 <script src="app/vendor/echarts.min.js"></script>
-<script src="app/market.js?v=4.1"></script>
-<script src="app/months.js?v=4.1"></script>
-<script src="app/app.js?v=4.1"></script>
+<script src="app/market.js?v=5.1"></script>
+<script src="app/months.js?v=5.1"></script>
+<script src="app/labor.js?v=5.1"></script>
+<script src="app/labor-form.js?v=5.1"></script>
+<script src="app/app.js?v=5.1"></script>
 </body>
 </html>

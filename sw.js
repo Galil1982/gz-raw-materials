@@ -1,5 +1,5 @@
-const CACHE="gz-v4.1-months";
-const SHELL=["./","index.html","app/style.css?v=4.1","app/months.js?v=4.1","app/app.js?v=4.1","app/market.js?v=4.1",
+const CACHE="gz-v5.1-labor";
+const SHELL=["./","index.html","app/style.css?v=5.1","app/months.js?v=5.1","app/labor.js?v=5.1","app/labor-form.js?v=5.1","app/app.js?v=5.1","app/market.js?v=5.1",
   "app/vendor/echarts.min.js","manifest.webmanifest","app/icon-192.png","app/apple-touch-icon.png"];
 self.addEventListener("install", e=>e.waitUntil((async()=>{
   const cache=await caches.open(CACHE); await cache.addAll(SHELL); await self.skipWaiting();

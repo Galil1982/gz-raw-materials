@@ -271,3 +271,45 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
   #sp-rows .sp-row.fixed{grid-template-columns:1fr auto}
   #sp-rows .sp-row select{padding-inline:4px;font-size:13.5px}
 }
+
+/* Optional labor component */
+.labor-bar,.lb-save-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#lb-toggle[aria-expanded=true]{background:#eef4fb;color:#23477b}
+#lb-saved{max-width:100%;font-size:14px;min-width:0;flex:1}
+#sp-regular,#lb-panel{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0}
+#lb-panel{border:1px solid #cbdcf4;border-radius:14px;padding:14px;background:#f7faff;color:#1a365d}
+#lb-panel select,#lb-panel input:not([type=checkbox]){width:100%;font-size:15px;background:white}
+#lb-panel .field label{color:#435676}
+#lb-panel input[type=checkbox]{accent-color:#214786;vertical-align:middle;width:18px;height:18px}
+.lb-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:10px}
+.labor-readout{background:#17345f;color:white;border-radius:12px;padding:11px 13px;display:grid;gap:4px}
+.labor-readout>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.labor-readout>div b{font-size:14px}
+.labor-readout>span{font-size:13px;color:#e1ecff;overflow-wrap:anywhere}
+#lb-local{font-size:21px;white-space:nowrap}
+#lb-source{font-size:12px}
+#lb-note{line-height:1.45}
+#lb-chart{direction:ltr;height:185px}
+.lb-fold{min-width:0;font-size:14px}
+.lb-fold summary{cursor:pointer;font-weight:700;color:#22528d}
+.lb-fold[open] summary{margin-bottom:9px}
+.lb-fold p{margin:6px 0 0}
+#lb-history{max-height:190px;background:white}
+#lb-history thead th{position:sticky;top:0}
+.lb-save-row input{flex:1;min-width:100px;max-width:100%}
+.lb-output{display:grid;gap:6px;padding:12px 14px;background:#eff5fc;border-radius:12px;font-size:14px}
+.lb-output p{margin:0}
+#lb-reverse{color:#194071;font-weight:700}
+#sp-result .answer .a{overflow-wrap:anywhere}
+@media(max-width:640px){
+ #lb-panel{padding:10px;gap:10px}
+ #lb-panel select,#lb-panel input:not([type=checkbox]){font-size:16px;padding:8px 4px}
+ .lb-controls{gap:6px}
+ #lb-panel .field label{font-size:12px}
+ .labor-readout{padding:10px}
+ .labor-readout>div b{font-size:13px}
+ #lb-local{font-size:18px}
+ #lb-region select{font-size:14px}
+ #sp-regular .filters{gap:10px}
+ #lb-saved{flex:1 1 135px}
+}

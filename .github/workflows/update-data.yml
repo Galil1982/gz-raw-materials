@@ -32,6 +32,8 @@ jobs:
           python -m unittest discover -s tests -v
           node --check app/market.js
           node --check app/app.js
+          node --check app/labor.js
+          node --test tests/months.test.cjs tests/labor.test.cjs
           node --check sw.js
       - name: Validate history, daily closes, FX rates and browser display
         shell: bash
@@ -43,12 +45,16 @@ jobs:
             python -m pip install -q playwright
             python -u publish_data.py --browser
           fi
+      - name: Refresh independent wage and unit cost benchmarks
+        run: python -u labor_data.py
       - name: Keep run report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: data-report
-          path: data_report.md
+          path: |
+            data_report.md
+            labor_report.md
           if-no-files-found: warn
       - name: Commit validated exports only
         env:
@@ -57,7 +63,7 @@ jobs:
           gh auth setup-git
           git config user.name 'gz-data-bot'
           git config user.email 'gz-data-bot@users.noreply.github.com'
-          git add data data_report.md
+          git add data data_report.md labor_report.md
           git diff --cached --quiet && exit 0
           git commit -m "Verified market observations from run $GITHUB_RUN_ID"
           git push origin "HEAD:$GITHUB_REF"
