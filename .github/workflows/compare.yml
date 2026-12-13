@@ -1,0 +1,50 @@
+name: Check settlement and FX observations
+on:
+  push:
+    branches: [verify-lme-close-20261213]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -q -r requirements.txt
+      - name: Compare daily series from public data vendors
+        run: |
+          python -u - <<'PY'
+          import akshare as ak, yfinance as yf, requests
+          from lxml import html
+          import datetime as dt
+          for s in ['CNY=X','TWD=X','HG=F','601609.SS']:
+              try:
+                  a=yf.Ticker(s)
+                  df=a.history(period='1mo', auto_adjust=False)
+                  print(s,df[['Open','High','Low','Close']].tail(7).to_string(),flush=True)
+                  m = a.history_metadata
+                  print('Yahoo metadata',s, {k:m.get(k) for k in ('regularMarketTime','regularMarketPrice','exchangeTimezoneName','currency','symbol','shortName')})
+              except Exception as e:
+                  print(s,str(e)[:190])
+          for s in ['CAD','ZSD','PP0']:
+              try:
+                  x=ak.futures_foreign_hist_sina(symbol=s) if s!='PP0' else ak.futures_main_sina(symbol=s,start_date='20261201',end_date='20261213')
+                  print(s,len(x),x.tail(10).to_string(),flush=True)
+              except Exception as e:
+                  print(s,str(e)[:190])
+          for url in ['https://www.cnyes.com/futures/basicmetal.aspx','https://www.cnyes.com/futures/html5chart/CD3M.html']:
+              try:
+                  r=requests.get(url,timeout=(10,20))
+                  r.raise_for_status()
+                  t=html.fromstring(r.content)
+                  print(url,r.encoding,len(r.content),t.xpath('//title/text()')[:1])
+                  rows=[[' '.join(c.text_content().split()) for c in tr.xpath('./th|./td')] for tr in t.xpath('//tr')]
+                  print('Rows',len(rows),str([x for x in rows if '2026' in str(x)][:11])[:1800])
+              except Exception as e: print(url,str(e)[:140])
+          PY
