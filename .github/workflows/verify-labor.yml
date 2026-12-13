@@ -1,31 +1,36 @@
-name: Validate and save official labor history on review branch
+name: Check Israeli and European manufacturing cost data
 on:
   push:
     branches: [verify-labor-20261213]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  validate:
+  source:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Validate labor history
+      - name: Confirm public data schemas
         run: |
-          python -m pip install -q lxml requests
-          python -m unittest discover -s tests -p 'test_labor*.py' -v
-          python -u labor_data.py --strict
-      - name: Save verified public datasets on this branch
-        if: github.ref == 'refs/heads/verify-labor-20261213'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh auth setup-git
-          git config user.name 'gz-data-bot'
-          git config user.email 'gz-data-bot@users.noreply.github.com'
-          git add data/labor.json data/labor.csv labor_report.md
-          git diff --cached --quiet && exit 0
-          git commit -m "Publish validated labor series from run $GITHUB_RUN_ID"
-          git push origin "HEAD:$GITHUB_REF"
+          python -m pip install -q requests openpyxl
+          python - <<'PY'
+          import requests,io,openpyxl
+          from concurrent.futures import ThreadPoolExecutor
+          def eu(adj):
+              url=f'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj={adj}&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1'
+              try:
+                  r=requests.get(url,timeout=35)
+                  j=r.json()
+                  print('EU',adj,r.status_code,j.get('id'),j.get('size'),j['dimension']['geo']['category']['index'],list(j['dimension']['time']['category']['index'])[-2:],len(j['value']),j.get('updated'))
+              except Exception as ex: print('EUerr',str(ex),r.text[:240] if 'r' in locals() else '')
+          def il(key):
+              y,m=key
+              url=f'https://www.cbs.gov.il/he/publications/DocLib/{y}/y_labor{m:02d}{y%100:02d}/e1_06.xlsx'
+              try:
+                  r=requests.get(url,timeout=21);print('IL',y,m,r.status_code,len(r.content),r.content[:8]); book=openpyxl.load_workbook(io.BytesIO(r.content),read_only=True,data_only=True);print('ILtab',y,m,book.sheetnames);t=list(book.worksheets[0].values)
+                  for i,xx in enumerate(t[:51]):
+                      if i in [0,1,2,3,4,5,6,9,11,16,28,37,38,39,40,41,42,43,44] and (y==2020 or y==2026 and m in (9,7)): print('ILrow',y,m,i,repr(xx[:10])[:225])
+              except Exception as exc: print('ILerr',y,m,str(exc)[:100])
+          with ThreadPoolExecutor(4) as e:
+              futures=[e.submit(eu,k) for k in ('CA','NSA')]+[e.submit(il,k) for k in [(2026,9),(2026,8),(2026,7),(2024,12),(2022,12),(2020,12)]]
+              for f in futures:f.result()
+          PY
