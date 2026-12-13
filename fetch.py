@@ -30,6 +30,10 @@ EXPECTED = {"lme_cu_cash", "lme_cu_3m", "lme_zn_cash", "lme_zn_3m", "comex_hg",
             "twd_usd", "brass_idx"}
 
 
+def private_price(name):
+    return name.startswith("lme_") or name == "brass_idx"
+
+
 def download(url):
     import requests
     r = requests.get(url, timeout=(10, 45))
@@ -303,10 +307,12 @@ def report(results, now, failure, root):
              "הציטוט עשוי להשתנות במהלך היום. נקודות הדגימה של Yahoo ושל FRED עשויות להיות שונות.",
              "", "| מדד | יחידה | מקור | מצב | שורות | תאריך ראשון | תאריך אחרון | ערך אחרון | ימים ללא נתון | קפיצות |",
              "|---|---|---|---|---:|---|---|---:|---:|---:|"]
-    for r in results.values():
+    for code, r in results.items():
         stats = ([str(r["rows"]), r["first"], r["last"], f'{r["last_value"]:.8f}'.rstrip("0").rstrip("."),
                   str(len(r["missing"])), str(len(r["jumps"]))] if "rows" in r
                  else ["0", "—", "—", "—", "לא נבדק", "לא נבדק"])
+        if private_price(code) and "rows" in r:
+            stats[3] = "בתצוגה האישית"
         lines.append("| " + " | ".join([r["name"], r["unit"], r["source"],
                      "הצלחה" if r["status"] == "OK" else "כשל", *stats]) + " |")
     for key, r in results.items():
@@ -318,7 +324,7 @@ def report(results, now, failure, root):
         lines += [f'מקור התצפית האחרונה · {r["last_source"]}', ""]
         if r.get("note"):
             lines += [r["note"], ""]
-        lines += ["**קפיצות מעל 15%**", ""] + (["- " + j for j in r["jumps"]] or ["אין"])
+        lines += ["**קפיצות מעל 15%**", ""] + (["- " + (j.split(" (")[0] + " · " + j.split(" · ")[-1] if private_price(key) else j) for j in r["jumps"]] or ["אין"])
         lines += ["", f'<details><summary>כל ימי החול ללא נתון ({len(r["missing"])})</summary>', ""]
         for year in range(START.year, TODAY.year + 1):
             days = [d for d in r["missing"] if d.startswith(str(year))]
@@ -358,9 +364,10 @@ def main(root=ROOT):
             series[sid] = values, labels, note
             r["status"] = "OK"
             print(f"OK {sid:14s} n={len(values)} {min(values)}..{max(values)} "
-                  f"latest={r['last_value']:.8f} weekday_gaps={len(r['missing'])} jumps={len(r['jumps'])}")
+                  f"weekday_gaps={len(r['missing'])} jumps={len(r['jumps'])}")
         except Exception as exc:
-            r.update(status="FAILED", error=f"{type(exc).__name__}: {exc}")
+            reason = str(exc) if not private_price(sid) else "source, dates or value failed validation"
+            r.update(status="FAILED", error=f"{type(exc).__name__}: {reason}")
             print("FAILED", sid, r["error"])
     failed = [key for key, r in results.items() if r["status"] != "OK"]
     failure = ", ".join(failed)

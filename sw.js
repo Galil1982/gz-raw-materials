@@ -1,22 +1,25 @@
-/* App shell + data: network-first, cached copy when offline. */
-const VER = "gz-v2";
-const SHELL = ["./", "index.html", "app/style.css", "app/app.js", "app/vendor/echarts.min.js",
-  "manifest.webmanifest", "app/icon-192.png", "app/apple-touch-icon.png"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL))); self.skipWaiting(); });
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))));
-  self.clients.claim();
-});
-self.addEventListener("fetch", e => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  if (url.pathname.includes("/data/")) {
-    const key = url.origin + url.pathname; // ignore ?v= so offline fallback works
-    e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(VER).then(c => c.put(key, cp)); return r; })
-      .catch(() => caches.match(key)));
-    return;
-  }
-  // shell: network-first so new versions arrive immediately; cache when offline
-  e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(VER).then(c => c.put(e.request, cp)); return r; })
-    .catch(() => caches.match(e.request)));
+const CACHE="gz-v3-prices";
+const SHELL=["./","index.html","app/style.css?v=3","app/app.js?v=3","app/market.js?v=3",
+  "app/vendor/echarts.min.js","manifest.webmanifest","app/icon-192.png","app/apple-touch-icon.png"];
+self.addEventListener("install", e=>e.waitUntil((async()=>{
+  const cache=await caches.open(CACHE); await cache.addAll(SHELL); await self.skipWaiting();
+})()));
+self.addEventListener("activate", e=>e.waitUntil((async()=>{
+  await Promise.all((await caches.keys()).filter(k=>/^gz-v/.test(k) && k!==CACHE).map(k=>caches.delete(k)));
+  await self.clients.claim();
+})()));
+self.addEventListener("fetch", e=>{
+  const req=e.request, url=new URL(req.url);
+  if(req.method!=="GET" || url.origin!==location.origin || !url.href.startsWith(self.registration.scope)) return;
+  e.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    const key=req.mode==="navigate"?self.registration.scope:url.origin+url.pathname;
+    try {
+      const r=await fetch(req,{cache:"no-cache"});
+      if(r.ok) await cache.put(key,r.clone()).catch(()=>{});
+      return r;
+    } catch {
+      return (await cache.match(key)) || (await cache.match(req)) || Response.error();
+    }
+  })());
 });

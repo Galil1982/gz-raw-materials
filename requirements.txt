@@ -1,5 +1,6 @@
 pandas>=2.2
 requests>=2.31
+cryptography>=44.0
 lxml>=5.0
 yfinance>=0.2.50
 akshare>=1.15

@@ -1,35 +1,68 @@
-name: Update market data
-
+name: Verify market data and publish
 on:
+  push:
+    branches: [verify-lme-close-20261213]
+    paths: ['*.py', 'view-public.txt', 'config.json', 'tests/**', 'requirements.txt', 'app/**', 'index.html', 'sw.js', '.github/workflows/update-data.yml']
   schedule:
-    - cron: "17 5 * * *"    # 07:17 Israel (winter)
-    - cron: "17 19 * * *"   # 21:17 Israel (winter), after LME close
-  workflow_dispatch: {}      # manual "Run workflow" button
-
+    - cron: '17 5,19 * * *'
+  workflow_dispatch:
 permissions:
   contents: write
-
+  pages: write
 concurrency:
-  group: update-data
+  group: market-data-${{ github.ref }}
   cancel-in-progress: false
-
 jobs:
-  update:
+  collect:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/verify-lme-close-20261213'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
           cache: pip
-      - run: pip install -r requirements.txt
-      - name: Fetch data
-        run: python fetch.py
-      - name: Commit data
+      - name: Install collector
+        run: python -m pip install -q -r requirements.txt
+      - name: Check collector and front end
         run: |
-          git config user.name "gz-data-bot"
-          git config user.email "gz-data-bot@users.noreply.github.com"
+          python -m unittest discover -s tests -v
+          node --check app/market.js
+          node --check app/app.js
+          node --check sw.js
+      - name: Validate history, daily closes, FX rates and browser display
+        shell: bash
+        run: |
+          rm -f data_report.md
+          if [[ "$GITHUB_REF_NAME" == "main" ]]; then
+            python -u publish_data.py
+          else
+            python -m pip install -q playwright
+            python -u publish_data.py --browser
+          fi
+      - name: Keep run report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-report
+          path: data_report.md
+          if-no-files-found: warn
+      - name: Commit validated exports only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git config user.name 'gz-data-bot'
+          git config user.email 'gz-data-bot@users.noreply.github.com'
           git add data data_report.md
-          git diff --cached --quiet || git commit -m "data: update $(date -u +'%Y-%m-%d %H:%M')"
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "Verified market observations from run $GITHUB_RUN_ID"
+          git push origin "HEAD:$GITHUB_REF"
+      - name: Publish the new snapshot on Pages
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

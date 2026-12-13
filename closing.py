@@ -26,7 +26,7 @@ def table_series(page):
             pairs.append((day, clean(row[1])))
             deltas[day] = clean(row[2])
         for (d, value), (prior, before) in zip(pairs, pairs[1:]):
-            if day > TODAY or prior >= d or abs(value - before - deltas[d]) > Decimal('0.01'):
+            if d > TODAY or prior >= d or abs(value - before - deltas[d]) > Decimal('0.01'):
                 raise ValueError(f"close or delta mismatch on {d}")
         return normalize(pairs)
     raise ValueError("LME 3M close table missing")

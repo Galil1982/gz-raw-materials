@@ -1,23 +1,35 @@
 /* GZ Raw Materials – app (no build step). Data comes from ./data, written by fetch.py in GitHub Actions. */
 "use strict";
 
-const SERIES = [
-  { id: "lme_cu_3m",  name: "נחושת LME",          sym: "MCU",     unit: "$ לטון",           ccy: "USD", dec: 2, color: "#C98A1E" },
-  { id: "dce_pp",     name: "פוליפרופילן",         sym: "DCCPc1",  unit: "יואן לטון",        ccy: "CNY", dec: 0, color: "#1597A6" },
-  { id: "comex_hg",   name: "נחושת COMEX",         sym: "HG",      unit: "$ לליברה",         ccy: "USD", dec: 4, color: "#6E63D9" },
-  { id: "cny_usd",    name: "יואן מול דולר",       sym: "CNY/USD", unit: "$ ליואן",          ccy: "FX",  dec: 4, color: "#D5566B" },
-  { id: "twd_usd",    name: "טאיוואני מול דולר",   sym: "TWD/USD", unit: "$ לדולר טאיוואני", ccy: "FX",  dec: 5, color: "#2F6BE0" },
-  { id: "brass_2424", name: "Brass",               sym: "2424",    unit: "ין יפני למניה",    ccy: "JPY", dec: 1, color: "#1C9A76" },
-  { id: "jtgroup",    name: "JTGROUP",             sym: "601609",  unit: "יואן למניה",       ccy: "CNY", dec: 2, color: "#1B2D52" },
+const CATALOG = [
+  {id:"lme_cu_close", name:"נחושת · סגירה", sym:"LME 3M", unit:"$ לטון", ccy:"USD",dec:2,color:"#BD6A28",label:"מחיר סגירה", source:"Stock Market Data",short:true},
+  {id:"lme_cu_3m", name:"נחושת · ייחוס", sym:"LME 3M",unit:"$ לטון",ccy:"USD",dec:2,color:"#C98A1E",label:"מחיר ייחוס בצהריים",source:"Westmetall"},
+  {id:"cny_usd", name:"יואן סיני",sym:"CNY/USD",unit:"$ ליואן",ccy:"FX",dec:6,color:"#D5566B"},
+  {id:"twd_usd", name:"דולר טאיוואני",sym:"TWD/USD",unit:"$ לדולר טאיוואני",ccy:"FX",dec:6,color:"#2F6BE0"},
+  {id:"dce_pp", name:"פוליפרופילן",sym:"PP0",unit:"יואן לטון",ccy:"CNY",dec:0,color:"#1597A6",source:"AKShare / Sina",label:"סגירת החוזה הראשי"},
+  {id:"comex_hg", name:"נחושת COMEX",sym:"HG=F",unit:"$ לליברה",ccy:"USD",dec:4,color:"#6E63D9",source:"Yahoo Finance",label:"סדרת חוזים רציפה"},
+  {id:"lme_cu_cash",name:"נחושת · מזומן",sym:"LME Cash",unit:"$ לטון",ccy:"USD",dec:2,color:"#AC6434",source:"Westmetall",label:"מחיר למזומן"},
+  {id:"lme_zn_3m", name:"אבץ · ייחוס",sym:"LME 3M",unit:"$ לטון",ccy:"USD",dec:2,color:"#457D99",source:"Westmetall",label:"מחיר ייחוס בצהריים"},
+  {id:"lme_zn_cash", name:"אבץ · מזומן",sym:"LME Cash",unit:"$ לטון",ccy:"USD",dec:2,color:"#31778B",source:"Westmetall",label:"מחיר למזומן"},
+  {id:"brass_idx",name:"פליז · הערכה",sym:"60/40",unit:"$ לטון",ccy:"USD",dec:2,color:"#1C9A76",source:"Westmetall · Cash",label:"הערכה, ללא פרמיה ועיבוד"},
+  {id:"comex_hg_t",name:"נחושת COMEX",sym:"HG=F · t",unit:"$ לטון",ccy:"USD",dec:2,color:"#8061AB",source:"Yahoo Finance",label:"מחיר לליברה × 2,204.62"},
+  {id:"jtgroup",name:"מניית Jintian",sym:"601609.SS",unit:"יואן למניה",ccy:"CNY",dec:2,color:"#1B2D52",source:"Yahoo Finance",label:"מניה · מדד משלים בלבד"},
 ];
-const BYID = Object.fromEntries(SERIES.map(s => [s.id, s]));
+let SERIES = [];
+const BYID = Object.fromEntries(CATALOG.map(s=>[s.id,s]));
+function sourceAt(s,d,i) {
+  if(s.source) return s.source;
+  const name=d.src[i].replace("1 / ","");
+  return name.startsWith("Yahoo ")?"Yahoo Finance":name;
+}
+const sideLabel=(s,d,i)=>s.ccy==="FX" ? ("דולר ארה״ב = "+fmt(1/d.v[i],4)+(s.id==="cny_usd"?" יואן":" TWD")) : s.label;
 const RANGES = [["1W", "שבוע"], ["1M", "חודש"], ["3M", "3 חודשים"], ["6M", "חצי שנה"], ["1Y", "שנה"],
                 ["3Y", "3 שנים"], ["5Y", "5 שנים"], ["ALL", "הכול"], ["CUSTOM", "תאריכים"]];
 const INFO = {
   base100: ["בסיס 100", "כל מדד מחולק בערך שלו ביום הראשון של התקופה וכפול 100. מדד שמגיע ל-110 עלה ב-10%, גם אם הוא נמדד בדולר לטון וגם אם ביואן למניה."],
   weights: ["משקלות", "איזה חלק מעלות המוצר אצל הספק בא מכל מדד. למשל ברז: נחושת 55%, עלויות מקומיות ביואן 15%, והיתר (30%) נחשב קבוע. מספרים מדויקים יותר מגיעים מפירוט עלויות של הספק."],
   chg: ["שינוי מצטבר", "ההפרש באחוזים בין הערך בסוף התקופה לערך בתחילתה."],
-  mcu: ["נחושת LME 3 חודשים", "מחיר חוזה נחושת לאספקה בעוד 3 חודשים בבורסת המתכות בלונדון. זה מחיר הייחוס המקובל בעולם לנחושת."],
+  mcu: ["נחושת לשלושה חודשים", "מחיר הייחוס בצהריים ומחיר הסגירה בערב מתפרסמים בנפרד. לבדיקת ספק בחרו את סוג המחיר שבהסכם, והשוו אותו סוג בשני התאריכים. מחיר העסקה האחרונה עשוי להיות שונה משניהם."],
 };
 
 const DATA = {};   // id -> {d:[YYYY-MM-DD], v:[num]}
@@ -39,7 +51,11 @@ const iso = dt => dt.toISOString().slice(0, 10);
 function addPeriod(dateStr, code) {
   const d = new Date(dateStr + "T00:00:00Z");
   const m = { "1W": [0, 0, 7], "1M": [0, 1, 0], "3M": [0, 3, 0], "6M": [0, 6, 0], "1Y": [1, 0, 0], "3Y": [3, 0, 0], "5Y": [5, 0, 0] }[code];
-  d.setUTCFullYear(d.getUTCFullYear() - m[0]); d.setUTCMonth(d.getUTCMonth() - m[1]); d.setUTCDate(d.getUTCDate() - m[2]);
+  const wanted=d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCFullYear(d.getUTCFullYear()-m[0],d.getUTCMonth()-m[1],1);
+  const monthEnd=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+  d.setUTCDate(Math.min(wanted,monthEnd)-m[2]);
   return iso(d);
 }
 function idxLE(s, date) { let lo = 0, hi = s.d.length - 1, r = -1;
@@ -55,30 +71,27 @@ function rangeDates(code, custom) {
 }
 function change(s, from, to) {
   const a = idxGE(s, from), b = idxLE(s, to);
-  if (a < 0 || b < 0 || b < a) return null;
+  if (a < 0 || b < 0 || b <= a) return null;
   return { a, b, d0: s.d[a], v0: s.v[a], d1: s.d[b], v1: s.v[b], r: s.v[b] / s.v[a] - 1 };
 }
-const dayChg = s => s && s.v.length > 1 ? s.v[s.v.length - 1] / s.v[s.v.length - 2] - 1 : null;
-const isStale = id => META && META.series[id] && META.series[id].stale;
-
-/* ---------- data ---------- */
 async function loadAll(force) {
-  const res = await fetch("data/latest.json" + (force ? "?t=" + Date.now() : ""), { cache: "no-store" });
-  META = await res.json();
-  const v = encodeURIComponent(META.updated_at || "") + (force ? "-" + Date.now() : "");
-  await Promise.all(SERIES.map(async s => {
-    try {
-      const t = await (await fetch(`data/${s.id}.csv?v=${v}`)).text();
-      const d = [], val = [];
-      t.trim().split(/\r?\n/).slice(1).forEach(line => {
-        const [dd, vv] = line.split(","); const x = parseFloat(vv);
-        if (dd && isFinite(x)) { d.push(dd); val.push(x); }
-      });
-      if (d.length) DATA[s.id] = { d, v: val }; else delete DATA[s.id];
-    } catch { delete DATA[s.id]; }
-  }));
-  const u = META.updated_at || "";
-  $("#stamp").innerHTML = `עודכן ${dmy(u.slice(0, 10))} ${u.slice(11, 16)} UTC<br>נתונים עד ${dmy(lastDateAll())}`;
+  const {meta,data,missing,unlocked}=await Market.load(CATALOG);
+  if(force && missing.length) throw Error("partial refresh");
+  Object.keys(DATA).forEach(id=>delete DATA[id]);
+  Object.assign(DATA, data); META=meta;
+  SERIES=CATALOG.filter(s=>DATA[s.id]);
+  if(!DATA[prSel]) prSel=SERIES[0].id;
+  cmpSel=cmpSel.filter(id=>DATA[id]);
+  if(!cmpSel.length) cmpSel=SERIES.slice(0,2).map(s=>s.id);
+  const u=META.updated_at;
+  $("#stamp").textContent="בדיקה אחרונה · "+dmy(u.slice(0,10))+" "+u.slice(11,16)+" UTC";
+  const notice=$("#market-note");
+  const notices=[];
+  if(!unlocked) notices.push("מחירי לונדון והפליז זמינים בקישור האישי. פתחו אותו פעם אחת בדפדפן הזה.");
+  if(missing.length) notices.push("חלק מהנתונים לא נטענו. יש לרענן את הדף לפני בדיקת מחיר.");
+  if(DATA.lme_cu_close && DATA.lme_cu_3m && DATA.lme_cu_close.d.at(-1)<DATA.lme_cu_3m.d.at(-1))
+    notices.push("מחיר הסגירה טרם פורסם לתאריך הייחוס האחרון. מוצג התאריך של כל מחיר.");
+  notice.textContent=notices.join(" ");notice.hidden=!notices.length;
 }
 
 /* ---------- charts ---------- */
@@ -87,7 +100,7 @@ function chart(el) { if (!charts[el.id]) charts[el.id] = echarts.init(el, null, 
 window.addEventListener("resize", () => Object.values(charts).forEach(c => c.resize()));
 const axisStyle = { axisLine: { lineStyle: { color: "#E5EAF3" } }, axisLabel: { color: "#67708A" }, splitLine: { lineStyle: { color: "#EEF1F6" } } };
 const baseOpt = () => ({
-  textStyle: { fontFamily: "Heebo, Tahoma, Arial" }, animation: false,
+  textStyle: { fontFamily: "Tahoma, Arial" }, animation: false,
   grid: { left: 64, right: 18, top: 34, bottom: 64 },
   tooltip: { trigger: "axis", backgroundColor: "#fff", borderColor: "#E5EAF3", textStyle: { color: "#1A2440" },
     axisPointer: { type: "line", lineStyle: { color: "#67708A", type: "dashed" } } },
@@ -97,8 +110,9 @@ const baseOpt = () => ({
     labelFormatter: v => dmy(iso(new Date(v))) }],
 });
 function spark(el, s, from, to, color) {
-  const a = Math.max(0, idxGE(s, from)), b = idxLE(s, to);
+  const a = idxGE(s, from), b = idxLE(s, to);
   if (charts[el.id]) charts[el.id].dispose();
+  delete charts[el.id]; if(a<0 || b<=a) return;
   const c = echarts.init(el); charts[el.id] = c;
   c.setOption({ animation: false, grid: { left: 0, right: 0, top: 2, bottom: 2 }, xAxis: { type: "category", show: false },
     yAxis: { type: "value", show: false, scale: true },
@@ -112,11 +126,22 @@ function segButtons(el, get, set) {
 }
 function tileHtml(s, d, sub, chg, idPrefix, pressed) {
   const n = d.v.length - 1;
+  const latest=d.d[n], prev=d.d[n-1], fx=s.ccy==="FX";
+  const near=prev && (Date.parse(latest)-Date.parse(prev))<=86400000;
+  const different=fx && d.src[n]!==d.src[n-1];
+  if(idPrefix==="hs") {
+    sub=prev ? "מ־"+dmy(prev).slice(0,5) : "תצפית יחידה";
+    if(different || s.id.startsWith("comex_hg")) {chg=null;sub=different?"שער אחרון · Yahoo":"חוזה רציף";}
+    else if(near) sub="שינוי יומי";
+  }
+  const caption=sideLabel(s,d,n);
   return `<button class="tile" data-id="${s.id}" style="--tc:${s.color}" ${pressed != null ? `aria-pressed="${pressed}"` : ""}>
     <div class="h"><span class="l">${s.name}</span><span class="sym">${s.sym}</span></div>
     <div class="v">${fmt(d.v[n], s.dec)}</div>
-    <div class="s">${s.unit} · ${dmy(d.d[n])}</div>
-    <div class="f"><span class="s">${sub}</span>${isStale(s.id) ? '<span class="pill yellow">לא עדכני</span>' : ""}<span class="chg ${cls(chg)}">${pct(chg)}</span></div>
+    <div class="s">${s.unit} · <bdi>${dmy(latest)}</bdi></div>
+    <div class="s kind">${caption}</div>
+    <div class="s source">${sourceAt(s,d,n)}</div>
+    <div class="f"><span class="s">${sub}</span>${chg==null?"":`<span class="chg ${cls(chg)}">${pct(chg)}</span>`}</div>
     ${idPrefix ? `<div class="sp" id="${idPrefix}_${s.id}"></div>` : ""}</button>`;
 }
 
@@ -124,13 +149,13 @@ function tileHtml(s, d, sub, chg, idPrefix, pressed) {
 function renderHome() {
   const end = lastDateAll(), from1m = addPeriod(end, "1M");
   const nOk = SERIES.filter(s => DATA[s.id]).length;
-  $("#home-facts").innerHTML = [[nOk, "מדדים במעקב"], ["2019", "היסטוריה מלאה מ-"], ["×2", "עדכון אוטומטי ביום"], [dmy(end), "נתון אחרון"]]
+  $("#home-facts").innerHTML = [[nOk, "מדדים במעקב"], ["2019", "תחילת המעקב"], ["×2", "בדיקות מתוכננות ביום"], [dmy(end), "נתון אחרון"]]
     .map(([b, s]) => `<li><b class="ltr">${b}</b><span>${s}</span></li>`).join("");
-  $("#home-asof").textContent = "שינוי יומי אחרון";
-  $("#home-tiles").innerHTML = SERIES.map(s => DATA[s.id] ? tileHtml(s, DATA[s.id], "יומי", dayChg(DATA[s.id]), "hs") :
+  $("#home-asof").textContent = "מחיר אחרון לפי מקור ותאריך";
+  $("#home-tiles").innerHTML = SERIES.map(s => DATA[s.id] ? tileHtml(s, DATA[s.id], "יומי", DATA[s.id].v.length>1 ? DATA[s.id].v.at(-1)/DATA[s.id].v.at(-2)-1 : null, "hs") :
     `<div class="tile" style="--tc:${s.color}"><span class="l">${s.name}</span><span class="s">אין נתונים</span></div>`).join("");
   SERIES.forEach(s => { const el = document.getElementById("hs_" + s.id); if (el && DATA[s.id] && el.offsetParent) spark(el, DATA[s.id], from1m, end, s.color); });
-  const m = SERIES.filter(s => DATA[s.id]).map(s => ({ s, c: change(DATA[s.id], from1m, end) })).filter(x => x.c);
+  const m = SERIES.filter(s => DATA[s.id] && DATA[s.id].d[0]<=from1m && s.id!=="comex_hg_t").map(s => ({ s, c: change(DATA[s.id], from1m, end) })).filter(x => x.c);
   const max = Math.max(...m.map(x => Math.abs(x.c.r)), 0.0001);
   const row = ({ s, c }) => `<button class="drow" data-id="${s.id}"><span><span class="dot" style="--c:${s.color}"></span><b>${s.name}</b> <span class="muted small">${s.sym}</span></span>
     <span class="v ${cls(c.r)}">${pct(c.r)}</span><div class="bar"><i style="width:${Math.abs(c.r) / max * 100}%;--bc:${c.r >= 0 ? "var(--green)" : "var(--red)"}"></i></div>
@@ -142,7 +167,7 @@ function renderHome() {
 }
 
 /* ---------- PRICES ---------- */
-let prRange = store.get("ovRange", "1Y"), prCustom = store.get("ovCustom", {}), prSel = store.get("ovSel", "lme_cu_3m");
+let prRange = store.get("ovRange", "1Y"), prCustom = store.get("ovCustom", {}), prSel = store.get("ovSel", "lme_cu_close");
 function renderPrices() {
   const [from, to] = rangeDates(prRange, prCustom);
   $("#pr-custom").classList.toggle("hidden", prRange !== "CUSTOM");
@@ -152,14 +177,23 @@ function renderPrices() {
 }
 function renderDetail(from, to) {
   const s = BYID[prSel], d = DATA[prSel];
-  $("#pr-title").innerHTML = `${s.name} <span class="muted ltr" style="font-size:15px">${s.sym}</span>` + (s.id === "lme_cu_3m" ? '<button class="ib" data-ib="mcu">?</button>' : "");
-  $("#pr-sub").textContent = s.unit + (s.id === "brass_2424" ? " · מניה של Brass Corporation, בורסת טוקיו" : s.id === "jtgroup" ? " · מניה של Ningbo Jintian Copper, שנגחאי" : "");
+  $("#pr-title").innerHTML = `${s.name} <span class="muted ltr" style="font-size:15px">${s.sym}</span>` + ((s.id==="lme_cu_3m" || s.id==="lme_cu_close") ? '<button class="ib" data-ib="mcu">?</button>' : "");
+  const tail=d.d.length-1;
+  const details=[s.unit, sideLabel(s,d,tail),sourceAt(s,d,tail),"נתון אחרון "+dmy(d.d[tail])];
+  if(s.short) details.push("סגירות זמינות מ־"+dmy(d.d[0])+". להיסטוריה משנת 2019 בחרו נחושת · ייחוס.");
+  if(s.ccy==="FX") details.push("היסטוריה מ־FRED וציטוט אחרון מ־Yahoo לפי מועד הפרסום.");
+  if(s.id==="lme_cu_3m") details.push("מחיר ייחוס לשלושה חודשים, נפרד ממחיר הסגירה.");
+  if(s.id==="brass_idx") details.push("60% נחושת ו־40% אבץ לפי מחירי מזומן.");
+  $("#pr-sub").textContent=details.join(" · ");
   const pill = $("#pr-pill");
   if (!d) { chart($("#pr-chart")).clear(); $("#pr-kpis").innerHTML = ""; pill.className = "pill gray"; pill.textContent = "אין נתונים"; return; }
   const c = change(d, from, to);
   pill.className = "pill " + (!c ? "gray" : c.r > 0 ? "green" : c.r < 0 ? "red" : "gray");
   pill.textContent = c ? (c.r >= 0 ? "▲ " : "▼ ") + pctT(c.r) + " בתקופה" : "אין נתונים בטווח";
-  const a = c ? c.a : 0, b = c ? c.b : d.v.length - 1;
+  if(!c) {chart($("#pr-chart")).clear(); $("#pr-kpis").innerHTML='<p class="muted">בטווח זה אין שתי תצפיות להשוואה.</p>';return;}
+  const a=c.a,b=c.b;
+  if(d.d[0]>from && (Date.parse(d.d[0])-Date.parse(from))>3*864e5) pill.textContent="מ־"+dmy(c.d0)+" · "+pct(c.r);
+  if(s.ccy==="FX") $("#pr-sub").textContent+=" התחלה · "+sourceAt(s,d,a)+" · סוף · "+sourceAt(s,d,b);
   const pts = []; let hi = -Infinity, lo = Infinity, hiD, loD;
   for (let i = a; i <= b; i++) { pts.push([d.d[i], d.v[i]]); if (d.v[i] > hi) { hi = d.v[i]; hiD = d.d[i]; } if (d.v[i] < lo) { lo = d.v[i]; loD = d.d[i]; } }
   const o = baseOpt();
@@ -170,7 +204,7 @@ function renderDetail(from, to) {
   chart($("#pr-chart")).setOption(o, true);
   $("#pr-kpis").innerHTML = c ? [
     ["תחילת תקופה", fmt(c.v0, s.dec), dmy(c.d0)], ["סוף תקופה", fmt(c.v1, s.dec), dmy(c.d1)],
-    ['שינוי מצטבר<button class="ib" data-ib="chg">?</button>', `<span class="${cls(c.r)}">${pct(c.r)}</span>`, `${(b - a + 1).toLocaleString()} ימי מסחר`],
+    ['שינוי מצטבר<button class="ib" data-ib="chg">?</button>', `<span class="${cls(c.r)}">${pct(c.r)}</span>`, `${(b - a + 1).toLocaleString()} תצפיות`],
     ["שיא בתקופה", fmt(hi, s.dec), dmy(hiD)], ["שפל בתקופה", fmt(lo, s.dec), dmy(loD)],
     ["מרחק מהשיא", `<span class="${cls(c.v1 / hi - 1)}">${pct(c.v1 / hi - 1)}</span>`, "ביחס לשיא בתקופה"],
   ].map(([l, v, sub]) => `<div class="kpi"><span class="l">${l}</span><span class="v">${v}</span><span class="s">${sub}</span></div>`).join("")
@@ -190,7 +224,9 @@ function renderCompare() {
   o.legend = { top: 0, type: "scroll", textStyle: { color: "#1A2440" }, icon: "roundRect" };
   o.series = [{ type: "line", data: [], markLine: { silent: true, symbol: "none", data: [{ yAxis: 100 }], lineStyle: { color: "#AFC0DB", type: "dashed" }, label: { show: false } } }];
   cmpSel.forEach(id => {
-    const s = BYID[id], d = DATA[id]; const c = d ? change(d, from, to) : null; rows.push({ s, c });
+    const s = BYID[id], d = DATA[id];
+    const delayed=d && d.d[0]>from && (Date.parse(d.d[0])-Date.parse(from))>3*864e5;
+    const c=d&&!delayed?change(d,from,to):null; rows.push({s,c});
     if (!c) return;
     const pts = []; for (let i = c.a; i <= c.b; i++) pts.push([d.d[i], d.v[i] / c.v0 * 100]);
     o.series.push({ name: `${s.name} ${s.sym}`, type: "line", data: pts, symbol: "none", lineStyle: { width: 2.2, color: s.color }, itemStyle: { color: s.color } });
@@ -198,10 +234,10 @@ function renderCompare() {
   chart($("#cmp-chart")).setOption(o, true);
   rows.sort((x, y) => (y.c ? y.c.r : -9) - (x.c ? x.c.r : -9));
   $("#cmp-table").innerHTML = `<thead><tr><th>#</th><th>מדד</th><th>מתאריך</th><th class="hide-m">ערך</th><th>עד תאריך</th><th class="hide-m">ערך</th><th>שינוי</th></tr></thead><tbody>` +
-    rows.map(({ s, c }, i) => c ? `<tr><td>${i + 1}</td><td><span class="dot" style="--c:${s.color}"></span><span class="tk">${s.name}</span> <span class="muted small ltr">${s.sym}</span>${(new Date(c.d0) - new Date(from)) > 10 * 864e5 ? ` <span class="pill yellow">נתונים מ-${dmy(c.d0)}</span>` : ""}</td>
+    rows.map(({ s, c }, i) => c ? `<tr><td>${i + 1}</td><td><span class="dot" style="--c:${s.color}"></span><span class="tk">${s.name}</span> <span class="muted small ltr">${s.sym}</span><small class="muted" style="display:block">${sourceAt(s,DATA[s.id],c.b)}</small>${(new Date(c.d0) - new Date(from)) > 10 * 864e5 ? ` <span class="pill yellow">נתונים מ-${dmy(c.d0)}</span>` : ""}</td>
       <td class="n">${dmy(c.d0)}</td><td class="n hide-m">${fmt(c.v0, s.dec)}</td><td class="n">${dmy(c.d1)}</td><td class="n hide-m">${fmt(c.v1, s.dec)}</td>
       <td class="n"><span class="pill ${c.r > 0 ? "green" : c.r < 0 ? "red" : "gray"}">${pct(c.r)}</span></td></tr>`
-      : `<tr><td>${i + 1}</td><td>${s.name}</td><td colspan="5" class="muted">אין נתונים בטווח</td></tr>`).join("") + "</tbody>";
+      : `<tr><td>${i + 1}</td><td>${s.name}</td><td colspan="5" class="muted">אין כיסוי לתקופה. הנתונים מתחילים ב־${dmy(DATA[s.id].d[0])}</td></tr>`).join("") + "</tbody>";
 }
 
 /* ---------- SUPPLIER ---------- */
@@ -210,9 +246,9 @@ const SP_DEFAULT = () => { const end = lastDateAll();
 let sp = null;
 const spSum = () => sp.rows.reduce((a, r) => a + (+r.w || 0), 0);
 function spRowsHtml() {
-  const opts = id => SERIES.map(s => `<option value="${s.id}" ${s.id === id ? "selected" : ""}>${s.sym} · ${s.name}</option>`).join("");
+  const opts=id=>(!DATA[id] || id==="jtgroup"?'<option selected disabled>בחרו מדד זמין</option>':"") + SERIES.filter(s=>s.id!=="jtgroup").map(s => `<option value="${s.id}" ${s.id === id ? "selected" : ""}>${s.sym} · ${s.name}</option>`).join("");
   const sum = spSum();
-  return sp.rows.map((r, i) => { const s = BYID[r.id];
+  return sp.rows.map((r, i) => { const s = BYID[r.id]||{ccy:"",color:"#9ba3ad"};
     const conv = s.ccy === "CNY" ? `<label class="conv"><input type="checkbox" data-i="${i}" data-k="usd" ${r.usd ? "checked" : ""}> המרה לדולר</label>`
       : s.ccy === "JPY" ? `<span class="conv">ביין, ללא המרה</span>` : `<span class="conv">בדולר</span>`;
     return `<div class="sp-row" style="border-inline-start:4px solid ${s.color}"><select data-i="${i}" data-k="id" aria-label="מדד">${opts(r.id)}</select>
@@ -223,8 +259,8 @@ function spRowsHtml() {
 function valAt(id, date, usd) {
   const d = DATA[id]; if (!d) return null;
   const i = idxLE(d, date); if (i < 0) return null;
-  let v = d.v[i]; const used = d.d[i];
-  if (usd && BYID[id].ccy === "CNY") { const f = DATA.cny_usd; const j = f ? idxLE(f, date) : -1; if (j < 0) return null; v *= f.v[j]; }
+  let v = d.v[i]; const used = d.d[i]; if(used!==date) return null;
+  if (usd && BYID[id].ccy === "CNY") { const f = DATA.cny_usd; const j = f ? idxLE(f, date) : -1; if (j < 0 || f.d[j]!==date) return null; v *= f.v[j]; }
   return { v, used, lag: (new Date(date) - new Date(used)) / 864e5 };
 }
 function renderSupplier() {
@@ -232,20 +268,23 @@ function renderSupplier() {
   $("#sp-rows").innerHTML = spRowsHtml(); calcSupplier();
 }
 function calcSupplier() {
-  store.set("sp", sp);
+  if (sp.rows.every(r=>!!BYID[r.id])) store.set("sp", sp);
   const out = $("#sp-result"), notes = [], sum = spSum();
   const D = sp.demand === "" ? null : +sp.demand / 100;
   const answer = (color, q, a, p) => `<div class="answer" style="--sc:${color}"><span class="q">${q}</span><span class="a">${a}</span>${p ? `<p>${p}</p>` : ""}</div>`;
   const stop = msg => { out.innerHTML = `<h2>התשובה</h2>` + answer("var(--muted)", "לא ניתן לחשב", msg); };
   if (!sp.base || !sp.now || sp.base >= sp.now) return stop("בחר תאריך בסיס מוקדם מתאריך הבדיקה.");
   if (sum > 100) return stop(`סך המשקלות ${sum}%, יותר מ-100%. תקן את המשקלות.`);
+  if(sum<=0 || sp.rows.some(r=>+r.w<0 || !Number.isFinite(+r.w))) return stop("נדרש משקל חיובי לכל רכיב פעיל.");
   let J = 0; const lines = [];
   for (const r of sp.rows) {
     const s = BYID[r.id], w = (+r.w || 0) / 100; if (!w) continue;
+    if(!s || !DATA[r.id] || r.id==="jtgroup") return stop("מדד שנשמר אינו זמין לחישוב. יש לבחור מדד אחר.");
     const usd = r.usd && s.ccy === "CNY";
     const a = valAt(r.id, sp.base, usd), b = valAt(r.id, sp.now, usd);
     if (!a || !b) return stop(`אין נתונים ל-${s.name} בתאריכים שנבחרו, ולכן אין מסקנה.`);
-    if (a.lag > 7 || b.lag > 7) notes.push(`${s.name}: הנתון הקרוב ביותר הוא מ-${dmy(a.lag > 7 ? a.used : b.used)}.`);
+    const series=DATA[r.id];
+    notes.push(s.name+" · "+sourceAt(s,series,idxLE(series,a.used))+" עד "+sourceAt(s,series,idxLE(series,b.used))+" · "+dmy(b.used));
     if (s.ccy === "JPY") notes.push(`${s.name} (${s.sym}) הוא מחיר מניה ביפן ולא מחיר חומר גלם.`);
     if (s.ccy === "CNY" && !usd) notes.push(`${s.name} מחושב ביואן ללא המרה לדולר.`);
     const rr = b.v / a.v - 1; J += w * rr;
@@ -255,7 +294,7 @@ function calcSupplier() {
   const price = +sp.price > 0 ? +sp.price : null;
   let color, a, p;
   if (D == null) { color = "var(--brand)"; a = `העלות השתנתה ב-${pctT(J)}`; p = "הזן כמה אחוז הספק מבקש כדי לקבל מסקנה."; }
-  else if (D <= J + 0.005) { color = "var(--green)"; a = "הדרישה נתמכת"; p = `הספק מבקש ${pctT(D)} והשוק תומך ב-${pctT(J)}. אפשר לאשר.`; }
+  else if (D <= J + 0.005) { color = "var(--green)"; a = "הדרישה נתמכת"; p = `הספק מבקש ${pctT(D)} והשינוי המחושב הוא ${pctT(J)} לפי המשקלות שהוזנו.`; }
   else if (J <= 0) { color = "var(--red)"; a = "הדרישה לא נתמכת"; p = `העלויות לפי השוק ירדו או לא השתנו (${pctT(J)}), והספק מבקש ${pctT(D)}. מומלץ לדחות ולבקש פירוט עלויות.`; }
   else if (D - J <= 0.02) { color = "var(--amber)"; a = "נתמכת חלקית"; p = `הספק מבקש ${pctT(D)} והשוק תומך ב-${pctT(J)}. מומלץ להציע עד ${pctT(J)}.`; }
   else { color = "var(--red)"; a = `גבוהה ב-${((D - J) * 100).toFixed(1)} נק' אחוז`; p = `השוק תומך ב-${pctT(J)} בלבד. מומלץ להציע עד ${pctT(J)} ולבקש מהספק פירוט מבנה עלויות.`; }
@@ -339,5 +378,5 @@ async function init() {
   window.addEventListener("hashchange", route);
   route();
 }
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(() => {});
 init();
