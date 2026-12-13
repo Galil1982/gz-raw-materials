@@ -111,7 +111,18 @@ self.addEventListener("fetch",e=>{
     try{
       const response=await fetch(req,{cache:"no-cache"});
       if(response.ok){
-        if(await activeName()===name)await cache.put(key,response.clone()).catch(()=>{});
+        // A normal online read may see only part of a new release. Never patch
+        // individual entries into the verified copy used for offline launches.
+        if(key===url("data/latest.json")){
+          const fresh=response.clone();
+          e.waitUntil((async()=>{
+            const saved=await cache.match(key);
+            if(saved&&await saved.text()===await fresh.text())return;
+            if(await activeName()!==name)return;
+            const current=await replace();
+            await prune(current);
+          })().catch(()=>{}));
+        }
         return response;
       }
       return await cache.match(key)||response;

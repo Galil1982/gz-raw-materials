@@ -88,6 +88,12 @@ def exercise(ctx, base, fixture):
         target = fixture / "data/cny_usd.json"
         raw = target.read_bytes()
         target.write_text("{}")
+        # An ordinary online read must not overwrite the last offline snapshot.
+        assert page.evaluate("""async () => {
+            const addr='data/cny_usd.json?v='+META.series.cny_usd.sha256.slice(0,16);
+            const response=await fetch(addr);
+            return (await response.text())==='{}' && (await (await caches.match(addr)).json()).rows.length>1;
+        }""")
         failed_refresh()
         target.write_bytes(raw)
         assert page.evaluate("async () => !!await caches.match('./old-item')")

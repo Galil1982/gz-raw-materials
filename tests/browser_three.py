@@ -75,6 +75,21 @@ def exercise(context, base):
         assert loc('#tabs a[aria-current="page"]').count() == 1
         assert loc(f'#tabs [data-view="{key}"]').get_attribute("aria-current") == "page", key
 
+    def help_text(key):
+        button = loc(f'button.ib[data-ib="{key}"]:visible').first
+        button.click()
+        pop = loc("#ib-pop")
+        pop.wait_for()
+        assert button.get_attribute("aria-expanded") == "true"
+        assert pop.locator("h4").inner_text().strip() and pop.locator("p").inner_text().strip()
+        assert pop.evaluate("""el=>{ const r=el.getBoundingClientRect();
+            return r.left>=0 && r.right<=innerWidth+1 && r.top>=0 && r.bottom<=innerHeight+1 }""")
+        if key == "pair":
+            page.keyboard.press("Escape")
+        else:
+            loc("#ib-dismiss").click()
+        assert pop.is_hidden() and button.get_attribute("aria-expanded") == "false"
+
     def layout():
         assert not errors, errors
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "overflow"
@@ -131,6 +146,8 @@ def exercise(context, base):
     for scope in ("home", "rank"):
         assert loc(f'#{scope}-ranges [data-r="3M"]').get_attribute("aria-pressed") == "true"
     tile_check(start_of("3M", end), end)
+    for key in ("refresh", "pair", "tiles", "rank"):
+        help_text(key)
     initial = preview()
     loc("#home-country").select_option("tw")
     tw = changed(initial)
@@ -184,6 +201,8 @@ def exercise(context, base):
     loc('#tabs [data-view="compare"]').click()
     loc("#cmp-select").wait_for()
     active("compare")
+    for key in ("latest", "base100", "chg"):
+        help_text(key)
     for mode in ("daily", "monthly", "daily"):
         button = loc(f'#cmp-modes [data-mode="{mode}"]')
         button.click()
@@ -198,6 +217,11 @@ def exercise(context, base):
     loc('#tabs [data-view="supplier"]').click()
     loc("#qc-country").wait_for()
     active("supplier")
+    for key in ("claim", "offer", "lci"):
+        help_text(key)
+    loc("#qc-demand").fill("6.5")
+    help_text("weights")
+    print("PASS contextual help for all three tabs")
     layout()
     page.close()
     assert not errors, errors

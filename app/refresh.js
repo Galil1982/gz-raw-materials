@@ -42,7 +42,8 @@ const Refresh=(()=>{
   }
   function bind(){
     const button=document.getElementById("refresh"),status=document.getElementById("refresh-state");
-    const message=s=>{status.textContent=s;status.hidden=false;};
+    let hideTimer;
+    const message=s=>{clearTimeout(hideTimer);status.textContent=s;status.hidden=false;};
     button.title="טעינה מחדש של האפליקציה והנתונים";
     button.onclick=async()=>{
       if(button.disabled)return;
@@ -54,6 +55,7 @@ const Refresh=(()=>{
         location.reload();
       }catch{
         message("הרענון לא הושלם. הנתונים הקיימים נשמרו. בדוק את החיבור ונסה שוב.");
+        hideTimer=setTimeout(()=>{status.hidden=true;},12000);
         button.disabled=false;button.classList.remove("busy");
       }
     };

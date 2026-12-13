@@ -141,7 +141,11 @@ const Quick=(()=>{
     Offer.setup();
     const model=Offer.on()?Offer.compute(rates):QuickMath.calculate({
       price:DATA[id],base:s.ccy,local:cc,quote,rates,country:state.country,from,to,all:Home.selection().range==="ALL"});
-    if(model.error)return fail(model.error+" לשינוי תקופות עם עבודה, פתח את בדיקת הספק.");
+    if(model.error){
+      const more=Offer.on()?" לשינוי תקופות עם עבודה, פתח את בדיקת הספק.":
+        id==="lme_cu_close"&&from<DATA[id].d[0]?" מחירי הסגירה זמינים מ־"+dmy(DATA[id].d[0])+". נסה חודש או שבוע.":"";
+      return fail(model.error+more);
+    }
     const {start,end,changes}=model;
     const format=Offer.on()?Offer.changeDate:dmy;
     $("#home-period").textContent=format(start.date)+" עד "+format(end.date);
