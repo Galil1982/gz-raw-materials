@@ -1,5 +1,5 @@
 /* App shell + data: network-first, cached copy when offline. */
-const VER = "gz-v1";
+const VER = "gz-v2";
 const SHELL = ["./", "index.html", "app/style.css", "app/app.js", "app/vendor/echarts.min.js",
   "manifest.webmanifest", "app/icon-192.png", "app/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL))); self.skipWaiting(); });

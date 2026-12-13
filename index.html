@@ -3,92 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GZ חומרי גלם</title>
-<meta name="theme-color" content="#0f3460">
+<title>GZ Raw Materials</title>
+<meta name="theme-color" content="#0E1B33">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="GZ חומרי גלם">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" href="app/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="app/style.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">GZ <span>חומרי גלם</span></div>
-  <div id="updated" class="updated">טוען נתונים…</div>
+<header class="banner">
+  <div class="wrap">
+    <div class="logo" aria-label="GZ Raw Materials">
+      <span class="mark">GZ</span>
+      <span class="word">Raw Materials<small>Intelligence</small></span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="ניווט">
+      <a href="#home" data-view="home" aria-current="page">בית</a>
+      <a href="#prices" data-view="prices">מחירים</a>
+      <a href="#compare" data-view="compare">השוואה</a>
+      <a href="#supplier" data-view="supplier">בדיקת ספק</a>
+    </nav>
+    <div class="bar-actions">
+      <span class="stamp" id="stamp">טוען…</span>
+      <button class="btn ghost" id="refresh" title="טען את הנתונים האחרונים"><span class="spin"></span>רענון</button>
+    </div>
+  </div>
 </header>
 
-<nav class="tabs" id="tabs">
-  <button data-view="overview" class="active">מחירים</button>
-  <button data-view="compare">השוואה</button>
-  <button data-view="supplier">בדיקת ספק</button>
-</nav>
-
-<main>
-  <!-- ===== 1. Overview ===== -->
-  <section id="view-overview" class="view active">
-    <div class="ranges" id="ov-ranges"></div>
-    <div class="custom-range hidden" id="ov-custom">
-      <label>מתאריך <input type="date" id="ov-from"></label>
-      <label>עד תאריך <input type="date" id="ov-to"></label>
-    </div>
-    <div class="cards" id="cards"></div>
-    <div class="panel" id="detail">
-      <div class="panel-head">
-        <h2 id="detail-title"></h2>
-        <div id="detail-sub" class="muted"></div>
+<main class="wrap app">
+  <!-- ================= HOME ================= -->
+  <section data-view="home" class="view home">
+    <div class="home-hero">
+      <div class="home-copy">
+        <h1>כל מחירי חומרי הגלם שלך. <span>במבט אחד.</span></h1>
+        <p class="home-lead">נחושת, פוליפרופילן, מטבעות ומניות הענף שאתה עוקב אחריהם, עם היסטוריה מלאה מ-2019, ובדיקה אם דרישת המחיר של הספק באמת נתמכת בשוק.</p>
+        <ul class="home-facts" id="home-facts"></ul>
       </div>
-      <div id="detail-chart" class="chart"></div>
-      <div id="detail-stats" class="stats"></div>
+      <div class="home-form">
+        <h2>ספק מבקש העלאת מחיר?</h2>
+        <p class="muted small">בדוק תוך דקה אם השוק תומך בדרישה.</p>
+        <div class="field"><label for="q-demand">כמה אחוז הספק מבקש?</label><input id="q-demand" type="number" step="0.1" inputmode="decimal" placeholder="לדוגמה 8"></div>
+        <div class="field"><label for="q-base">מאיזה תאריך המחיר הקודם?</label><input id="q-base" type="date"></div>
+        <button class="home-cta" id="q-go">בדוק את הדרישה ←</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>המדדים שלך היום</h2><span class="muted small" id="home-asof"></span></div>
+      <div class="tiles" id="home-tiles"></div>
+    </div>
+
+    <div class="dgrid">
+      <div class="card">
+        <h2 class="sec-t" style="--sc:var(--green)">עלו הכי הרבה בחודש האחרון</h2>
+        <div class="rows" id="home-up"></div>
+      </div>
+      <div class="card">
+        <h2 class="sec-t" style="--sc:var(--red)">ירדו הכי הרבה בחודש האחרון</h2>
+        <div class="rows" id="home-down"></div>
+      </div>
+    </div>
+
+    <div class="home-feats">
+      <article><span class="fi">📈</span><h3>מחירים</h3><p>כל מדד עם גרף מלא מ-2019, שינוי מצטבר, שיא ושפל לכל תקופה שתבחר.</p><a href="#prices" data-go="prices">פתח ←</a></article>
+      <article><span class="fi">⚖️</span><h3>השוואה</h3><p>כמה מדדים על גרף אחד, כולם מתחילים מ-100, כדי לראות מי עלה יותר באחוזים.</p><a href="#compare" data-go="compare">פתח ←</a></article>
+      <article><span class="fi">🧾</span><h3>בדיקת ספק</h3><p>מזינים מבנה עלות ואת הדרישה, ומקבלים תשובה ברורה ומחיר מוצדק לפי השוק.</p><a href="#supplier" data-go="supplier">פתח ←</a></article>
     </div>
   </section>
 
-  <!-- ===== 2. Compare ===== -->
-  <section id="view-compare" class="view">
-    <div class="panel">
-      <div class="muted small">בחר מדדים להשוואה. כל מדד מוצג כמדד בסיס 100 בתחילת התקופה, כך שאפשר להשוות שינוי באחוזים בין מדדים ביחידות שונות.</div>
+  <!-- ================= PRICES ================= -->
+  <section data-view="prices" class="view" hidden>
+    <div class="intro"><h2>מחירים</h2><p class="muted">בחר תקופה ולחץ על מדד כדי לראות את הגרף שלו.</p></div>
+    <div class="card">
+      <div class="seg" id="pr-ranges"></div>
+      <div class="filters custom hidden" id="pr-custom">
+        <div class="field"><label>מתאריך</label><input type="date" id="pr-from"></div>
+        <div class="field"><label>עד תאריך</label><input type="date" id="pr-to"></div>
+      </div>
+      <div class="tiles" id="pr-tiles"></div>
+    </div>
+    <div class="card" id="pr-detail">
+      <div class="detail-head"><div><h2 id="pr-title"></h2><div class="muted small" id="pr-sub"></div></div><span class="pill" id="pr-pill"></span></div>
+      <div class="cv tall" id="pr-chart"></div>
+      <div class="kpis" id="pr-kpis"></div>
+    </div>
+  </section>
+
+  <!-- ================= COMPARE ================= -->
+  <section data-view="compare" class="view" hidden>
+    <div class="intro"><h2>השוואה</h2><p class="muted">כל מדד מתחיל ב-100 בתחילת התקופה<button class="ib" data-ib="base100">?</button>, כך שאפשר להשוות אחוזי שינוי גם בין מדדים ביחידות שונות.</p></div>
+    <div class="card">
       <div class="chips" id="cmp-select"></div>
-      <div class="ranges" id="cmp-ranges"></div>
-      <div class="custom-range hidden" id="cmp-custom">
-        <label>מתאריך <input type="date" id="cmp-from"></label>
-        <label>עד תאריך <input type="date" id="cmp-to"></label>
+      <div class="seg" id="cmp-ranges"></div>
+      <div class="filters custom hidden" id="cmp-custom">
+        <div class="field"><label>מתאריך</label><input type="date" id="cmp-from"></div>
+        <div class="field"><label>עד תאריך</label><input type="date" id="cmp-to"></div>
       </div>
+      <div class="cv tall" id="cmp-chart"></div>
     </div>
-    <div class="panel">
-      <div id="cmp-chart" class="chart tall"></div>
-    </div>
-    <div class="panel">
-      <table class="tbl" id="cmp-table"></table>
+    <div class="card">
+      <h2>דירוג לפי שינוי בתקופה</h2>
+      <div class="tbl"><table id="cmp-table"></table></div>
     </div>
   </section>
 
-  <!-- ===== 3. Supplier claim ===== -->
-  <section id="view-supplier" class="view">
-    <div class="panel">
-      <h2>בדיקת דרישת ספק להעלאת מחיר</h2>
-      <div class="muted small">הזן את מבנה העלות של המוצר אצל הספק. החישוב מתבצע בדולר. מדדים ביואן מומרים לדולר לפי שער CNY/USD של כל תאריך. מה שתזין נשמר רק במכשיר הזה.</div>
-      <div class="form-grid">
-        <label>מועד המחיר הקודם (בסיס)<input type="date" id="sp-base"></label>
-        <label>מועד הבדיקה<input type="date" id="sp-now"></label>
-        <label>העלאה שהספק דורש (%)<input type="number" id="sp-demand" step="0.1" placeholder="לדוגמה 8"></label>
-        <label>מחיר נוכחי ליחידה (אופציונלי)<input type="number" id="sp-price" step="0.01" placeholder="לדוגמה 12.50"></label>
+  <!-- ================= SUPPLIER ================= -->
+  <section data-view="supplier" class="view" hidden>
+    <div class="intro"><h2>בדיקת דרישת ספק</h2><p class="muted">הזן את מבנה העלות של המוצר אצל הספק. החישוב בדולר, ומה שתזין נשמר רק במכשיר הזה.</p></div>
+    <div class="two">
+      <div class="card">
+        <div class="filters">
+          <div class="field"><label for="sp-base">מועד המחיר הקודם</label><input type="date" id="sp-base"></div>
+          <div class="field"><label for="sp-now">מועד הבדיקה</label><input type="date" id="sp-now"></div>
+          <div class="field"><label for="sp-demand">העלאה שהספק דורש (%)</label><input type="number" id="sp-demand" step="0.1" inputmode="decimal" placeholder="לדוגמה 8"></div>
+          <div class="field"><label for="sp-price">מחיר נוכחי ליחידה</label><input type="number" id="sp-price" step="0.01" inputmode="decimal" placeholder="אופציונלי"></div>
+        </div>
+        <h3 class="sub-h">רכיבי העלות<button class="ib" data-ib="weights">?</button></h3>
+        <div id="sp-rows" class="sp-rows"></div>
+        <div class="seg">
+          <button class="btn ghost" id="sp-add">+ הוסף רכיב</button>
+          <button class="btn ghost" id="sp-reset">איפוס</button>
+        </div>
+        <p class="hwarn">חומר גלם ביואן כבר מומר לדולר. הוסף "יואן מול דולר" רק לעלויות המקומיות של הספק (שכר, אנרגיה, תקורה), כדי לא לספור את המטבע פעמיים.</p>
       </div>
-      <h3>רכיבי העלות</h3>
-      <table class="tbl" id="sp-rows"></table>
-      <div class="row-actions">
-        <button class="btn ghost" id="sp-add">+ הוסף רכיב</button>
-        <button class="btn ghost" id="sp-reset">איפוס</button>
-      </div>
+      <div class="card" id="sp-result"></div>
     </div>
-    <div class="panel verdict" id="sp-result"></div>
   </section>
+
+  <footer class="muted small">מקורות: Westmetall (LME), Yahoo Finance, AKShare/Sina (DCE). מחירי סגירה יומיים, לא זמן אמת. המידע אינו ייעוץ.</footer>
 </main>
 
-<footer class="foot muted small">
-  מקורות: Westmetall (LME), Yahoo Finance, AKShare/Sina (DCE). מחירי סגירה יומיים, לא זמן אמת. אין לראות בנתונים ייעוץ.
-</footer>
-
+<div class="ib-pop" id="ib-pop" hidden></div>
 <script src="app/vendor/echarts.min.js"></script>
 <script src="app/app.js"></script>
 </body>
