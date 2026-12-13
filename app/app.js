@@ -75,10 +75,10 @@ function change(s, from, to) {
   return { a, b, d0: s.d[a], v0: s.v[a], d1: s.d[b], v1: s.v[b], r: s.v[b] / s.v[a] - 1 };
 }
 async function loadAll(force) {
-  const [{meta,data,missing,unlocked},benchmarks]=await Promise.all([Market.load(CATALOG),LaborForm.load()]);
+  const [{meta,data,missing,unlocked},benchmarks,fx]=await Promise.all([Market.load(CATALOG),LaborForm.load(),Quick.load()]);
   if(force && missing.length) throw Error("partial refresh");
   Object.keys(DATA).forEach(id=>delete DATA[id]);
-  Object.assign(DATA, data); META=meta; LaborForm.setData(benchmarks);
+  Object.assign(DATA, data); META=meta; LaborForm.setData(benchmarks); Quick.setRates(fx);
   monthly=Months.build(data,meta.updated_at);
   monthOptions=Months.list("2019-01",monthly.end).reverse().map(m=>`<option value="${m}">${Months.label(m)}</option>`).join("");
   SERIES=CATALOG.filter(s=>DATA[s.id]);
@@ -93,6 +93,7 @@ async function loadAll(force) {
   if(missing.length) notices.push("חלק מהנתונים לא נטענו. יש לרענן את הדף לפני בדיקת מחיר.");
   if(DATA.lme_cu_close && DATA.lme_cu_3m && DATA.lme_cu_close.d.at(-1)<DATA.lme_cu_3m.d.at(-1))
     notices.push("מחיר הסגירה טרם פורסם לתאריך הייחוס האחרון. מוצג התאריך של כל מחיר.");
+  notice.classList.toggle("access-only",!unlocked&&notices.length===1);
   notice.textContent=notices.join(" ");notice.hidden=!notices.length;
 }
 
@@ -149,6 +150,7 @@ function tileHtml(s, d, sub, chg, idPrefix, pressed, n=d.v.length-1) {
 
 /* ---------- HOME ---------- */
 function renderHome() {
+  Quick.home();
   monthlyHome();
   const end = lastDateAll(), from1m = addPeriod(end, "1M");
   const nOk = SERIES.filter(s => DATA[s.id]).length;
@@ -679,12 +681,14 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- navigation & init ---------- */
-const VIEWS = ["home", "prices", "compare", "supplier"];
+const VIEWS = ["home", "prices", "compare", "supplier", "calculator"];
 function show(v) {
+  if(v==="copper-china"){Quick.example();v="supplier";history.replaceState(null,"",location.pathname+location.search+"#supplier");}
   if (!VIEWS.includes(v)) v = "home";
+  $(".app").classList.toggle("quick-first",v==="supplier"||v==="home");
   document.querySelectorAll("section[data-view]").forEach(x => { x.hidden = x.dataset.view !== v; });
-  document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  ({ home: renderHome, prices: renderPrices, compare: renderCompare, supplier: renderSupplier })[v]();
+  document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.view === (v==="calculator"?"supplier":v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  ({ home: renderHome, prices: renderPrices, compare: renderCompare, supplier: Quick.render, calculator: renderSupplier })[v]();
   Object.values(charts).forEach(c => c.resize());
   scrollTo(0, 0);
 }
@@ -715,11 +719,12 @@ async function init() {
   ["#home-up", "#home-down"].forEach(s => { $(s).onclick = e => { const t = e.target.closest(".drow"); if (t) openPrices(t.dataset.id); }; });
   $("#cmp-select").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; const id = b.dataset.id;
     cmpSel = cmpSel.includes(id) ? cmpSel.filter(x => x !== id) : [...cmpSel, id]; store.set("cmpSel", cmpSel); renderCompare(); };
-  $("#q-go").onclick = () => { if(sp.labor)sp.labor.on=false; sp.monthly=false; sp.demand = $("#q-demand").value; if ($("#q-base").value) sp.base = $("#q-base").value; sp.now = lastDateAll(); store.set("sp", sp); location.hash = "supplier"; };
+  $("#q-go").onclick = () => { if(sp.labor)sp.labor.on=false; sp.monthly=false; sp.demand = $("#q-demand").value; if ($("#q-base").value) sp.base = $("#q-base").value; sp.now = lastDateAll(); store.set("sp", sp); location.hash = "calculator"; };
   $("#refresh").onclick = async () => { const b = $("#refresh"); b.classList.add("busy"); b.disabled = true;
     try { await loadAll(true); route(); } catch { $("#stamp").textContent = "אין חיבור. מוצגים הנתונים האחרונים"; }
     b.classList.remove("busy"); b.disabled = false; };
   bindSupplier();
+  Quick.bind();
   window.addEventListener("hashchange", route);
   route();
 }

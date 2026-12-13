@@ -3,6 +3,7 @@ import csv
 import io
 import math
 from datetime import datetime, timezone
+from functools import cache
 import json
 from pathlib import Path
 import re
@@ -60,7 +61,7 @@ def validate(name, rows, now):
     return rows
 
 
-def build(prior,now):
+def build(prior,now,fetch_fx=labor_fx.download):
     stamp=now.strftime("%Y-%m-%d")
     output={"version":1,"checked":stamp,"series":{}}
     def attempt(names, collector):
@@ -100,7 +101,7 @@ def build(prior,now):
     for geo in EU:
         attempt([geo],lambda:countries)
     try:
-        rates=labor_fx.collect()
+        rates=labor_fx.collect(fetch_fx)
         output["fx"]={ccy:[{k:x[k] for k in ("period","value","days")} for x in rates[ccy]] for ccy in FX}
         output["fx_source"]=labor_fx.SOURCE
         output["fx_status"]="ok"
@@ -112,12 +113,50 @@ def build(prior,now):
     return output
 
 
+def publish_quick_fx(root, strict=False, fetch_fx=None, today=None):
+    """Publish daily reference quotes independently of monthly wage coverage."""
+    today = today or datetime.now(timezone.utc).date()
+    directory = root / "data"
+    directory.mkdir(exist_ok=True, parents=True)
+    path = directory / "quick_fx.json"
+    doc = dict(version=1, source="ECB", checked=today.isoformat(),
+               status="unavailable", rates={})
+    prior = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    try:
+        rates = labor_fx.parse_daily((fetch_fx or labor_fx.download)(), today, FX)
+        for name in FX:
+            rows = rates[name]
+            previous = prior.get("rates", {}).get(name, [])
+            if not rows or (previous and rows[-1][0] < previous[-1][0]):
+                raise ValueError(f"ECB {name} lost daily coverage")
+            print("PASS daily FX", name, len(rows), rows[0][0], rows[-1][0])
+        doc.update(status="ok", rates=rates)
+    except Exception as exc:
+        if strict:
+            raise
+        doc.update(rates=prior.get("rates", {}), last_success=prior.get("last_success", prior.get("checked") if prior.get("status")=="ok" else None))
+        print("::warning::ECB daily FX unavailable", type(exc).__name__, str(exc)[:100])
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["currency", "date", "usd_per_unit", "source", "checked", "status"])
+    count = 0
+    for name, rows in doc["rates"].items():
+        for day, value in rows:
+            writer.writerow([name, day, value, doc["source"], doc["checked"], doc["status"]])
+            count += 1
+    path.write_text(json.dumps(doc, allow_nan=False, separators=(",", ":"))+"\n", encoding="utf-8")
+    (directory / "quick_fx.csv").write_text(out.getvalue(), encoding="utf-8")
+    print("Published daily FX rows:", count, doc["status"])
+
+
 def publish(root,strict=False):
     directory=root/"data"
     directory.mkdir(exist_ok=True,parents=True)
     path=directory/"labor.json"
     prior=json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-    package=build(prior,datetime.now(timezone.utc))
+    # Reuse the same archive for both calculations within this run only.
+    fetch_fx = cache(labor_fx.download)
+    package=build(prior,datetime.now(timezone.utc),fetch_fx)
     out=io.StringIO()
     writer=csv.writer(out,lineterminator="\n")
     writer.writerow(["id","period","value","unit","status","asof","source","flag","days"])
@@ -144,6 +183,7 @@ def publish(root,strict=False):
     assert len(list(csv.DictReader(io.StringIO(out.getvalue()))))==count
     if strict and (package["fx_status"]!="ok" or any(entry["status"]!="ok" for entry in package["series"].values())):
         raise ValueError("Incomplete benchmark release")
+    publish_quick_fx(root, strict, fetch_fx)
     path.write_text(json.dumps(package,ensure_ascii=False,allow_nan=False,indent=1)+"\n",encoding="utf-8")
     (directory/"labor.csv").write_text(out.getvalue(),encoding="utf-8")
     (root/"labor_report.md").write_text("\n".join(report)+"\n",encoding="utf-8")
@@ -152,4 +192,5 @@ def publish(root,strict=False):
 
 if __name__=='__main__':
     import sys
-    publish(Path(__file__).resolve().parent,"--strict" in sys.argv)
+    task = publish_quick_fx if "--quick-fx-only" in sys.argv else publish
+    task(Path(__file__).resolve().parent,"--strict" in sys.argv)

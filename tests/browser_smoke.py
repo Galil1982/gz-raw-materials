@@ -150,6 +150,19 @@ def check(browser, base, width, height, key, row, months):
         assert "2019" in loc("#pr-kpis").inner_text()
         for view, selector in [("compare", "#cmp-table tbody tr"), ("supplier", "#sp-rows select"), ("home", "#home-tiles")]:
             loc(f'#tabs [data-view="{view}"]').click()
+            if view=="supplier":
+                loc("#qc-local").wait_for()
+                assert loc("#qc-basis").input_value()=="lme_cu_3m"
+                assert loc("#qc-country").input_value()=="cn"
+                assert loc("#qc-pair").input_value()=="USD"
+                for source in ["lme_cu_close","lme_cu_cash","comex_hg_t","lme_cu_3m"]:
+                    loc("#qc-basis").select_option(source)
+                    assert loc("#qc-basis").input_value()==source and loc("#qc-local").is_visible()
+                for material in ["zinc","brass","copper"]:
+                    loc("#qc-material").select_option(material)
+                    assert loc("#qc-local").is_visible()
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                loc("#qc-advanced").click()
             loc(selector).first.wait_for()
             if view == "compare":
                 loc('#cmp-modes [data-mode="monthly"]').click()

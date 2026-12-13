@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" href="app/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app/style.css?v=5.1">
+<link rel="stylesheet" href="app/style.css?v=5.2">
 </head>
 <body>
 <header class="banner">
@@ -46,11 +46,18 @@
         <ul class="home-facts" id="home-facts"></ul>
       </div>
       <div class="home-form">
-        <h2>ספק מבקש העלאת מחיר?</h2>
-        <p class="muted small">בדוק תוך דקה אם השוק תומך בדרישה.</p>
+        <h2>מה השתנה אצל הספק?</h2>
+        <div class="qc-fields">
+          <div class="field"><label for="home-material">חומר גלם</label><select id="home-material"></select></div>
+          <div class="field"><label for="home-country">מדינת הספק</label><select id="home-country"></select></div>
+          <div class="field"><label for="home-pair">שער המטבע</label><select id="home-pair"></select></div>
+        </div>
+        <button class="home-cta" id="home-compare">הצג השוואה ←</button>
+        <details class="home-full"><summary>בדיקת דרישת מחיר עם משקלות</summary>
         <div class="field"><label for="q-demand">כמה אחוז הספק מבקש?</label><input id="q-demand" type="number" step="0.1" inputmode="decimal" placeholder="לדוגמה 8"></div>
         <div class="field"><label for="q-base">מאיזה תאריך המחיר הקודם?</label><input id="q-base" type="date"></div>
-        <button class="home-cta" id="q-go">בדוק את הדרישה ←</button>
+        <button class="home-cta" id="q-go">למחשבון המתקדם ←</button>
+        </details>
       </div>
     </div>
 
@@ -74,7 +81,7 @@
     <div class="home-feats">
       <article><span class="fi">📈</span><h3>מחירים</h3><p>לכל מדד מוצג הטווח הזמין, שינוי מצטבר, שיא ושפל לכל תקופה שתבחר.</p><a href="#prices" data-go="prices">פתח ←</a></article>
       <article><span class="fi">⚖️</span><h3>השוואה</h3><p>כמה מדדים על גרף אחד, כולם מתחילים מ-100, כדי לראות מי עלה יותר באחוזים.</p><a href="#compare" data-go="compare">פתח ←</a></article>
-      <article><span class="fi">🧾</span><h3>בדיקת ספק</h3><p>מזינים מבנה עלות ואת הדרישה, ומקבלים תשובה ברורה ואומדן לפי מחירי השוק.</p><a href="#supplier" data-go="supplier">פתח ←</a></article>
+      <article><span class="fi">🧾</span><h3>בדיקת ספק</h3><p>בוחרים חומר גלם ומדינה כדי לראות כמה השתנה מחיר החומר במטבע המקומי.</p><a href="#supplier" data-go="supplier">פתח ←</a></article>
     </div>
   </section>
 
@@ -129,6 +136,7 @@
 
   <!-- ================= COMPARE ================= -->
   <section data-view="compare" class="view" hidden>
+    <a class="qc-link" href="#supplier">השוואה מהירה לפי חומר גלם ומדינת הספק ←</a>
     <div class="intro"><h2>השוואה</h2><p class="muted">כל מדד מתחיל ב-100 בתחילת התקופה<button class="ib" data-ib="base100">?</button>, כך שאפשר להשוות אחוזי שינוי גם בין מדדים ביחידות שונות.</p></div>
     <div class="card">
       <div class="mode" id="cmp-modes" role="group" aria-label="שיטת חישוב">
@@ -161,7 +169,43 @@
 
   <!-- ================= SUPPLIER ================= -->
   <section data-view="supplier" class="view" hidden>
-    <div class="intro"><h2>בדיקת דרישת ספק</h2><p class="muted">הזן את מבנה העלות של המוצר אצל הספק. החישוב בדולר, ומה שתזין נשמר רק במכשיר הזה.</p></div>
+    <div class="qc-top">
+      <h2>חומר גלם מול מטבע הספק</h2>
+      <a href="#calculator" id="qc-advanced" class="qc-link">מחשבון מתקדם · משקלות וכוח אדם ←</a>
+    </div>
+    <div class="card qc-panel">
+      <div class="qc-fields">
+          <div class="field"><label for="qc-material">חומר גלם</label><select id="qc-material"></select></div>
+          <div class="field"><label for="qc-country">מדינת הספק</label><select id="qc-country"></select></div>
+          <div class="field"><label for="qc-pair">שער המטבע</label><select id="qc-pair"></select></div>
+        </div>
+      <div class="qc-tools">
+        <div class="qc-basis"><label for="qc-basis">מדד מחיר</label><select id="qc-basis"></select></div>
+        <div class="seg" id="qc-ranges" role="group" aria-label="תקופה להשוואה"></div>
+      </div>
+      <div id="qc-custom" class="qc-dates" hidden>
+        <div class="field"><label for="qc-from">מתאריך</label><input id="qc-from" type="date" min="2019-01-01"></div>
+        <div class="field"><label for="qc-to">עד תאריך</label><input id="qc-to" type="date" min="2019-01-01"></div>
+      </div>
+      <div id="qc-error" class="hwarn" role="alert" hidden></div>
+      <div id="qc-result" hidden>
+        <div class="qc-verdict" role="status">
+          <div><h3 id="qc-summary"></h3><span id="qc-effect"></span></div>
+          <bdi id="qc-period" dir="ltr"></bdi>
+        </div>
+        <div id="qc-numbers"></div>
+        <div class="qc-plot">
+          <div class="qc-caption"><b>מגמה בתקופה הנבחרת</b><span>כל קו מתחיל ב־100</span></div>
+          <div class="cv" id="qc-chart" role="img" aria-label="שינוי מחיר החומר במטבע הנבחר, שער המטבע ומחיר החומר במטבע הספק"></div>
+        </div>
+        <div id="qc-status" class="small"></div>
+        <details id="qc-details"><summary>מקורות, תאריכים ואופן החישוב</summary><div id="qc-sources"></div></details>
+      </div>
+    </div>
+  </section>
+  <section data-view="calculator" class="view" hidden>
+    <a href="#supplier" class="qc-link">→ חזרה להשוואה המהירה</a>
+    <div class="intro"><h2>בדיקת דרישת ספק</h2><p class="muted">המחשבון שומר בנפרד את הרכיבים והמשקלות שבחרת. החישוב בדולר והנתונים שהזנת נשמרים רק בדפדפן הזה.</p></div>
     <div class="two">
       <div class="card">
         <div class="labor-bar">
@@ -244,15 +288,17 @@
     </div>
   </section>
 
-  <footer class="muted small">נתונים יומיים לפי התאריך שמופיע בכל מדד. מחירי הסגירה של נחושת נבדקים בנפרד ממחירי הייחוס. מקורות המידע הם Westmetall, Stock Market Data, Cnyes, Yahoo Finance, FRED ו־AKShare/Sina.</footer>
+  <footer class="muted small">נתונים יומיים לפי התאריך שמופיע בכל מדד. מחירי הסגירה של נחושת נבדקים בנפרד ממחירי הייחוס. מקורות המידע הם Westmetall, Stock Market Data, Cnyes, Yahoo Finance, FRED, ECB ו־AKShare/Sina.</footer>
 </main>
 
 <div class="ib-pop" id="ib-pop" hidden></div>
 <script src="app/vendor/echarts.min.js"></script>
-<script src="app/market.js?v=5.1"></script>
-<script src="app/months.js?v=5.1"></script>
-<script src="app/labor.js?v=5.1"></script>
-<script src="app/labor-form.js?v=5.1"></script>
-<script src="app/app.js?v=5.1"></script>
+<script src="app/market.js?v=5.2"></script>
+<script src="app/months.js?v=5.2"></script>
+<script src="app/labor.js?v=5.2"></script>
+<script src="app/labor-form.js?v=5.2"></script>
+<script src="app/quick-math.js?v=5.2"></script>
+<script src="app/quick.js?v=5.2"></script>
+<script src="app/app.js?v=5.2"></script>
 </body>
 </html>
