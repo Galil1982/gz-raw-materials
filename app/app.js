@@ -78,13 +78,13 @@ async function loadAll(force) {
   const [{meta,data,missing,unlocked},benchmarks,fx]=await Promise.all([Market.load(CATALOG),LaborForm.load(),Quick.load()]);
   if(force && missing.length) throw Error("partial refresh");
   Object.keys(DATA).forEach(id=>delete DATA[id]);
-  Object.assign(DATA, data); META=meta; LaborForm.setData(benchmarks); Quick.setRates(fx);
+  Object.assign(DATA, data); META=meta; LaborForm.setData(benchmarks); Quick.setRates(fx); Offer.data(benchmarks);
   monthly=Months.build(data,meta.updated_at);
   monthOptions=Months.list("2019-01",monthly.end).reverse().map(m=>`<option value="${m}">${Months.label(m)}</option>`).join("");
   SERIES=CATALOG.filter(s=>DATA[s.id]);
   if(!DATA[prSel]) prSel=SERIES[0].id;
-  cmpSel=cmpSel.filter(id=>DATA[id]);
-  if(!cmpSel.length) cmpSel=SERIES.slice(0,2).map(s=>s.id);
+  cmpSel=SimpleCompare.normalize(cmpSel);
+  if(!cmpSel.length) cmpSel=SimpleCompare.normalize(SERIES.map(s=>s.id)).slice(0,2);
   const u=META.updated_at;
   $("#stamp").textContent="בדיקה אחרונה · "+dmy(u.slice(0,10))+" "+u.slice(11,16)+" UTC";
   const notice=$("#market-note");
@@ -92,7 +92,7 @@ async function loadAll(force) {
   if(!unlocked) notices.push("מחירי לונדון והפליז זמינים בקישור האישי. פתחו אותו פעם אחת בדפדפן הזה.");
   if(missing.length) notices.push("חלק מהנתונים לא נטענו. יש לרענן את הדף לפני בדיקת מחיר.");
   if(DATA.lme_cu_close && DATA.lme_cu_3m && DATA.lme_cu_close.d.at(-1)<DATA.lme_cu_3m.d.at(-1))
-    notices.push("מחיר הסגירה טרם פורסם לתאריך הייחוס האחרון. מוצג התאריך של כל מחיר.");
+    notices.push("אחד ממקורות הנחושת טרם התעדכן. תאריך כל מחיר מוצג לצדו.");
   notice.classList.toggle("access-only",!unlocked&&notices.length===1);
   notice.textContent=notices.join(" ");notice.hidden=!notices.length;
 }
@@ -149,27 +149,7 @@ function tileHtml(s, d, sub, chg, idPrefix, pressed, n=d.v.length-1) {
 }
 
 /* ---------- HOME ---------- */
-function renderHome() {
-  Quick.home();
-  monthlyHome();
-  const end = lastDateAll(), from1m = addPeriod(end, "1M");
-  const nOk = SERIES.filter(s => DATA[s.id]).length;
-  $("#home-facts").innerHTML = [[nOk, "מדדים במעקב"], ["2019", "תחילת המעקב"], ["×2", "בדיקות מתוכננות ביום"], [dmy(end), "נתון אחרון"]]
-    .map(([b, s]) => `<li><b class="ltr">${b}</b><span>${s}</span></li>`).join("");
-  $("#home-asof").textContent = "מחיר אחרון לפי מקור ותאריך";
-  $("#home-tiles").innerHTML = SERIES.map(s => DATA[s.id] ? tileHtml(s, DATA[s.id], "יומי", DATA[s.id].v.length>1 ? DATA[s.id].v.at(-1)/DATA[s.id].v.at(-2)-1 : null, "hs") :
-    `<div class="tile" style="--tc:${s.color}"><span class="l">${s.name}</span><span class="s">אין נתונים</span></div>`).join("");
-  SERIES.forEach(s => { const el = document.getElementById("hs_" + s.id); if (el && DATA[s.id] && el.offsetParent) spark(el, DATA[s.id], from1m, end, s.color); });
-  const m = SERIES.filter(s => DATA[s.id] && DATA[s.id].d[0]<=from1m && s.id!=="comex_hg_t").map(s => ({ s, c: change(DATA[s.id], from1m, end) })).filter(x => x.c);
-  const max = Math.max(...m.map(x => Math.abs(x.c.r)), 0.0001);
-  const row = ({ s, c }) => `<button class="drow" data-id="${s.id}"><span><span class="dot" style="--c:${s.color}"></span><b>${s.name}</b> <span class="muted small">${s.sym}</span></span>
-    <span class="v ${cls(c.r)}">${pct(c.r)}</span><div class="bar"><i style="width:${Math.abs(c.r) / max * 100}%;--bc:${c.r >= 0 ? "var(--green)" : "var(--red)"}"></i></div>
-    <span class="sub">${dmy(c.d0)}: ${fmt(c.v0, s.dec)} · ${dmy(c.d1)}: ${fmt(c.v1, s.dec)}</span></button>`;
-  const ups = m.filter(x => x.c.r > 0).sort((a, b) => b.c.r - a.c.r), downs = m.filter(x => x.c.r < 0).sort((a, b) => a.c.r - b.c.r);
-  $("#home-up").innerHTML = ups.map(row).join("") || '<p class="muted">אף מדד לא עלה החודש</p>';
-  $("#home-down").innerHTML = downs.map(row).join("") || '<p class="muted">אף מדד לא ירד החודש</p>';
-  if (!$("#q-base").value) $("#q-base").value = addPeriod(end, "1Y");
-}
+function renderHome(){Home.render();}
 
 /* Monthly views always aggregate a single source series before limiting the dates. */
 const CU_REF="lme_cu_3m", CU_CLOSE="lme_cu_close";
@@ -207,7 +187,7 @@ function selectPrice(id,asMonth=false) {
   if(!DATA[id]) return;
   prSel=id; prMonthly=asMonth;
   store.set("ovSel",id);store.set("prMonthly",asMonth);
-  if(location.hash==="#prices") renderPrices();
+  if(location.hash==="#prices") {renderPrices();$("#prices").scrollIntoView({block:"start"});}
   else location.hash="prices";
 }
 function bindMonths() {
@@ -337,101 +317,6 @@ function priceMonths(from,to) {
     }).join("")+"</tbody>";
 }
 
-function renderMonthCompare(from, to) {
-  const el = $("#cmp-chart"), table = $("#cmp-table"), note = $("#cmp-note");
-  const validMonth = ym => /^\d{4}-(0[1-9]|1[0-2])$/.test(ym);
-  const keys = validMonth(from) && validMonth(to) && from < to && to <= monthly.end
-    ? Months.list(from, to) : [];
-  const ranked = [], excluded = [];
-  if (keys.length) for (const id of new Set(cmpSel)) {
-    const s = BYID[id];
-    if (!s) continue;
-    const buckets = monthly.buckets(id), rows = keys.map(key => buckets.get(key));
-    const gap = rows.findIndex(row => !row?.ok);
-    if (gap !== -1) {
-      const reason = rows[gap]?.reason || "אין נתונים לחודש זה";
-      excluded.push({s, reason: Months.label(keys[gap]) + " · " + reason});
-      continue;
-    }
-    const first = rows[0], last = rows.at(-1);
-    ranked.push({s, first, last, change: last.mean / first.mean - 1,
-      values: rows.map(row => 100 * (row.mean / first.mean))});
-  }
-  ranked.sort((a,b) => b.change - a.change);
-  note.hidden = false;
-  note.textContent = !keys.length ? "בחרו שני חודשים שונים שכבר הסתיימו, מהמוקדם למאוחר."
-    : !cmpSel.length ? "בחרו מדדים להשוואה."
-    : !ranked.length ? "אין מדד עם נתונים מלאים לכל התקופה. נסו לקצר אותה או לבחור מדד אחר."
-    : "ממוצע " + Months.label(from) + " נקבע ל־100 בכל מדד. השינוי נמדד עד ממוצע " + Months.label(to) + "."
-      + (excluded.length ? " מדדים עם חודשים חסרים מופיעים בנפרד בתחתית הטבלה." : "");
-
-  table.replaceChildren();
-  const add = (parent, tag, text, css = "") => {
-    const node = document.createElement(tag);
-    node.className = css; node.textContent = text;
-    parent.append(node); return node;
-  };
-  const head = table.createTHead().insertRow(), body = table.createTBody();
-  for (const title of ["#", "מדד וממוצעים", "שינוי"]) add(head, "th", title);
-  if (keys.length && (ranked.length || excluded.length)) {
-    [...ranked, ...excluded].forEach(({s, first, last, change, reason}, i) => {
-      const tr = body.insertRow();
-      add(tr, "td", reason ? "—" : String(i + 1));
-      const desc = add(tr, "td", "");
-      desc.style.whiteSpace = "normal"; desc.style.overflowWrap = "anywhere";
-      add(desc, "span", "", "dot").style.setProperty("--c", s.color);
-      add(desc, "strong", s.name + " ");
-      add(desc, "bdi", s.sym, "small muted ltr");
-      if (reason) {
-        add(desc, "div", reason, "small");
-      } else {
-        const prices = add(desc, "div", "", "small"), places = Math.max(2, s.dec);
-        prices.append(Months.label(from) + " ");
-        add(prices, "bdi", fmt(first.mean, places), "ltr");
-        prices.append(" · " + Months.label(to) + " ");
-        add(prices, "bdi", fmt(last.mean, places), "ltr");
-        prices.append(" " + s.unit);
-      }
-      const d = DATA[s.id];
-      if (d) {
-        const idx = last?.stop ?? d.d.length - 1;
-        add(desc, "div", sourceAt(s,d,idx) + " · " + (last ? "עד " : "נתון אחרון ") + dmy(d.d[idx]), "muted small");
-      }
-      const value = add(tr, "td", "", "n");
-      if (reason) value.textContent = "—";
-      else add(value, "span", pct(change), "pill " + (change > 0 ? "green" : change < 0 ? "red" : "gray"));
-    });
-  } else {
-    const empty = add(body.insertRow(), "td", note.textContent, "muted");
-    empty.colSpan = 3; empty.style.whiteSpace = "normal";
-  }
-
-  if (!ranked.length) {
-    echarts.getInstanceByDom(el)?.clear();
-    el.hidden = true; return;
-  }
-  el.hidden = false;
-  const o = baseOpt();
-  o.grid = {left: 8, right: 26, top: 46, bottom: 48, containLabel: true};
-  o.legend = {top: 0, type: "scroll", icon: "roundRect", textStyle: {color: "#1A2440"}};
-  const ticks = new Map(keys.map(key => [Months.label(key), key.slice(5) + "/" + key.slice(2,4)]));
-  o.xAxis = {type: "category", data: [...ticks.keys()], boundaryGap: false,
-    axisLabel: {color: "#67708A", hideOverlap: true, formatter: label => ticks.get(label)}};
-  o.yAxis = {type: "value", scale: true, splitNumber: 4, ...axisStyle};
-  o.tooltip.confine = true;
-  o.tooltip.renderMode = "richText";
-  o.tooltip.valueFormatter = v => fmt(v,2);
-  delete o.dataZoom[1].labelFormatter;
-  o.series = ranked.map(({s, values}, i) => ({
-    name: s.name + " " + s.sym, type: "line", data: values, showSymbol: keys.length <= 12,
-    symbol: "circle", symbolSize: 6, lineStyle: {width: 2.2, color: s.color}, itemStyle: {color: s.color},
-    markLine: i ? undefined : {silent: true, symbol: "none", label: {show: false},
-      lineStyle: {type: "dashed", color: "#AFC0DB"}, data: [{yAxis: 100}]}
-  }));
-  const graph = chart(el);
-  graph.resize(); graph.setOption(o, true);
-}
-
 /* ---------- PRICES ---------- */
 let prRange = store.get("ovRange", "1M"), prCustom = store.get("ovCustom", {}), prSel = store.get("ovSel", "lme_cu_close");
 function renderPrices() {
@@ -446,7 +331,7 @@ function renderPrices() {
     return tileHtml(s,d,label,c?.r,"ps",s.id===prSel,i>=0 && d.d[i]>=from ? i : -1);
   }).join("");
   SERIES.forEach(s => { const el = document.getElementById("ps_" + s.id); if (el && DATA[s.id] && el.offsetParent) spark(el, DATA[s.id], from, to, s.color); });
-  renderDetail(from, to);
+  renderDetail(from, to);labelHelp();
 }
 function renderDetail(from, to) {
   const s = BYID[prSel], d = DATA[prSel];
@@ -502,35 +387,7 @@ function renderDetail(from, to) {
 
 /* ---------- COMPARE ---------- */
 let cmpSel = store.get("cmpSel", ["lme_cu_3m", "comex_hg", "cny_usd"]), cmpRange = store.get("cmpRange", "1Y"), cmpCustom = store.get("cmpCustom", {});
-function renderCompare() {
-  $("#cmp-select").innerHTML = SERIES.map(s => `<button class="chip" data-id="${s.id}" style="--c:${s.color}" aria-pressed="${cmpSel.includes(s.id)}"><i></i>${s.name} <small class="ltr">${s.sym}</small></button>`).join("");
-  setMode("cmp",cmpMonthly?"monthly":"daily");
-  if(cmpMonthly) return renderMonthCompare(...monthBounds("cmp"));
-  $("#cmp-note").hidden=true;$("#cmp-chart").hidden=false;
-  $("#cmp-custom").classList.toggle("hidden", cmpRange !== "CUSTOM");
-  const [from, to] = rangeDates(cmpRange, cmpCustom);
-  const o = baseOpt(); const rows = [];
-  o.grid.top = 44;
-  o.yAxis = { type: "value", scale: true, ...axisStyle, axisLabel: { color: "#67708A", formatter: v => v.toFixed(0) } };
-  o.tooltip.valueFormatter = v => v == null ? "—" : v.toFixed(1);
-  o.legend = { top: 0, type: "scroll", textStyle: { color: "#1A2440" }, icon: "roundRect" };
-  o.series = [{ type: "line", data: [], markLine: { silent: true, symbol: "none", data: [{ yAxis: 100 }], lineStyle: { color: "#AFC0DB", type: "dashed" }, label: { show: false } } }];
-  cmpSel.forEach(id => {
-    const s = BYID[id], d = DATA[id];
-    const delayed=d && d.d[0]>from && (Date.parse(d.d[0])-Date.parse(from))>3*864e5;
-    const c=d&&!delayed?change(d,from,to):null; rows.push({s,c});
-    if (!c) return;
-    const pts = []; for (let i = c.a; i <= c.b; i++) pts.push([d.d[i], d.v[i] / c.v0 * 100]);
-    o.series.push({ name: `${s.name} ${s.sym}`, type: "line", data: pts, symbol: "none", lineStyle: { width: 2.2, color: s.color }, itemStyle: { color: s.color } });
-  });
-  chart($("#cmp-chart")).setOption(o, true);chart($("#cmp-chart")).resize();
-  rows.sort((x, y) => (y.c ? y.c.r : -9) - (x.c ? x.c.r : -9));
-  $("#cmp-table").innerHTML = `<thead><tr><th>#</th><th>מדד</th><th>מתאריך</th><th class="hide-m">ערך</th><th>עד תאריך</th><th class="hide-m">ערך</th><th>שינוי</th></tr></thead><tbody>` +
-    rows.map(({ s, c }, i) => c ? `<tr><td>${i + 1}</td><td><span class="dot" style="--c:${s.color}"></span><span class="tk">${s.name}</span> <span class="muted small ltr">${s.sym}</span><small class="muted" style="display:block">${sourceAt(s,DATA[s.id],c.b)}</small>${(new Date(c.d0) - new Date(from)) > 10 * 864e5 ? ` <span class="pill yellow">נתונים מ-${dmy(c.d0)}</span>` : ""}</td>
-      <td class="n">${dmy(c.d0)}</td><td class="n hide-m">${fmt(c.v0, s.dec)}</td><td class="n">${dmy(c.d1)}</td><td class="n hide-m">${fmt(c.v1, s.dec)}</td>
-      <td class="n"><span class="pill ${c.r > 0 ? "green" : c.r < 0 ? "red" : "gray"}">${pct(c.r)}</span></td></tr>`
-      : `<tr><td>${i + 1}</td><td>${s.name}</td><td colspan="5" class="muted">אין כיסוי לתקופה. הנתונים מתחילים ב־${dmy(DATA[s.id].d[0])}</td></tr>`).join("") + "</tbody>";
-}
+function renderCompare(){SimpleCompare.render();}
 
 /* ---------- SUPPLIER ---------- */
 const SP_DEFAULT = () => { const end = lastDateAll();
@@ -539,7 +396,7 @@ let sp = null;
 const activeCosts = () => LaborForm.isolate()?[]:sp.rows;
 const spSum = () => activeCosts().reduce((a,r)=>a+(+r.w||0),LaborForm.active()?(+sp.labor.weight||0):0);
 function spRowsHtml() {
-  const opts=id=>(!DATA[id] || id==="jtgroup"?'<option selected disabled>בחרו מדד זמין</option>':"") + SERIES.filter(s=>s.id!=="jtgroup").map(s => `<option value="${s.id}" ${s.id === id ? "selected" : ""}>${s.sym} · ${s.name}</option>`).join("");
+  const opts=id=>(!DATA[id] || id==="jtgroup"?'<option selected disabled>בחרו מדד זמין</option>':"") + SERIES.filter(s=>s.id!=="jtgroup").map(s => `<option value="${s.id}" ${s.id === id ? "selected" : ""}>${Quick.option(s.id)}</option>`).join("");
   const sum = spSum();
   return sp.rows.map((r, i) => { const s = BYID[r.id]||{ccy:"",color:"#9ba3ad"};
     const conv = !DATA[r.id] ? `<span class="conv">חסר מדד</span>` : s.ccy === "CNY" ? `<label class="conv"><input type="checkbox" data-i="${i}" data-k="usd" ${r.usd ? "checked" : ""}> המרה לדולר</label>`
@@ -668,38 +525,86 @@ function bindSupplier() {
   $("#sp-reset").onclick = () => { sp = SP_DEFAULT(); LaborForm.clear(); renderSupplier(); };
 }
 
-/* ---------- info bubbles ---------- */
-document.addEventListener("click", e => {
-  const pop = $("#ib-pop"), b = e.target.closest(".ib");
-  if (!b) { if (!e.target.closest("#ib-pop")) { pop.hidden = true; document.querySelectorAll(".ib[aria-expanded=true]").forEach(x => x.setAttribute("aria-expanded", "false")); } return; }
-  e.preventDefault(); e.stopPropagation();
-  const [t, txt] = INFO[b.dataset.ib] || ["", ""];
-  pop.innerHTML = `<h4>${t}</h4><p>${txt}</p>`; pop.hidden = false; b.setAttribute("aria-expanded", "true");
-  if (innerWidth > 640) { const r = b.getBoundingClientRect();
-    pop.style.top = Math.min(innerHeight - pop.offsetHeight - 8, r.bottom + 8) + "px";
-    pop.style.left = Math.max(8, Math.min(innerWidth - pop.offsetWidth - 8, r.left - pop.offsetWidth / 2)) + "px"; }
+Object.assign(INFO,{
+  pair:["חומר גלם ומטבע","בחר את המדינה שבה מיוצר המוצר. אם בחרת בסין, CNY/USD מציג כמה דולרים שווה יואן אחד. מחיר נחושת ביואן מתקבל מחלוקת המחיר בדולר בשער הזה."],
+  claim:["בדיקת דרישת ספק","בחר את החומר, מדינת הייצור ומטבע העסקה. הזן את אחוז ההעלאה ואת חלקו של החומר בעלות המוצר. השינוי המחושב הוא אומדן, והוא אינו מוכיח שהספק מרוויח או מפסיד."],
+  offer:["מה משמעות הפער?","הפער הוא הדרישה פחות השינוי שחושב. אם הספק מבקש 6% והעלות עלתה לפי החישוב ב־4%, הפער הוא 2 נקודות אחוז. שדה ריק משאיר את ההשוואה ללא דרישה."],
+  tiles:["טווח המדדים","התקופה משנה את הגרף ואת אחוז השינוי בכל כרטיס. בשדה תאריכים אפשר לבחור גם מועד סיום היסטורי. לחץ על כרטיס כדי לראות את הגרף המלא."],
+  rank:["העליות והירידות","הדירוג מתחיל בשלושה חודשים. אפשר לעבור לחודש או לחצי שנה בלי לשנות את שאר הגרפים. מדד שאין לו כיסוי מספיק לא מדורג."],
+  latest:["איך נבחר המחיר?","לכל מדד נבחר המקור העדכני שמכסה את כל הטווח. לא מחברים מחיר משני מקורות שונים בקו נחושת אחד. המקור והתאריך מופיעים בטבלה."],
+  lci:["מדד עלות העבודה (Labor Cost Index – LCI)","במדינות האיחוד האירופי נמדדת עלות המעסיק לשעה. בסין ובישראל נשתמש בשכר בתעשייה כאומדן. בטייוואן נמדדת עלות ליחידת תפוקה. בסימון התיבה משווים את החומר, העבודה והמטבע באותן תקופות."],
+  weights:["מה להזין במשקלות?","מזינים את חלקו של כל רכיב בעלות המוצר לפני השינוי. לדוגמה, אם החומר עלה 60 מתוך 100, הזן 60. חלק העלות שנותר נחשב קבוע. אין לכלול את אותו רכיב פעמיים."],
+  refresh:["רענון נתונים ועיצוב","לחיצה על רענון טוענת את הגרסה האחרונה שפורסמה, כולל הגרפים והמחירים. תאריך המסחר מוצג בכל מדד. הבדיקות השמורות נשארות במכשיר."]
 });
+let bubbleOwner;
+function closeHelp(focus=false){
+  const pop=$("#ib-pop");pop.hidden=true;
+  if(bubbleOwner){
+    bubbleOwner.setAttribute("aria-expanded","false");
+    if(focus)bubbleOwner.focus({preventScroll:true});
+    bubbleOwner=null;
+  }
+}
+function labelHelp(){
+  for(const b of document.querySelectorAll(".ib[data-ib]")){
+    b.type="button";b.setAttribute("aria-label","הסבר על "+(INFO[b.dataset.ib]?.[0]||"המדד"));
+    b.setAttribute("aria-controls","ib-pop");
+    b.setAttribute("aria-expanded",String(b===bubbleOwner));
+  }
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".ib"),pop=$("#ib-pop");
+  if(!b){
+    if(e.target.closest("#ib-dismiss"))closeHelp(true);
+    else if(!e.target.closest("#ib-pop"))closeHelp();
+    return;
+  }
+  e.preventDefault();
+  if(b===bubbleOwner){closeHelp(true);return;}
+  closeHelp();bubbleOwner=b;
+  const [title,body]=INFO[b.dataset.ib];
+  pop.innerHTML='<h4 id="help-name">'+title+'</h4><p>'+body+'</p><button type="button" id="ib-dismiss" aria-label="סגירת ההסבר">×</button>';
+  b.setAttribute("aria-expanded","true");pop.hidden=false;
+  pop.style.top=pop.style.left="";
+  if(innerWidth>640){
+    const r=b.getBoundingClientRect();
+    pop.style.top=Math.max(8,Math.min(innerHeight-pop.offsetHeight-8,r.bottom+8))+"px";
+    pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,r.left-pop.offsetWidth/2))+"px";
+  }
+  $("#ib-dismiss").focus({preventScroll:true});
+});
+window.addEventListener("keydown",e=>{if(e.key==="Escape")closeHelp(true);});
+window.addEventListener("resize",()=>closeHelp());
 
 /* ---------- navigation & init ---------- */
 const VIEWS = ["home", "prices", "compare", "supplier", "calculator"];
 function show(v) {
   if(v==="copper-china"){Quick.example();v="supplier";history.replaceState(null,"",location.pathname+location.search+"#supplier");}
+  closeHelp();
+  const market=v==="home-market";
   if (!VIEWS.includes(v)) v = "home";
+  const tab=v==="calculator"?"supplier":v==="prices"?"home":v;
   $(".app").classList.toggle("quick-first",v==="supplier"||v==="home");
-  document.querySelectorAll("section[data-view]").forEach(x => { x.hidden = x.dataset.view !== v; });
-  document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.view === (v==="calculator"?"supplier":v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  ({ home: renderHome, prices: renderPrices, compare: renderCompare, supplier: Quick.render, calculator: renderSupplier })[v]();
+  document.querySelectorAll("section[data-view]").forEach(x => { x.hidden = x.dataset.view !== (v==="prices"?"home":v); });
+  document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.view === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  $("#prices").hidden=true;
+  ({ home: renderHome, prices: ()=>{renderHome();$("#prices").hidden=false;renderPrices();}, compare: renderCompare, supplier: Quick.render, calculator: renderSupplier })[v]();
   Object.values(charts).forEach(c => c.resize());
-  scrollTo(0, 0);
+  labelHelp();
+  if(v==="prices")$("#prices").scrollIntoView({block:"start"});
+  else if(market)$("#home-market").scrollIntoView({block:"start"});
+  else scrollTo(0, 0);
 }
 const route = () => {
   if (location.hash.startsWith("#view=")) {location.reload(); return;}
   show(location.hash.slice(1) || "home");
 };
 async function init() {
+  Refresh.bind();
   try { await loadAll(); }
   catch (e) { $("#stamp").textContent = "שגיאה בטעינת נתונים"; console.error(e); return; }
   sp = store.get("sp", null) || SP_DEFAULT();
+  Home.bind();
   bindMonths();
   segButtons($("#pr-ranges"), () => prRange, r => { prRange = r; store.set("ovRange", r); renderPrices(); });
   segButtons($("#cmp-ranges"), () => cmpRange, r => { cmpRange = r; store.set("cmpRange", r); renderCompare(); });
@@ -709,20 +614,18 @@ async function init() {
     obj.from = $(`#${p}-from`).value; obj.to = $(`#${p}-to`).value;
     [["from", `#${p}-from`], ["to", `#${p}-to`]].forEach(([k, sel]) => $(sel).addEventListener("change", e => { obj[k] = e.target.value; store.set(key, obj); fn(); }));
   });
+  $("#prices-back").onclick=e=>{e.preventDefault();location.hash="home-market";};
   $("#pr-tiles").onclick=e=>{
     const t=e.target.closest(".tile[data-id]"); if(!t) return;
     selectPrice(t.dataset.id);
     $(".price-intro").scrollIntoView({behavior:"smooth"});
   };
-  const openPrices=id=>selectPrice(id);
+  const openPrices=(id,rank=false)=>Home.open(id,rank);
   $("#home-tiles").onclick = e => { const t = e.target.closest(".tile[data-id]"); if (t) openPrices(t.dataset.id); };
-  ["#home-up", "#home-down"].forEach(s => { $(s).onclick = e => { const t = e.target.closest(".drow"); if (t) openPrices(t.dataset.id); }; });
+  ["#home-up", "#home-down"].forEach(s => { $(s).onclick = e => { const t = e.target.closest(".drow"); if (t) openPrices(t.dataset.id,true); }; });
   $("#cmp-select").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; const id = b.dataset.id;
     cmpSel = cmpSel.includes(id) ? cmpSel.filter(x => x !== id) : [...cmpSel, id]; store.set("cmpSel", cmpSel); renderCompare(); };
   $("#q-go").onclick = () => { if(sp.labor)sp.labor.on=false; sp.monthly=false; sp.demand = $("#q-demand").value; if ($("#q-base").value) sp.base = $("#q-base").value; sp.now = lastDateAll(); store.set("sp", sp); location.hash = "calculator"; };
-  $("#refresh").onclick = async () => { const b = $("#refresh"); b.classList.add("busy"); b.disabled = true;
-    try { await loadAll(true); route(); } catch { $("#stamp").textContent = "אין חיבור. מוצגים הנתונים האחרונים"; }
-    b.classList.remove("busy"); b.disabled = false; };
   bindSupplier();
   Quick.bind();
   window.addEventListener("hashchange", route);

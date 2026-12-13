@@ -413,3 +413,127 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
  .qc-dates input{font-size:15px}
  .view[data-view=supplier]{gap:10px}
 }
+
+/* Price list and optional offer inputs */
+.qc-catalog{min-width:0;color:#203e69;border:1px solid #d5e2f4;border-radius:12px;background:#f4f8ff}
+.qc-catalog summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:8px 12px;list-style:none}
+.qc-catalog summary::-webkit-details-marker{display:none}
+.qc-catalog summary>span:first-child,.cat-list button{display:grid;gap:3px;text-align:right}
+.qc-catalog summary b,.cat-list button b{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.qc-catalog summary span span,.cat-list button span{font-size:14px;font-weight:500;color:#264978;font-variant-numeric:tabular-nums}
+.cat-all{font-size:13px;white-space:nowrap;font-weight:700;color:#205299}
+.cat-all::after{content:" ⌄"}.qc-catalog[open] .cat-all::after{content:" ⌃"}
+.cat-content{display:grid;gap:8px;min-width:0;padding:12px;border-top:1px solid #dae2ef}
+.cat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:7px}
+.cat-list button{min-width:0;align-content:start;cursor:pointer;padding:9px 11px;background:white;border:1px solid #d2dced;border-radius:10px;font:inherit;color:var(--ink)}
+.cat-list button[aria-pressed=true]{border-color:#295fa4;box-shadow:inset 0 0 0 1px #295fa4}
+.cat-list button:hover:enabled{background:#eaf2ff}
+.cat-list button:disabled{opacity:1;cursor:default;background:#eef1f6;color:#52627d}
+.cat-list button small,.cat-content>small{font-size:12px;color:#52627d}
+.qc-panel,.home-form,.cat-list,.offer-tools,#qc-labor-settings,#qc-offer,#qc-breakdown{min-width:0}
+.offer-tools,#qc-labor-settings,#qc-offer,#qc-breakdown{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+.offer-tools{border-top:1px solid #e3eaf4;padding-top:10px}
+.home-offer,.offer-row,.period-pair,#qc-weights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:center}
+.offer-row,#qc-weights{grid-template-columns:minmax(180px,260px) minmax(190px,270px) minmax(0,1fr)}
+.period-pair{max-width:560px}
+.lci-check{display:flex;align-items:center;gap:8px;cursor:pointer;color:#213f69;font-size:14px;font-weight:bold;line-height:1.4;min-height:42px}
+.lci-check small{display:block;color:#4b617e;margin-top:3px;font-size:12px;font-weight:400}
+.lci-check input,.home-form .lci-check input{margin:0;flex:none;padding:0;width:20px;height:20px;accent-color:#245692;cursor:pointer}
+.offer-row .lci-check{margin-top:13px}
+.offer-tools input[type=number],.offer-tools select,.home-offer #q-demand{font-size:16px;min-height:42px;padding:6px 8px;width:100%;border-color:#cedaeb}
+.offer-tools .field,.home-offer .field{grid-template-columns:minmax(0,1fr);align-self:start}
+.offer-tools .field label,.home-offer .field label{font-size:13px;color:#39516d}
+#qc-labor-settings{background:#f5f4fc;border-radius:10px;padding:10px}
+#qc-labor-source,.weight-note{font-size:13px;color:#415471}
+.weight-note{grid-column:3}
+#qc-offer{color:#124d4b;background:#eaf8f3;border:1px solid #c4dfd7;border-radius:14px;padding:14px}
+#qc-offer[data-state=above]{color:#793811;background:#fff7ec;border-color:#ecd8bf}
+#qc-offer[data-state=waiting]{color:#2d4664;background:#f4f7fc;border-color:#dce5f2;padding:10px}
+#qc-offer[data-state=waiting] h3{font-size:14px}
+#qc-outcome{font-size:19px;line-height:1.45}
+.offer-result{display:flex;gap:14px 34px}
+.offer-result>div{display:grid;gap:2px;align-content:start}
+.offer-result span,#qc-parts{font-size:13px}
+.offer-result bdi{font-size:22px;direction:ltr;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+#qc-labor-line{color:#553e8e;font-size:14px}
+#qc-labor-line::before{content:"";display:inline-block;width:9px;height:9px;background:#7047b3;border-radius:50%;margin-inline-end:6px}
+#qc-labor-change{font-weight:bold}
+@media(max-width:800px){
+ .offer-row,#qc-weights{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .weight-note{grid-column:1/-1}
+ .qc-catalog summary{padding:7px 9px}
+ .qc-catalog summary b,.qc-catalog summary span span{font-size:13px}
+ .offer-tools .field label,.home-offer .field label{font-size:12px;line-height:1.3}
+ .offer-tools{padding-top:7px;gap:7px}
+ .lci-check{font-size:13px;gap:6px}
+ .offer-result{gap:10px}
+ .offer-result>div{flex:1;grid-template-rows:minmax(33px,auto) auto}
+ .offer-result bdi{font-size:18px}
+ .offer-result span{font-size:12px;line-height:1.3}
+ .qc-fields select{font-size:16px}
+ #qc-outcome{font-size:16px}
+ #qc-offer{padding:11px}
+ .qc-panel .qc-basis{gap:6px}
+ .qc-panel .qc-basis select{min-height:34px}
+ .qc-panel .qc-basis select:disabled{padding-inline:6px}
+ .qc-top h2{font-size:19px}
+ .qc-top .qc-link{font-size:13px}
+}
+
+/* Home, comparison and supplier review */
+.ib{font:700 13px Tahoma,Arial,sans-serif;width:23px;height:23px;color:#1e539f;background:#eff5ff;border-color:#bbcee8;cursor:pointer;position:relative;margin-inline:7px 2px}
+.ib::after{content:"";position:absolute;inset:-5px}
+.ib-pop{border-radius:16px;color:#1a335c;padding:17px 18px;box-shadow:0 12px 42px #0e1b3333;border:1px solid #c4d7ed}
+.ib-pop h4{margin-inline-end:28px;font-size:16px;line-height:1.45}
+.ib-pop p{margin:8px 0 0;color:#384f6d;font-size:15px}
+#ib-dismiss{position:absolute;top:7px;left:7px;border:none;background:#edf3fb;color:#173761;width:30px;height:30px;border-radius:50%;font-size:23px;cursor:pointer}
+#refresh-state{position:fixed;z-index:100;top:76px;left:50%;transform:translateX(-50%);background:#142e53;color:white;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);width:max-content;max-width:90vw}
+#prices,#home-market,#home-preview{scroll-margin-top:90px}
+#home-preview,#home-market,#prices .card,.home .card,.view[data-view="home"],.dgrid>.card{grid-template-columns:minmax(0,1fr)}
+#home-preview-chart{direction:ltr;min-width:0;height:225px}
+#home-preview-summary{color:#173d70;font-size:20px;font-weight:700}
+#home-preview-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+#home-preview-legend bdi:last-child{font-weight:bold}
+#home-preview-ask{font-size:14px;font-weight:bold;color:#194673}
+#cmp-note{background:#eef5fe;color:#29496b;font-size:14px;padding:11px 14px;border-radius:10px}
+#rank-head{padding-top:4px}
+#rank-head h2{font-size:20px}
+.step-line,.lci-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.step-line{font-size:15px;font-weight:bold;color:#193865}
+.step-line small{color:#607087;font-weight:400}
+.step-line>span{display:inline-grid;place-items:center;background:#eaf2ff;color:#25509b;border-radius:50%;width:25px;height:25px}
+.lci-line{gap:2px;margin-top:13px;flex-wrap:nowrap}
+.offer-row .lci-check{margin-top:0}
+#home-tiles .tile .sp{display:block;min-width:0;width:100%;height:39px}
+#home-tiles .tile{grid-template-columns:minmax(0,1fr)}
+#home-tiles .chg,.drow .v{font-variant-numeric:tabular-nums}
+#home-tiles .up,.drow .up{color:#087759}
+#home-tiles .down,.drow .down{color:#b63547}
+.home-hero{padding:clamp(18px,2.8vw,34px);gap:22px}
+.home-form{padding:18px;gap:9px}
+.home-facts li{min-width:unset;flex:1 0 100px}
+@media(max-width:640px){
+ .home{gap:14px}
+ #home-ranges,#preview-ranges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #home-ranges button,#preview-ranges button{font-size:13px;padding-inline:3px}
+ .ib{width:24px;height:24px;margin-inline-start:6px;flex:none}
+ .ib-pop{max-width:none}
+ .home-hero{padding:10px;gap:8px}
+ .home-copy{gap:5px}
+ .home-copy h1{font-size:19px}
+ .home-lead{font-size:13px;line-height:1.45}
+ .home-facts{gap:5px}
+ .home-facts li{padding:6px;flex:1 1 calc(50% - 6px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;min-width:0}
+ .home-facts b{font-size:15px}
+ .home-facts span{font-size:11px}
+ .home-form{padding:12px;gap:8px}
+ #home-preview-summary{font-size:17px}
+ #home-preview-legend{font-size:13px}
+ #home-market,#home-preview{gap:10px;padding:11px}
+ #home-tiles .tile .sp{height:34px}
+ .drow .sub{white-space:normal;line-height:1.6}
+ #home-tiles .tile .v{font-size:clamp(15px,4.6vw,20px)}
+ .lci-line{margin-top:3px}
+ .lci-line .ib{margin-inline-start:0}
+ .step-line{font-size:14px}
+}

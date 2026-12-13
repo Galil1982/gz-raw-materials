@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" href="app/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app/style.css?v=5.2">
+<link rel="stylesheet" href="app/style.css?v=5.4">
 </head>
 <body>
 <header class="banner">
@@ -24,25 +24,25 @@
     </div>
     <nav class="tabs" id="tabs" aria-label="ניווט">
       <a href="#home" data-view="home" aria-current="page">בית</a>
-      <a href="#prices" data-view="prices">מחירים</a>
       <a href="#compare" data-view="compare">השוואה</a>
       <a href="#supplier" data-view="supplier">בדיקת ספק</a>
     </nav>
     <div class="bar-actions">
-      <span class="stamp" id="stamp">טוען…</span>
+      <button class="ib" data-ib="refresh">?</button><span class="stamp" id="stamp">טוען…</span>
       <button class="btn ghost" id="refresh" title="טען את הנתונים האחרונים"><span class="spin"></span>רענון</button>
     </div>
   </div>
 </header>
 
 <main class="wrap app">
+  <div id="refresh-state" role="status" hidden></div>
   <div id="market-note" hidden role="status"></div>
   <!-- ================= HOME ================= -->
   <section data-view="home" class="view home">
     <div class="home-hero">
       <div class="home-copy">
-        <h1>כל מחירי חומרי הגלם שלך. <span>במבט אחד.</span></h1>
-        <p class="home-lead">נחושת, פוליפרופילן, מטבעות ומניות הענף שאתה עוקב אחריהם, עם היסטוריית ייחוס מ־2019, ובדיקה אם דרישת המחיר של הספק באמת נתמכת בשוק.</p>
+        <h1>חומרי גלם <span>ומטבעות</span></h1>
+        <p class="home-lead">בחרו חומר גלם ומדינה כדי לראות איך השתנה המחיר בשוק ובמטבע הספק.</p>
         <ul class="home-facts" id="home-facts"></ul>
       </div>
       <div class="home-form">
@@ -52,43 +52,53 @@
           <div class="field"><label for="home-country">מדינת הספק</label><select id="home-country"></select></div>
           <div class="field"><label for="home-pair">שער המטבע</label><select id="home-pair"></select></div>
         </div>
-        <button class="home-cta" id="home-compare">הצג השוואה ←</button>
-        <details class="home-full"><summary>בדיקת דרישת מחיר עם משקלות</summary>
-        <div class="field"><label for="q-demand">כמה אחוז הספק מבקש?</label><input id="q-demand" type="number" step="0.1" inputmode="decimal" placeholder="לדוגמה 8"></div>
+        <details id="home-catalog" class="qc-catalog">
+          <summary><span id="home-last"></span><span class="cat-all">כל המחירים</span></summary>
+          <div class="cat-content"><strong>חומרי גלם ומחירים אחרונים</strong>
+            <div class="cat-list" id="home-list"></div>
+            <small id="home-access"></small>
+          </div>
+        </details>
+        <div class="home-offer">
+          <div class="field"><label for="q-demand">העלאה מבוקשת (%)</label><input id="q-demand" type="number" step="any" min="0" inputmode="decimal" placeholder="רשות"></div>
+          <label class="lci-check"><input type="checkbox" id="home-lci">כולל מדד עלות העבודה</label>
+        </div>
+        <button class="home-cta" id="home-compare">לבדיקת ספק מלאה ←</button>
+        <details class="home-full"><summary>מחשבון מתקדם למספר רכיבים</summary>
         <div class="field"><label for="q-base">מאיזה תאריך המחיר הקודם?</label><input id="q-base" type="date"></div>
         <button class="home-cta" id="q-go">למחשבון המתקדם ←</button>
         </details>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-h"><h2>המדדים שלך</h2><span class="muted small" id="home-asof"></span></div>
+    <div class="card" id="home-preview">
+      <div class="card-h"><h2>השוואה מהירה<button class="ib" data-ib="pair">?</button></h2><span class="muted small" id="home-period"></span></div>
+      <div id="preview-ranges" class="seg" role="group" aria-label="זמן להשוואה המהירה"></div>
+      <div id="preview-custom" class="qc-dates" hidden>
+        <div class="field"><label for="preview-from">מתאריך</label><input id="preview-from" type="date"></div>
+        <div class="field"><label for="preview-to">עד תאריך</label><input id="preview-to" type="date"></div>
+      </div>
+      <div id="home-preview-summary" role="status"></div>
+      <div id="home-preview-ask" hidden></div>
+      <div id="home-preview-legend"></div>
+      <div id="home-preview-chart" class="cv" role="img" aria-label="שינוי מחירי חומר הגלם והמטבע בתקופת ההשוואה"></div>
+      <div id="home-preview-source" class="muted small"></div>
+    </div>
+    <div class="card" id="home-market">
+      <div class="card-h"><h2>המדדים שלך<button class="ib" data-ib="tiles">?</button></h2><span class="muted small" id="home-asof"></span></div>
       <button id="monthly-link" class="quick" hidden><span><b>נחושת · ממוצע חודשי</b><small id="month-preview"></small></span><span>לגרף ←</span></button>
+      <div id="home-ranges" class="seg" role="group" aria-label="טווח המדדים"></div>
+      <div id="home-custom" class="qc-dates" hidden>
+        <div class="field"><label for="home-from">מתאריך</label><input id="home-from" type="date"></div>
+        <div class="field"><label for="home-to">עד תאריך</label><input id="home-to" type="date"></div>
+      </div>
       <div class="tiles" id="home-tiles"></div>
     </div>
 
-    <div class="dgrid">
-      <div class="card">
-        <h2 class="sec-t" style="--sc:var(--green)">עלו הכי הרבה בחודש האחרון</h2>
-        <div class="rows" id="home-up"></div>
-      </div>
-      <div class="card">
-        <h2 class="sec-t" style="--sc:var(--red)">ירדו הכי הרבה בחודש האחרון</h2>
-        <div class="rows" id="home-down"></div>
-      </div>
-    </div>
-
-    <div class="home-feats">
-      <article><span class="fi">📈</span><h3>מחירים</h3><p>לכל מדד מוצג הטווח הזמין, שינוי מצטבר, שיא ושפל לכל תקופה שתבחר.</p><a href="#prices" data-go="prices">פתח ←</a></article>
-      <article><span class="fi">⚖️</span><h3>השוואה</h3><p>כמה מדדים על גרף אחד, כולם מתחילים מ-100, כדי לראות מי עלה יותר באחוזים.</p><a href="#compare" data-go="compare">פתח ←</a></article>
-      <article><span class="fi">🧾</span><h3>בדיקת ספק</h3><p>בוחרים חומר גלם ומדינה כדי לראות כמה השתנה מחיר החומר במטבע המקומי.</p><a href="#supplier" data-go="supplier">פתח ←</a></article>
-    </div>
-  </section>
-
   <!-- ================= PRICES ================= -->
-  <section data-view="prices" class="view" hidden>
+  <div id="prices" class="view" hidden>
     <div class="intro price-intro">
-      <h2>מחירים</h2>
+      <h2>גרף המדד</h2><a href="#home" class="qc-link" id="prices-back">חזרה למדדים</a>
       <select id="pr-index" aria-label="בחירת מדד"></select>
     </div>
     <div class="card" id="pr-detail">
@@ -132,12 +142,34 @@
       <h2>מחירים נוספים בתקופה שנבחרה</h2>
       <div class="tiles" id="pr-tiles"></div>
     </div>
+  </div>
+
+    <div class="card-h" id="rank-head">
+      <h2>מי עלה ומי ירד?<button class="ib" data-ib="rank">?</button></h2>
+      <div id="rank-ranges" class="seg" role="group" aria-label="תקופת הדירוג"></div>
+    </div>
+    <div class="dgrid">
+      <div class="card">
+        <h2 class="sec-t" style="--sc:var(--green)">העליות הגדולות</h2>
+        <div class="rows" id="home-up"></div>
+      </div>
+      <div class="card">
+        <h2 class="sec-t" style="--sc:var(--red)">הירידות הגדולות</h2>
+        <div class="rows" id="home-down"></div>
+      </div>
+    </div>
+
+    <div class="home-feats">
+      <article><span class="fi">📈</span><h3>מחירים</h3><p>לכל מדד מוצג הטווח הזמין, שינוי מצטבר, שיא ושפל לכל תקופה שתבחר.</p><a href="#home-market" data-go="prices">פתח ←</a></article>
+      <article><span class="fi">⚖️</span><h3>השוואה</h3><p>כמה מדדים על גרף אחד, כולם מתחילים מ-100, כדי לראות מי עלה יותר באחוזים.</p><a href="#compare" data-go="compare">פתח ←</a></article>
+      <article><span class="fi">🧾</span><h3>בדיקת ספק</h3><p>בוחרים חומר גלם ומדינה כדי לראות כמה השתנה מחיר החומר במטבע המקומי.</p><a href="#supplier" data-go="supplier">פתח ←</a></article>
+    </div>
   </section>
 
   <!-- ================= COMPARE ================= -->
   <section data-view="compare" class="view" hidden>
     <a class="qc-link" href="#supplier">השוואה מהירה לפי חומר גלם ומדינת הספק ←</a>
-    <div class="intro"><h2>השוואה</h2><p class="muted">כל מדד מתחיל ב-100 בתחילת התקופה<button class="ib" data-ib="base100">?</button>, כך שאפשר להשוות אחוזי שינוי גם בין מדדים ביחידות שונות.</p></div>
+    <div class="intro"><h2>השוואה<button class="ib" data-ib="latest">?</button></h2><p class="muted">כל מדד מתחיל ב-100 בתחילת התקופה<button class="ib" data-ib="base100">?</button>, כך שאפשר להשוות אחוזי שינוי גם בין מדדים ביחידות שונות.</p></div>
     <div class="card">
       <div class="mode" id="cmp-modes" role="group" aria-label="שיטת חישוב">
         <button data-mode="daily" aria-pressed="true">מחירים יומיים</button>
@@ -162,7 +194,7 @@
       <div class="cv tall" id="cmp-chart"></div>
     </div>
     <div class="card">
-      <h2>דירוג לפי שינוי בתקופה</h2>
+      <h2>דירוג לפי שינוי בתקופה<button class="ib" data-ib="chg">?</button></h2>
       <div class="tbl"><table id="cmp-table"></table></div>
     </div>
   </section>
@@ -170,15 +202,23 @@
   <!-- ================= SUPPLIER ================= -->
   <section data-view="supplier" class="view" hidden>
     <div class="qc-top">
-      <h2>חומר גלם מול מטבע הספק</h2>
-      <a href="#calculator" id="qc-advanced" class="qc-link">מחשבון מתקדם · משקלות וכוח אדם ←</a>
+      <h2>בדיקת ספק<button class="ib" data-ib="claim">?</button></h2>
+      <a href="#calculator" id="qc-advanced" class="qc-link">למחשבון המתקדם ←</a>
     </div>
     <div class="card qc-panel">
+      <div class="step-line"><span>1</span> מה קונים ומאיפה?<button class="ib" data-ib="pair">?</button></div>
       <div class="qc-fields">
           <div class="field"><label for="qc-material">חומר גלם</label><select id="qc-material"></select></div>
           <div class="field"><label for="qc-country">מדינת הספק</label><select id="qc-country"></select></div>
           <div class="field"><label for="qc-pair">שער המטבע</label><select id="qc-pair"></select></div>
         </div>
+      <details id="qc-catalog" class="qc-catalog">
+          <summary><span id="qc-last"></span><span class="cat-all">כל המחירים</span></summary>
+          <div class="cat-content"><strong>חומרי גלם ומחירים אחרונים</strong>
+            <div class="cat-list" id="qc-list"></div>
+            <small id="qc-access"></small>
+          </div>
+        </details>
       <div class="qc-tools">
         <div class="qc-basis"><label for="qc-basis">מדד מחיר</label><select id="qc-basis"></select></div>
         <div class="seg" id="qc-ranges" role="group" aria-label="תקופה להשוואה"></div>
@@ -187,13 +227,45 @@
         <div class="field"><label for="qc-from">מתאריך</label><input id="qc-from" type="date" min="2019-01-01"></div>
         <div class="field"><label for="qc-to">עד תאריך</label><input id="qc-to" type="date" min="2019-01-01"></div>
       </div>
+      <div class="offer-tools">
+        <div class="step-line"><span>2</span> מה הספק מבקש?<small>רשות</small><button class="ib" data-ib="offer">?</button></div>
+        <div class="offer-row">
+          <div class="field"><label for="qc-demand">העלאה שהספק מבקש (%)</label>
+            <input id="qc-demand" type="number" min="0" step="any" inputmode="decimal" placeholder="רשות"></div>
+          <div class="lci-line"><label class="lci-check"><input type="checkbox" id="qc-lci" aria-controls="qc-labor-settings"><span>מדד עלות העבודה <bdi id="qc-lci-tag"></bdi><small id="qc-kind"></small></span></label><button class="ib" data-ib="lci">?</button></div>
+        </div>
+        <div id="qc-labor-settings" hidden>
+          <span id="qc-labor-source"></span>
+          <div class="period-pair">
+            <div class="field"><label for="qc-lfrom">תקופת הבסיס</label><select id="qc-lfrom"></select></div>
+            <div class="field"><label for="qc-lto">תקופת ההשוואה</label><select id="qc-lto"></select></div>
+          </div>
+        </div>
+        <div id="qc-weights" hidden>
+          <div class="field"><label for="qc-mw">חלק החומר בעלות (%)</label><input type="number" min="0" max="100" step="any" inputmode="decimal" id="qc-mw" placeholder="לפי המוצר"></div>
+          <div class="field" id="qc-lw-field"><label for="qc-lw">חלק העבודה בעלות (%)</label><input type="number" min="0" max="100" step="any" inputmode="decimal" id="qc-lw" placeholder="לפי המוצר"></div>
+          <div class="weight-note"><span id="qc-weight-note"></span><button class="ib" data-ib="weights">?</button></div>
+        </div>
+      </div>
       <div id="qc-error" class="hwarn" role="alert" hidden></div>
       <div id="qc-result" hidden>
+        <section id="qc-offer" aria-live="polite" hidden>
+          <h3 id="qc-outcome"></h3>
+          <div id="qc-breakdown" hidden>
+            <div class="offer-result">
+              <div><span>שינוי בעלות המוצר</span><bdi id="qc-total"></bdi></div>
+              <div id="qc-asked"><span>דרישת הספק</span><bdi id="qc-ask"></bdi></div>
+              <div id="qc-dif"><span>פער בנקודות אחוז</span><bdi id="qc-gap"></bdi></div>
+            </div>
+            <div id="qc-parts"></div>
+          </div>
+        </section>
         <div class="qc-verdict" role="status">
           <div><h3 id="qc-summary"></h3><span id="qc-effect"></span></div>
           <bdi id="qc-period" dir="ltr"></bdi>
         </div>
         <div id="qc-numbers"></div>
+        <div id="qc-labor-line" hidden><span id="qc-labor-txt"></span> <bdi id="qc-labor-change"></bdi><span id="qc-labor-value"></span></div>
         <div class="qc-plot">
           <div class="qc-caption"><b>מגמה בתקופה הנבחרת</b><span>כל קו מתחיל ב־100</span></div>
           <div class="cv" id="qc-chart" role="img" aria-label="שינוי מחיר החומר במטבע הנבחר, שער המטבע ומחיר החומר במטבע הספק"></div>
@@ -205,7 +277,7 @@
   </section>
   <section data-view="calculator" class="view" hidden>
     <a href="#supplier" class="qc-link">→ חזרה להשוואה המהירה</a>
-    <div class="intro"><h2>בדיקת דרישת ספק</h2><p class="muted">המחשבון שומר בנפרד את הרכיבים והמשקלות שבחרת. החישוב בדולר והנתונים שהזנת נשמרים רק בדפדפן הזה.</p></div>
+    <div class="intro"><h2>בדיקת דרישת ספק<button class="ib" data-ib="claim">?</button></h2><p class="muted">המחשבון שומר בנפרד את הרכיבים והמשקלות שבחרת. החישוב בדולר והנתונים שהזנת נשמרים רק בדפדפן הזה.</p></div>
     <div class="two">
       <div class="card">
         <div class="labor-bar">
@@ -288,17 +360,22 @@
     </div>
   </section>
 
-  <footer class="muted small">נתונים יומיים לפי התאריך שמופיע בכל מדד. מחירי הסגירה של נחושת נבדקים בנפרד ממחירי הייחוס. מקורות המידע הם Westmetall, Stock Market Data, Cnyes, Yahoo Finance, FRED, ECB ו־AKShare/Sina.</footer>
+  <footer class="muted small">נתונים יומיים לפי התאריך שמופיע בכל מדד. מקורות המידע הם Westmetall, Stock Market Data, Cnyes, Yahoo Finance, FRED, ECB ו־AKShare/Sina.</footer>
 </main>
 
-<div class="ib-pop" id="ib-pop" hidden></div>
+<div class="ib-pop" id="ib-pop" role="dialog" aria-labelledby="help-name" hidden></div>
 <script src="app/vendor/echarts.min.js"></script>
-<script src="app/market.js?v=5.2"></script>
-<script src="app/months.js?v=5.2"></script>
-<script src="app/labor.js?v=5.2"></script>
-<script src="app/labor-form.js?v=5.2"></script>
-<script src="app/quick-math.js?v=5.2"></script>
-<script src="app/quick.js?v=5.2"></script>
-<script src="app/app.js?v=5.2"></script>
+<script src="app/market.js?v=5.4"></script>
+<script src="app/months.js?v=5.4"></script>
+<script src="app/labor.js?v=5.4"></script>
+<script src="app/labor-form.js?v=5.4"></script>
+<script src="app/quick-math.js?v=5.4"></script>
+<script src="app/supplier-math.js?v=5.4"></script>
+<script src="app/offer.js?v=5.4"></script>
+<script src="app/quick.js?v=5.4"></script>
+<script src="app/compare.js?v=5.4"></script>
+<script src="app/home.js?v=5.4"></script>
+<script src="app/refresh.js?v=5.4"></script>
+<script src="app/app.js?v=5.4"></script>
 </body>
 </html>
