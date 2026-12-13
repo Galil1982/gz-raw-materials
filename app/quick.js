@@ -20,7 +20,12 @@ const Quick=(()=>{
   const state={material:"copper",country:"cn",pair:"USD",range:"3M",from:"",to:"",basis:""};
   const local=()=>Labor.currency(state.country);
   const idList=()=>types[state.material][1].filter(x=>DATA[x]);
-  let daily={};
+  let daily={},explicitBasis=false;
+  function example(){
+    Object.assign(state,{material:"copper",country:"cn",pair:"USD",range:"3M",basis:"",from:"",to:""});
+    explicitBasis=false;
+  }
+  function save(){store.set("quick",{...state,basis:explicitBasis?state.basis:""});}
   async function load(){
     try{
       const r=await fetch("data/quick_fx.json",{mode:"same-origin",redirect:"error",cache:"no-store"});
@@ -38,7 +43,7 @@ const Quick=(()=>{
     if(QuickMath.validDay(v.from)&&QuickMath.validDay(v.to)){
       state.from=v.from;state.to=v.to;
     }
-    if(types[state.material][1].includes(v.basis))state.basis=v.basis;
+    if(types[state.material][1].includes(v.basis)){state.basis=v.basis;explicitBasis=true;}
   }
   function choices(el,values,current){
     el.replaceChildren(...values.map(([key,name,disabled])=>{
@@ -70,14 +75,14 @@ const Quick=(()=>{
       byId(k,prefix).onchange=e=>{
         state[k]=e.target.value;
         if(k==="country")state.pair="USD";
-        if(k==="material")state.basis="";
+        if(k==="material"){state.basis="";explicitBasis=false;}
         if(prefix==="qc")render();else home();
-        store.set("quick",state);
+        save();
       };
     }
     byId("compare","home").onclick=()=>{location.hash="supplier";};
     byId("basis").onchange=e=>{
-      state.basis=e.target.value;
+      state.basis=e.target.value;explicitBasis=true;
       if(state.basis==="lme_cu_close"&&state.range!=="CUSTOM"&&state.range!=="1W")state.range="1M";
       render();
     };
@@ -100,7 +105,7 @@ const Quick=(()=>{
   const num=(v,places)=>fmt(v,places);
   const directions=x=>Math.abs(x)<0.00005?"כמעט לא השתנה":(x>0?"עלה":"ירד")+" ב־"+pctT(Math.abs(x));
   function paint(){
-    if(state.range!=="CUSTOM"||(state.from<state.to&&state.from&&state.to<=lastDateAll()))store.set("quick",state);
+    if(state.range!=="CUSTOM"||(state.from<state.to&&state.from&&state.to<=lastDateAll()))save();
     const fail=message=>{
       byId("result").hidden=true;
       byId("numbers").replaceChildren();
@@ -124,10 +129,11 @@ const Quick=(()=>{
       ["local","localCost",name+" ב"+money[cc],"#007c72",2]
     ];
     byId("summary").textContent="מחיר ה"+name+" ב"+money[cc]+" "+directions(changes.localCost)+".";
-    const fx=changes.fx, delta=changes.localCost-changes.material;
-    byId("effect").textContent=Math.abs(fx)<0.00005?"השער כמעט לא השתנה בתקופה הזו.":
-      "ה"+money[cc]+(fx>0?" התחזק":" נחלש")+" מול ה"+money[quote]+" ב־"+pctT(Math.abs(fx))+
-      ". "+(delta>0?"השינוי במחיר המקומי גבוה":"השינוי במחיר המקומי נמוך")+" ב־"+fmt(Math.abs(delta)*100,2)+" נקודות אחוז.";
+    const fx=changes.fx;
+    const first="ה"+money[cc]+(fx>0?" התחזק":" נחלש")+" מול ה"+money[quote]+" ב־"+pctT(Math.abs(fx));
+    const explanation=s.ccy===cc?"מחיר המקור נקוב ב"+money[cc]+".":
+      "המחיר ב"+money[quote]+" "+directions(changes.material)+".";
+    byId("effect").textContent=explanation+" "+(Math.abs(fx)<0.00005?"שער המטבע כמעט לא השתנה.":first+".");
     byId("period").textContent=dmy(start.date)+" – "+dmy(end.date);
     byId("numbers").innerHTML=items.map(([key,attr,label,color,places])=>{
       const r=changes[attr];
@@ -148,6 +154,7 @@ const Quick=(()=>{
     if(model.coverage)extra.push("ההשוואה מתחילה בתחילת הכיסוי המשותף.");
     if(carries)extra.push("ב־"+carries+" נקודות נעשה שימוש בנתון אחרון ידוע. התאריך המקורי מופיע בגרף.");
     if(gaps)extra.push("ימים עם פער של יותר משבוע הושארו ריקים.");
+    if(id==="lme_cu_close")extra.push("מחירי הסגירה זמינים מ־"+dmy(m.d[0])+". להיסטוריה ארוכה יותר אפשר לבחור במחיר הייחוס.");
     if(id==="brass_idx")extra.push("הערכה, ללא פרמיה ועיבוד.");
     if(country==="hr"||country==="bg")extra.push("לפני המעבר לאירו השער המקומי מוצג בשווה ערך לאירו לפי מקדם ההמרה הקבוע.");
     byId("status").textContent="לטון · "+notes.join("   |   ")+(extra.length?" · "+extra.join(" · "):"");
@@ -186,5 +193,5 @@ const Quick=(()=>{
     }));
     graph.setOption(opt,true);
   }
-  return {bind,render,home,load,setRates};
+  return {bind,render,home,load,setRates,example};
 })();

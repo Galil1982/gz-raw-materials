@@ -400,3 +400,16 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
   .qc-caption b{font-size:14px}
   .qc-panel{padding:11px}
 }
+
+.app.quick-first #market-note.access-only{order:1;margin:0}
+.app.quick-first footer{order:2}
+@media(max-width:640px){
+ .qc-panel{gap:9px}
+ .qc-panel .qc-fields select{min-height:42px;padding-block:5px}
+ #qc-ranges button{min-height:37px}
+ #qc-result #qc-effect{font-size:13px}
+ .qc-stat{padding-block:5px}
+ .qc-top h2{font-size:20px}
+ .qc-dates input{font-size:15px}
+ .view[data-view=supplier]{gap:10px}
+}

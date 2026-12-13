@@ -164,6 +164,13 @@ def exercise(context, base):
     quick("to").fill(end)
     result(copper, cny)
     normalized_plot()
+    quick("country").select_option("il")
+    page.goto(base+"#copper-china")
+    page.wait_for_url(base+"#supplier")
+    assert quick("country").input_value()=="cn" and quick("material").input_value()=="copper"
+    assert loc('#qc-ranges [data-r="3M"]').get_attribute("aria-pressed")=="true"
+    pair(quick("pair"),"CNY")
+    result(copper,cny)
     quick("advanced").click()
     page.wait_for_url(base + "#calculator")
     loc("#lb-toggle").wait_for()

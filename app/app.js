@@ -93,6 +93,7 @@ async function loadAll(force) {
   if(missing.length) notices.push("חלק מהנתונים לא נטענו. יש לרענן את הדף לפני בדיקת מחיר.");
   if(DATA.lme_cu_close && DATA.lme_cu_3m && DATA.lme_cu_close.d.at(-1)<DATA.lme_cu_3m.d.at(-1))
     notices.push("מחיר הסגירה טרם פורסם לתאריך הייחוס האחרון. מוצג התאריך של כל מחיר.");
+  notice.classList.toggle("access-only",!unlocked&&notices.length===1);
   notice.textContent=notices.join(" ");notice.hidden=!notices.length;
 }
 
@@ -682,7 +683,9 @@ document.addEventListener("click", e => {
 /* ---------- navigation & init ---------- */
 const VIEWS = ["home", "prices", "compare", "supplier", "calculator"];
 function show(v) {
+  if(v==="copper-china"){Quick.example();v="supplier";history.replaceState(null,"",location.pathname+location.search+"#supplier");}
   if (!VIEWS.includes(v)) v = "home";
+  $(".app").classList.toggle("quick-first",v==="supplier"||v==="home");
   document.querySelectorAll("section[data-view]").forEach(x => { x.hidden = x.dataset.view !== v; });
   document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.view === (v==="calculator"?"supplier":v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   ({ home: renderHome, prices: renderPrices, compare: renderCompare, supplier: Quick.render, calculator: renderSupplier })[v]();
