@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -31,7 +32,7 @@ EXPECTED = {"lme_cu_cash", "lme_cu_3m", "lme_zn_cash", "lme_zn_3m", "comex_hg",
 
 def download(url):
     import requests
-    r = requests.get(url, timeout=(12, 75), headers={"User-Agent": "GZ-Raw-Materials/1.0"})
+    r = requests.get(url, timeout=(10, 45))
     r.raise_for_status()
     return r.content.decode("utf-8-sig")
 
@@ -111,14 +112,31 @@ def parse_fred_table(page, code):
     return normalize((k, v) for k, v in rows if v != ".")
 
 
-@lru_cache(maxsize=1)
-def fred_csv():
-    reader = csv.DictReader(io.StringIO(download(FRED_CSV)))
+def parse_fred_csv(page):
+    reader = csv.DictReader(io.StringIO(page))
     if reader.fieldnames != ["observation_date", "DEXCHUS", "DEXTAUS"]:
         raise ValueError(f"FRED: unexpected headers {reader.fieldnames}")
     rows = list(reader)
     return {code: normalize((row["observation_date"], row[code]) for row in rows
                             if row[code] not in ("", ".")) for code in reader.fieldnames[1:]}
+
+
+@lru_cache(maxsize=1)
+def fred_publication():
+    """One request for each distinct public representation, no alternative provider."""
+    paths = {"DEXCHUS": FRED + "DEXCHUS", "DEXTAUS": FRED + "DEXTAUS", "csv": FRED_CSV}
+    published = {}
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        tasks = {k: executor.submit(download, url) for k, url in paths.items()}
+        for code, task in tasks.items():
+            try:
+                page = task.result()
+                published[code] = parse_fred_csv(page) if code == "csv" else parse_fred_table(page, code)
+                print(f"FRED {code} parsed: {len(page)} characters")
+            except Exception as exc:
+                published[code] = f"{code}: {type(exc).__name__}: {exc}"
+                print("FRED", published[code])
+    return published
 
 
 def yahoo(ticker, recent=False):
@@ -208,8 +226,12 @@ def collect(c, series):
         return derive(c, series)
     if c["source"] == "fx":
         code, ticker = c["fred_id"], c["ticker"]
-        return combine_fx(code, ticker, parse_fred_table(download(FRED + code), code),
-                          fred_csv()[code], yahoo(ticker, True))
+        publication = fred_publication()
+        errors = [publication[k] for k in (code, "csv") if isinstance(publication[k], str)]
+        if errors:
+            raise ValueError(" / ".join(errors))
+        return combine_fx(code, ticker, publication[code], publication["csv"][code],
+                          yahoo(ticker, True))
     if c["source"] == "westmetall":
         values = westmetall(c["field"])[c["column"]]
     elif c["source"] == "akshare":
@@ -361,4 +383,5 @@ def main(root=ROOT):
 
 
 if __name__ == "__main__":
+    fred_publication()
     sys.exit(main())

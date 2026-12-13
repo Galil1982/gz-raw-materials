@@ -30,7 +30,15 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             f.parse_fred_table(page, "DEXTAUS")
 
-    def test_provenance(self):
+    def test_combined_fred_export(self):
+        page = ("observation_date,DEXCHUS,DEXTAUS\n1983-10-03,,39.4200\n"
+                "2019-01-01,,.\n2019-01-02,6.8597,30.7800\n")
+        self.assertEqual(f.parse_fred_csv(page), {"DEXCHUS": {A: 6.8597}, "DEXTAUS": {A: 30.78}})
+        with self.assertRaises(ValueError):
+            f.parse_fred_csv(page.replace("DEXCHUS", "DX"))
+
+    @patch("sys.stdout", new_callable=io.StringIO)
+    def test_provenance(self, output):
         h = {A: 7}
         values, labels, _ = f.combine_fx("DEXCHUS", "CNY=X", h, h, {A: 7.01, B: 7, C: 7.1, C+f.ONE: 7.2})
         self.assertEqual(values, {A: 7, C: 7.1})
