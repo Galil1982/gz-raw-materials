@@ -5,7 +5,9 @@ import re
 import shutil
 import tempfile
 import threading
+from collections import defaultdict
 from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -19,7 +21,61 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-def check(browser, base, width, height, key, row):
+def reference_months(fixture):
+    """Independent oracle from daily reference prices, never the closing quote."""
+    meta = json.loads((ROOT / "data/latest.json").read_text(encoding="utf8"))
+    current = meta["updated_at"][:7]
+    ref = json.loads(fixture.with_name("lme_cu_3m.json").read_text(encoding="utf8"),
+                     parse_float=Decimal, parse_int=Decimal)
+    assert ref["id"] == "lme_cu_3m"
+    groups = defaultdict(list)
+    for sample in ref["rows"]:
+        groups[sample["date"][:7]].append(sample["value"])
+    means = {month: sum(values) / len(values) for month, values in groups.items()}
+    prior, latest = sorted(month for month in means if month < min(current,max(means)))[-2:]
+    return current, prior, latest, means
+
+
+def price_text(value):
+    return f"{value.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):,.2f}"
+
+
+def check_supplier_months(page, months):
+    current, prior, latest, means = months
+    loc = page.locator
+    loc('#sp-modes button[data-mode="monthly"]').click()
+    start, end = loc("#sp-month-from"), loc("#sp-month-to")
+    for choice in (start, end):
+        choice.wait_for()
+        assert not choice.locator(f'option[value="{current}"]:enabled').count()
+    end.select_option(latest)
+    start.select_option(prior)
+    loc("#sp-rows select").first.select_option("lme_cu_3m")
+    weights = loc('#sp-rows input[data-k="w"]')
+    weights.nth(1).fill("0")
+    weights.first.fill("100")
+    assert start.input_value() == prior and end.input_value() == latest
+    pct = (means[latest] / means[prior] - 1) * 100
+    expected = ("+" if pct > 0 else "") + price_text(pct) + "%"
+    result = loc("#sp-result .nums .nb .v").first
+    result.wait_for()
+    assert result.inner_text().strip() == expected
+    # Prevent comparisons of a single month against itself.
+    start.select_option(latest)
+    assert not result.count() and "לא ניתן לחשב" in loc("#sp-result").inner_text()
+    start.select_option(prior)
+    assert result.inner_text().strip() == expected
+    # A missing closing month must never be filled with reference prices.
+    loc("#sp-rows select").first.select_option("lme_cu_close")
+    start.select_option("2019-01")
+    assert not result.count() and "אין מסקנה" in loc("#sp-result").inner_text()
+    loc("#sp-rows select").first.select_option("lme_cu_3m")
+    start.select_option(prior)
+    assert result.inner_text().strip() == expected
+    print(f"PASS supplier {prior} vs {latest}, Decimal reference, no conclusion without coverage")
+
+
+def check(browser, base, width, height, key, row, months):
     issues = []
     context = browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
     context.set_default_timeout(8000)
@@ -58,12 +114,36 @@ def check(browser, base, width, height, key, row):
         page.wait_for_url(base + "#prices")
         loc("#pr-sub").wait_for()
         assert day in loc("#pr-sub").inner_text() and "סגירה" in loc("#pr-sub").inner_text()
+        current, _, latest, means = months
+        loc('#pr-modes button[data-mode="monthly"]').click()
+        loc("#pr-monthly").wait_for()
+        assert "ייחוס" in loc("#pr-title").inner_text()
+        assert price_text(means[latest]) in loc("#pr-kpis").inner_text()
+        loc("#pr-month-from").select_option(latest)
+        assert loc("#pr-chart").is_hidden() and price_text(means[latest]) in loc("#pr-kpis").inner_text()
+        loc("#pr-month-ranges [data-n='0']").click()
+        assert "2019" in loc("#pr-kpis").inner_text()
+        loc("#pr-month-source").select_option("lme_cu_close")
+        assert "סגירה" in loc("#pr-title").inner_text() and "%" not in loc("#pr-pill").inner_text()
+        loc("#pr-month-source").select_option("lme_cu_3m")
+        assert price_text(means[latest]) in loc("#pr-kpis").inner_text()
+        if current in means:
+            loc("#pr-partial").wait_for()
+            assert price_text(means[current]) in loc("#pr-partial").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        loc('#pr-modes button[data-mode="close"]').click()
+        assert loc("#pr-monthly").is_hidden()
+        assert day in loc("#pr-sub").inner_text() and "סגירה" in loc("#pr-sub").inner_text()
         codes = loc("#pr-ranges button[data-r]").evaluate_all("buttons => buttons.map(b => b.dataset.r)")
         assert set("1W 1M 3M 1Y 3Y 5Y ALL CUSTOM".split()) <= set(codes)
         for code in codes:
             button = loc(f'#pr-ranges button[data-r="{code}"]')
             button.click()
             assert button.get_attribute("aria-pressed") == "true" and not issues
+        loc("#pr-from").fill("2019-01-01")
+        loc("#pr-to").fill("2019-01-31")
+        assert "31.01.2019" in loc('#pr-tiles .tile[data-id="lme_cu_3m"]').inner_text()
+        assert "אין נתון" in loc('#pr-tiles .tile[data-id="lme_cu_close"]').inner_text()
         loc('#pr-tiles .tile[data-id="lme_cu_3m"]').click()
         loc('#pr-ranges button[data-r="ALL"]').click()
         loc("#pr-chart canvas").first.wait_for()
@@ -71,6 +151,15 @@ def check(browser, base, width, height, key, row):
         for view, selector in [("compare", "#cmp-table tbody tr"), ("supplier", "#sp-rows select"), ("home", "#home-tiles")]:
             loc(f'#tabs [data-view="{view}"]').click()
             loc(selector).first.wait_for()
+            if view == "compare":
+                loc('#cmp-modes [data-mode="monthly"]').click()
+                loc("#cmp-table tbody tr").first.wait_for()
+                loc("#cmp-chart canvas").first.wait_for()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert page.evaluate("""echarts.getInstanceByDom(document.querySelector('#cmp-chart'))
+                    .getOption().series.every(s=>s.data[0]===100)""")
+            elif view == "supplier":
+                check_supplier_months(page, months)
             assert not issues
         loc("#refresh").click()
         loc("#refresh:enabled").wait_for()
@@ -78,7 +167,7 @@ def check(browser, base, width, height, key, row):
         page.reload(wait_until="networkidle")
         assert expected in close.locator(".v").inner_text() and not issues
     context.close()
-    print(f"PASS Chrome {width}x{height} public, private, periods, comparison, supplier, refresh")
+    print(f"PASS Chrome {width}x{height} public, private, periods, monthly averages, comparison, supplier, refresh")
 
 
 if __name__ == "__main__":
@@ -87,7 +176,9 @@ if __name__ == "__main__":
     try:
         key = os.environ.pop("GZ_TEST_KEY")
         assert re.fullmatch(r"[A-Za-z0-9_-]{43}", key)
-        row = json.loads(Path(os.environ["GZ_TEST_FIXTURE"]).read_text(encoding="utf8"))["rows"][-1]
+        fixture = Path(os.environ["GZ_TEST_FIXTURE"])
+        row = json.loads(fixture.read_text(encoding="utf8"))["rows"][-1]
+        months = reference_months(fixture)
         with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
             for name in ("index.html", "manifest.webmanifest", "sw.js"):
                 shutil.copy(ROOT / name, folder)
@@ -97,7 +188,7 @@ if __name__ == "__main__":
                 threading.Thread(target=server.serve_forever, daemon=True).start()
                 browser = pw.chromium.launch(channel="chrome", headless=True)
                 for width, height in ((390, 844), (1440, 960)):
-                    check(browser, f"http://127.0.0.1:{server.server_port}/", width, height, key, row)
+                    check(browser, f"http://127.0.0.1:{server.server_port}/", width, height, key, row, months)
                 browser.close()
                 server.shutdown()
     except Exception as exc:

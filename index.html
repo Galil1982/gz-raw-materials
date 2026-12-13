@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" href="app/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app/style.css?v=3">
+<link rel="stylesheet" href="app/style.css?v=4.1">
 </head>
 <body>
 <header class="banner">
@@ -56,6 +56,7 @@
 
     <div class="card">
       <div class="card-h"><h2>המדדים שלך</h2><span class="muted small" id="home-asof"></span></div>
+      <button id="monthly-link" class="quick" hidden><span><b>נחושת · ממוצע חודשי</b><small id="month-preview"></small></span><span>לגרף ←</span></button>
       <div class="tiles" id="home-tiles"></div>
     </div>
 
@@ -79,19 +80,50 @@
 
   <!-- ================= PRICES ================= -->
   <section data-view="prices" class="view" hidden>
-    <div class="intro"><h2>מחירים</h2><p class="muted">בחר תקופה ולחץ על מדד כדי לראות את הגרף שלו.</p></div>
-    <div class="card">
-      <div class="seg" id="pr-ranges"></div>
-      <div class="filters custom hidden" id="pr-custom">
-        <div class="field"><label>מתאריך</label><input type="date" id="pr-from"></div>
-        <div class="field"><label>עד תאריך</label><input type="date" id="pr-to"></div>
-      </div>
-      <div class="tiles" id="pr-tiles"></div>
+    <div class="intro price-intro">
+      <h2>מחירים</h2>
+      <select id="pr-index" aria-label="בחירת מדד"></select>
     </div>
     <div class="card" id="pr-detail">
+      <div class="price-tools">
+        <div id="pr-modes" class="mode" role="group" aria-label="סוג מחיר">
+          <button data-mode="close">סגירה</button>
+          <button data-mode="reference">ייחוס</button>
+          <button data-mode="daily">יומי</button>
+          <button data-mode="monthly">ממוצע חודשי</button>
+        </div>
+        <div class="basis" id="pr-basis" hidden>
+          <label for="pr-month-source">הממוצע מחושב לפי</label>
+          <select id="pr-month-source">
+            <option value="lme_cu_3m">מחירי ייחוס</option>
+            <option value="lme_cu_close">מחירי סגירה</option>
+          </select>
+        </div>
+      </div>
+      <div id="pr-daily">
+        <div class="seg" id="pr-ranges"></div>
+        <div class="filters custom hidden" id="pr-custom">
+          <div class="field"><label for="pr-from">מתאריך</label><input type="date" id="pr-from"></div>
+          <div class="field"><label for="pr-to">עד תאריך</label><input type="date" id="pr-to"></div>
+        </div>
+      </div>
+      <div class="month-controls" id="pr-monthly" hidden>
+        <div class="month-fields">
+          <div class="field"><label for="pr-month-from">מחודש</label><select id="pr-month-from"></select></div>
+          <div class="field"><label for="pr-month-to">עד חודש</label><select id="pr-month-to"></select></div>
+        </div>
+        <div class="seg" id="pr-month-ranges"></div>
+      </div>
       <div class="detail-head"><div><h2 id="pr-title"></h2><div class="muted small" id="pr-sub"></div></div><span class="pill" id="pr-pill"></span></div>
+      <div id="pr-summary" aria-live="polite"></div>
+      <div id="pr-partial" hidden></div>
       <div class="cv tall" id="pr-chart"></div>
       <div class="kpis" id="pr-kpis"></div>
+      <details id="pr-history" hidden><summary>פירוט הממוצעים לפי חודש</summary><div class="tbl"><table id="pr-month-table"></table></div></details>
+    </div>
+    <div class="card" id="pr-all">
+      <h2>מחירים נוספים בתקופה שנבחרה</h2>
+      <div class="tiles" id="pr-tiles"></div>
     </div>
   </section>
 
@@ -99,12 +131,26 @@
   <section data-view="compare" class="view" hidden>
     <div class="intro"><h2>השוואה</h2><p class="muted">כל מדד מתחיל ב-100 בתחילת התקופה<button class="ib" data-ib="base100">?</button>, כך שאפשר להשוות אחוזי שינוי גם בין מדדים ביחידות שונות.</p></div>
     <div class="card">
+      <div class="mode" id="cmp-modes" role="group" aria-label="שיטת חישוב">
+        <button data-mode="daily" aria-pressed="true">מחירים יומיים</button>
+        <button data-mode="monthly" aria-pressed="false">ממוצעים חודשיים</button>
+      </div>
       <div class="chips" id="cmp-select"></div>
+      <div class="month-controls" id="cmp-monthly" hidden>
+        <div class="month-fields">
+          <div class="field"><label for="cmp-month-from">מחודש</label><select id="cmp-month-from"></select></div>
+          <div class="field"><label for="cmp-month-to">עד חודש</label><select id="cmp-month-to"></select></div>
+        </div>
+        <div class="seg" id="cmp-month-ranges"></div>
+      </div>
+      <div id="cmp-daily">
       <div class="seg" id="cmp-ranges"></div>
       <div class="filters custom hidden" id="cmp-custom">
         <div class="field"><label>מתאריך</label><input type="date" id="cmp-from"></div>
         <div class="field"><label>עד תאריך</label><input type="date" id="cmp-to"></div>
       </div>
+      </div>
+      <div id="cmp-note" class="small muted" hidden></div>
       <div class="cv tall" id="cmp-chart"></div>
     </div>
     <div class="card">
@@ -118,9 +164,22 @@
     <div class="intro"><h2>בדיקת דרישת ספק</h2><p class="muted">הזן את מבנה העלות של המוצר אצל הספק. החישוב בדולר, ומה שתזין נשמר רק במכשיר הזה.</p></div>
     <div class="two">
       <div class="card">
-        <div class="filters">
+        <div class="mode" id="sp-modes" role="group" aria-label="שיטת חישוב">
+        <button data-mode="daily" aria-pressed="true">לפי תאריכים</button>
+        <button data-mode="monthly" aria-pressed="false">ממוצעים חודשיים</button>
+      </div>
+        <div id="sp-monthly" hidden>
+          <div class="month-fields">
+            <div class="field"><label for="sp-month-from">חודש המחיר הקודם</label><select id="sp-month-from"></select></div>
+            <div class="field"><label for="sp-month-to">חודש הבדיקה</label><select id="sp-month-to"></select></div>
+          </div>
+          <p class="small muted">משווים שני חודשים שהסתיימו לפי אותו סוג מחיר. בחר את המדד שסוכם עם הספק.</p>
+        </div>
+        <div class="filters" id="sp-daily">
           <div class="field"><label for="sp-base">מועד המחיר הקודם</label><input type="date" id="sp-base"></div>
           <div class="field"><label for="sp-now">מועד הבדיקה</label><input type="date" id="sp-now"></div>
+          </div>
+        <div class="filters">
           <div class="field"><label for="sp-demand">העלאה שהספק דורש (%)</label><input type="number" id="sp-demand" step="0.1" inputmode="decimal" placeholder="לדוגמה 8"></div>
           <div class="field"><label for="sp-price">מחיר נוכחי ליחידה</label><input type="number" id="sp-price" step="0.01" inputmode="decimal" placeholder="אופציונלי"></div>
         </div>
@@ -141,7 +200,8 @@
 
 <div class="ib-pop" id="ib-pop" hidden></div>
 <script src="app/vendor/echarts.min.js"></script>
-<script src="app/market.js?v=3"></script>
-<script src="app/app.js?v=3"></script>
+<script src="app/market.js?v=4.1"></script>
+<script src="app/months.js?v=4.1"></script>
+<script src="app/app.js?v=4.1"></script>
 </body>
 </html>
