@@ -78,7 +78,7 @@ async function loadAll(force) {
   const [{meta,data,missing,unlocked},benchmarks,fx]=await Promise.all([Market.load(CATALOG),LaborForm.load(),Quick.load()]);
   if(force && missing.length) throw Error("partial refresh");
   Object.keys(DATA).forEach(id=>delete DATA[id]);
-  Object.assign(DATA, data); META=meta; LaborForm.setData(benchmarks); Quick.setRates(fx);
+  Object.assign(DATA, data); META=meta; LaborForm.setData(benchmarks); Quick.setRates(fx); Offer.data(benchmarks);
   monthly=Months.build(data,meta.updated_at);
   monthOptions=Months.list("2019-01",monthly.end).reverse().map(m=>`<option value="${m}">${Months.label(m)}</option>`).join("");
   SERIES=CATALOG.filter(s=>DATA[s.id]);
@@ -539,7 +539,7 @@ let sp = null;
 const activeCosts = () => LaborForm.isolate()?[]:sp.rows;
 const spSum = () => activeCosts().reduce((a,r)=>a+(+r.w||0),LaborForm.active()?(+sp.labor.weight||0):0);
 function spRowsHtml() {
-  const opts=id=>(!DATA[id] || id==="jtgroup"?'<option selected disabled>בחרו מדד זמין</option>':"") + SERIES.filter(s=>s.id!=="jtgroup").map(s => `<option value="${s.id}" ${s.id === id ? "selected" : ""}>${s.sym} · ${s.name}</option>`).join("");
+  const opts=id=>(!DATA[id] || id==="jtgroup"?'<option selected disabled>בחרו מדד זמין</option>':"") + SERIES.filter(s=>s.id!=="jtgroup").map(s => `<option value="${s.id}" ${s.id === id ? "selected" : ""}>${Quick.option(s.id)}</option>`).join("");
   const sum = spSum();
   return sp.rows.map((r, i) => { const s = BYID[r.id]||{ccy:"",color:"#9ba3ad"};
     const conv = !DATA[r.id] ? `<span class="conv">חסר מדד</span>` : s.ccy === "CNY" ? `<label class="conv"><input type="checkbox" data-i="${i}" data-k="usd" ${r.usd ? "checked" : ""}> המרה לדולר</label>`

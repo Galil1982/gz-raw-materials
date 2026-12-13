@@ -1,0 +1,61 @@
+name: Validate material names, supplier demand, weighted labor and mobile layout
+on:
+  push:
+    branches: [verify-offer-20261213]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit tests, release contracts and formulas
+        run: |
+          python -m pip install -q -r requirements.txt playwright
+          python -m unittest discover -s tests -v
+          for x in app/*.js sw.js; do node --check "$x"; done
+          node --test tests/*.test.cjs
+      - name: Verify public quick comparison and labor in Chrome and WebKit
+        run: |
+          python -m playwright install --with-deps webkit > /dev/null
+          python tests/browser_quick.py --webkit
+          python tests/browser_labor.py --webkit
+  offers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check labor and supplier prices against independent calculations
+        run: |
+          python -m pip install -q playwright
+          python -m playwright install --with-deps webkit > /dev/null
+          python tests/browser_offer.py --webkit
+  private:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -q -r requirements.txt playwright
+      - name: Verify original market, personal view and supplier checks with ephemeral credentials
+        run: python -u publish_data.py --browser
