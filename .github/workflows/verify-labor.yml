@@ -1,25 +1,29 @@
-name: Inspect official labour sources
+name: Verify labor source coverage
 on:
   push:
     branches: [verify-labor-20261213]
 permissions:
   contents: read
 jobs:
-  source:
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Confirm published series and schema
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Parse official time series
         run: |
+          python -m pip install -q lxml requests
           python - <<'PY'
-          import io,zipfile,urllib.request
-          u='https://ws.ndc.gov.tw/Download.ashx?icon=.zip&n=5pmv5rCj5oyH5qiZ5Y%2BK54eI6JmfLnppcA%3D%3D&u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvNTc4MS82MzkyL2VhMjM1YmQ5LWQwNTItNGE2OS1hYmZjLWQ1Yzc4NWQzZDBlMi56aXA%3D'
-          z=zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(u,timeout=40).read()))
-          for i in z.infolist()[:8]:
-              print('NDC file',repr(i.filename),i.file_size)
-              if i.filename.lower().endswith('.csv') and i.file_size<10000000:
-                  b=z.read(i)
-                  try: t=b.decode('utf-8-sig')
-                  except UnicodeDecodeError: t=b.decode('cp950','replace')
-                  print('NDC head',repr(t[:900]),'last',repr(t[-630:]))
+          import labor_cn as cn, labor_tw as tw, traceback
+          for fn in [tw.collect, cn.collect]:
+            try:
+              r=fn()
+              print(fn.__module__,len(r),r[:1],r[-4:])
+              print([i for i in r if i["period"] in ["2026-01","2026-02","2026-03"]])
+            except Exception:
+              traceback.print_exc()
+          if hasattr(cn,'collect_regions'):
+            print('NBS',[(key,len(rows),rows[-1]) for key,rows in cn.collect_regions().items()])
           PY
