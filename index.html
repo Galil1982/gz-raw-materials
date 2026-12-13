@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'">
 <title>GZ Raw Materials</title>
 <meta name="theme-color" content="#0E1B33">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,9 +13,7 @@
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" href="app/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="app/style.css">
+<link rel="stylesheet" href="app/style.css?v=3">
 </head>
 <body>
 <header class="banner">
@@ -36,12 +36,13 @@
 </header>
 
 <main class="wrap app">
+  <div id="market-note" hidden role="status"></div>
   <!-- ================= HOME ================= -->
   <section data-view="home" class="view home">
     <div class="home-hero">
       <div class="home-copy">
         <h1>כל מחירי חומרי הגלם שלך. <span>במבט אחד.</span></h1>
-        <p class="home-lead">נחושת, פוליפרופילן, מטבעות ומניות הענף שאתה עוקב אחריהם, עם היסטוריה מלאה מ-2019, ובדיקה אם דרישת המחיר של הספק באמת נתמכת בשוק.</p>
+        <p class="home-lead">נחושת, פוליפרופילן, מטבעות ומניות הענף שאתה עוקב אחריהם, עם היסטוריית ייחוס מ־2019, ובדיקה אם דרישת המחיר של הספק באמת נתמכת בשוק.</p>
         <ul class="home-facts" id="home-facts"></ul>
       </div>
       <div class="home-form">
@@ -54,7 +55,7 @@
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>המדדים שלך היום</h2><span class="muted small" id="home-asof"></span></div>
+      <div class="card-h"><h2>המדדים שלך</h2><span class="muted small" id="home-asof"></span></div>
       <div class="tiles" id="home-tiles"></div>
     </div>
 
@@ -70,9 +71,9 @@
     </div>
 
     <div class="home-feats">
-      <article><span class="fi">📈</span><h3>מחירים</h3><p>כל מדד עם גרף מלא מ-2019, שינוי מצטבר, שיא ושפל לכל תקופה שתבחר.</p><a href="#prices" data-go="prices">פתח ←</a></article>
+      <article><span class="fi">📈</span><h3>מחירים</h3><p>לכל מדד מוצג הטווח הזמין, שינוי מצטבר, שיא ושפל לכל תקופה שתבחר.</p><a href="#prices" data-go="prices">פתח ←</a></article>
       <article><span class="fi">⚖️</span><h3>השוואה</h3><p>כמה מדדים על גרף אחד, כולם מתחילים מ-100, כדי לראות מי עלה יותר באחוזים.</p><a href="#compare" data-go="compare">פתח ←</a></article>
-      <article><span class="fi">🧾</span><h3>בדיקת ספק</h3><p>מזינים מבנה עלות ואת הדרישה, ומקבלים תשובה ברורה ומחיר מוצדק לפי השוק.</p><a href="#supplier" data-go="supplier">פתח ←</a></article>
+      <article><span class="fi">🧾</span><h3>בדיקת ספק</h3><p>מזינים מבנה עלות ואת הדרישה, ומקבלים תשובה ברורה ואומדן לפי מחירי השוק.</p><a href="#supplier" data-go="supplier">פתח ←</a></article>
     </div>
   </section>
 
@@ -129,17 +130,18 @@
           <button class="btn ghost" id="sp-add">+ הוסף רכיב</button>
           <button class="btn ghost" id="sp-reset">איפוס</button>
         </div>
-        <p class="hwarn">חומר גלם ביואן כבר מומר לדולר. הוסף "יואן מול דולר" רק לעלויות המקומיות של הספק (שכר, אנרגיה, תקורה), כדי לא לספור את המטבע פעמיים.</p>
+        <p class="hwarn">כאשר בוחרים המרה לדולר, עלות חומר הגלם כוללת את השינוי בשער המטבע. הוסף "יואן מול דולר" רק לעלויות המקומיות של הספק (שכר, אנרגיה, תקורה), כדי לא לספור את המטבע פעמיים.</p>
       </div>
       <div class="card" id="sp-result"></div>
     </div>
   </section>
 
-  <footer class="muted small">מקורות: Westmetall (LME), Yahoo Finance, AKShare/Sina (DCE). מחירי סגירה יומיים, לא זמן אמת. המידע אינו ייעוץ.</footer>
+  <footer class="muted small">נתונים יומיים לפי התאריך שמופיע בכל מדד. מחירי הסגירה של נחושת נבדקים בנפרד ממחירי הייחוס. מקורות המידע הם Westmetall, Stock Market Data, Cnyes, Yahoo Finance, FRED ו־AKShare/Sina.</footer>
 </main>
 
 <div class="ib-pop" id="ib-pop" hidden></div>
 <script src="app/vendor/echarts.min.js"></script>
-<script src="app/app.js"></script>
+<script src="app/market.js?v=3"></script>
+<script src="app/app.js?v=3"></script>
 </body>
 </html>

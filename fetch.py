@@ -1,296 +1,394 @@
-"""GZ Raw Materials - data collector (stage 1).
-
-Runs in GitHub Actions. Pulls every series from free sources, validates,
-merges with existing history, writes data/*.csv + data/latest.json and data_report.md.
-A source that fails never deletes existing data; it is reported as failed.
-"""
+"""Stage 1. Rebuild the complete time series and publish only a verified set."""
 from __future__ import annotations
 
+import csv
 import io
 import json
+import math
+import os
+import re
 import sys
-import time
-import traceback
-from datetime import datetime, timezone
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 
-import pandas as pd
-import requests
+from lxml import html
 
-ROOT = Path(__file__).parent
-DATA = ROOT / "data"
+ROOT = Path(__file__).resolve().parent
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-START = pd.Timestamp(CFG["start_date"])
-UA = {"User-Agent": "Mozilla/5.0 (GZ-Raw-Materials data collector)"}
+START = date.fromisoformat(CFG["start_date"])
+TODAY = datetime.now(timezone.utc).date()
+LISTED = date(2020, 4, 22)  # SSE 601609
+ONE = timedelta(days=1)
+WEST = "https://www.westmetall.com/en/markdaten.php?action=table&field={}&year={}"
+FRED = "https://fred.stlouisfed.org/data/"
+FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCHUS,DEXTAUS&cosd=2019-01-01"
+EXPECTED = {"lme_cu_cash", "lme_cu_3m", "lme_zn_cash", "lme_zn_3m", "comex_hg",
+            "comex_hg_t", "dce_pp", "jtgroup", "usd_cny", "usd_twd", "cny_usd",
+            "twd_usd", "brass_idx"}
 
 
-# ---------- helpers ----------
-def retry(fn, tries=3, wait=10):
-    last = None
-    for i in range(tries):
-        try:
-            return fn()
-        except Exception as e:  # noqa: BLE001
-            last = e
-            if i < tries - 1:
-                time.sleep(wait * (i + 1))
-    raise last
+def private_price(name):
+    return name.startswith("lme_") or name == "brass_idx"
 
 
-def clean(s: pd.Series) -> pd.Series:
-    s = pd.to_numeric(s, errors="coerce")
-    s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
-    s = s[~s.index.duplicated(keep="last")].sort_index()
-    s = s[(s.index >= START) & s.notna() & (s > 0)]
-    return s
+def download(url):
+    import requests
+    r = requests.get(url, timeout=(10, 45))
+    r.raise_for_status()
+    return r.content.decode("utf-8-sig")
 
 
-# ---------- sources ----------
-_westmetall_cache: dict[str, pd.DataFrame] = {}
-
-
-def parse_westmetall(html: str) -> pd.DataFrame:
-    """Return DataFrame indexed by date with columns cash, 3m (USD/t)."""
-    frames = []
-    for t in pd.read_html(io.StringIO(html)):
-        cols = [str(c).lower() for c in t.columns]
-        date_c = next((c for c in t.columns if "date" in str(c).lower()), t.columns[0])
-        cash_c = next((c for c, l in zip(t.columns, cols) if "cash" in l), None)
-        m3_c = next((c for c, l in zip(t.columns, cols) if "3-month" in l or "3 month" in l), None)
-        if cash_c is None and m3_c is None:
+def normalize(records):
+    """No date guessing, forward filling, averaging duplicates or dropping bad prices."""
+    out = {}
+    for key, raw in records:
+        d = date.fromisoformat(str(key))
+        if d < START:
             continue
-        d = pd.DataFrame({
-            "date": pd.to_datetime(t[date_c].astype(str).str.replace(".", "", regex=False),
-                                   format="%d %B %Y", errors="coerce"),
-            "cash": t[cash_c] if cash_c is not None else None,
-            "3m": t[m3_c] if m3_c is not None else None,
-        })
-        frames.append(d)
-    if not frames:
-        raise ValueError("Westmetall: no price tables found in page (layout changed?)")
-    df = pd.concat(frames).dropna(subset=["date"]).set_index("date")
-    for c in ("cash", "3m"):
-        df[c] = pd.to_numeric(df[c].astype(str).str.replace(",", "", regex=False), errors="coerce")
-    return df
+        if d > TODAY or d in out:
+            raise ValueError(f"future or duplicate observation: {d}")
+        value = float(raw)
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"invalid observation {d}: {raw!r}")
+        out[d] = value
+    if not out:
+        raise ValueError("no observations in requested range")
+    return dict(sorted(out.items()))
 
 
-def src_westmetall(cfg) -> pd.Series:
-    field = cfg["field"]
-    if field not in _westmetall_cache:
-        # the page shows one year at a time: ...&year=YYYY
-        # incremental: years already stored with >=200 rows are not downloaded again
-        have = load(cfg["id"])
-        counts = have.groupby(have.index.year).size() if not have.empty else pd.Series(dtype=int)
-        this_year = datetime.now().year
-        years = [y for y in range(START.year, this_year + 1)
-                 if y >= this_year - 1 or counts.get(y, 0) < 200]
-        frames, errors = [], []
-        for year in years:
-            url = f"https://www.westmetall.com/en/markdaten.php?action=table&field={field}&year={year}"
+def weekdays(first, last):
+    return [first + i * ONE for i in range((last - first).days + 1)
+            if (first + i * ONE).weekday() < 5]
+
+
+def parse_westmetall(page, field, year):
+    metal = {"LME_Cu_cash": "Copper", "LME_Zn_cash": "Zinc"}[field]
+    labels = {"cash": f"LME {metal} Cash-Settlement", "3m": f"LME {metal} 3-month"}
+    records = {k: [] for k in labels}
+    for table in html.fromstring(page).xpath("//table"):
+        cols = None
+        for tr in table.xpath("./tr|./thead/tr|./tbody/tr"):
+            cells = [" ".join(t.text_content().split()) for t in tr.xpath("./td|./th")]
+            if not cells:
+                continue
+            if cells[0].lower() == "date":
+                cols = {k: cells.index(label) for k, label in labels.items()} if all(
+                    label in cells for label in labels.values()) else None
+                continue
+            if cols is None or not any(cells):
+                continue
+            day = datetime.strptime(cells[0], "%d. %B %Y").date()
+            if day.year != year:
+                raise ValueError(f"{field} unexpected year for {day}")
+            for k, pos in cols.items():
+                if not re.fullmatch(r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?", cells[pos]):
+                    raise ValueError(f"invalid {field} {day} {k} {cells[pos]!r}")
+                records[k].append((day, cells[pos].replace(",", "")))
+    return {k: normalize(rows) for k, rows in records.items()}
+
+
+@lru_cache(maxsize=2)
+def westmetall(field):
+    combined = {"cash": {}, "3m": {}}
+    for year in range(START.year, TODAY.year + 1):
+        try:
+            pair = parse_westmetall(download(WEST.format(field, year)), field, year)
+        except Exception as e:
+            raise ValueError(f"Westmetall {field} {year}: {e}") from e
+        for col in combined:
+            combined[col].update(pair[col])
+        print(f"Westmetall {field} {year}: Cash-Settlement / 3-month, {len(pair['cash'])} rows")
+    return combined
+
+
+def parse_fred_table(page, code):
+    if code not in page:
+        raise ValueError(f"missing FRED series ID: {code}")
+    # Long FRED tables use compact records after the initial HTML rows.
+    rows = re.findall(r"#(\d{4}-\d\d-\d\d)\|[ \t]*([^\s<]+)", page)
+    for tr in html.fromstring(page).xpath("//tr"):
+        cols = [c.text_content().strip() for c in tr.xpath("./td|./th")]
+        if len(cols) == 2 and re.fullmatch(r"\d{4}-\d\d-\d\d", cols[0]):
+            rows.append(tuple(cols))
+    return normalize((k, v) for k, v in rows if v != ".")
+
+
+def parse_fred_csv(page):
+    reader = csv.DictReader(io.StringIO(page))
+    if reader.fieldnames != ["observation_date", "DEXCHUS", "DEXTAUS"]:
+        raise ValueError(f"FRED: unexpected headers {reader.fieldnames}")
+    rows = list(reader)
+    return {code: normalize((row["observation_date"], row[code]) for row in rows
+                            if row[code] not in ("", ".")) for code in reader.fieldnames[1:]}
+
+
+@lru_cache(maxsize=1)
+def fred_publication():
+    """One request for each distinct public representation, no alternative provider."""
+    paths = {"DEXCHUS": FRED + "DEXCHUS", "DEXTAUS": FRED + "DEXTAUS", "csv": FRED_CSV}
+    published = {}
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        tasks = {k: executor.submit(download, url) for k, url in paths.items()}
+        for code, task in tasks.items():
             try:
-                html = retry(lambda: requests.get(url, headers=UA, timeout=60).text)
-                frames.append(parse_westmetall(html))
-            except Exception as e:  # noqa: BLE001
-                errors.append(f"{year}: {e}")
-            time.sleep(2)
-        if not frames:
-            raise ValueError("Westmetall: all years failed: " + "; ".join(errors))
-        df = pd.concat(frames)
-        _westmetall_cache[field] = df[~df.index.duplicated(keep="last")].sort_index()
-        if errors:
-            print(f"WARNING Westmetall {field} missing years: {errors}")
-    return _westmetall_cache[field][cfg["column"]]
+                page = task.result()
+                published[code] = parse_fred_csv(page) if code == "csv" else parse_fred_table(page, code)
+                print(f"FRED {code} parsed: {len(page)} characters")
+            except Exception as exc:
+                published[code] = f"{code}: {type(exc).__name__}: {exc}"
+                print("FRED", published[code])
+    return published
 
 
-def src_yahoo(cfg) -> pd.Series:
+def yahoo(ticker, recent=False):
     import yfinance as yf
-
-    def get():
-        df = yf.download(cfg["ticker"], start=CFG["start_date"], progress=False,
-                         auto_adjust=False, threads=False)
-        if df is None or df.empty:
-            raise ValueError(f"Yahoo returned no data for {cfg['ticker']}")
-        close = df["Close"]
-        if isinstance(close, pd.DataFrame):
-            close = close.iloc[:, 0]
-        return close
-    return retry(get)
+    start = TODAY - 21 * ONE if recent else START
+    df = yf.download(ticker, start=start.isoformat(), end=(TODAY + ONE).isoformat(),
+                     auto_adjust=False, progress=False, threads=False, timeout=45)
+    if df is None or df.empty:
+        raise ValueError(f"Yahoo {ticker}: empty response")
+    closes = df["Close"]
+    if closes.ndim == 2:
+        closes = closes[ticker]
+    return normalize((dt.date(), v) for dt, v in closes.items())
 
 
-def src_fred(series_id: str) -> pd.Series:
-    # FRED is often unreachable from GitHub runners: one short attempt only
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={CFG['start_date']}"
-    txt = requests.get(url, headers=UA, timeout=(10, 30)).text
-    df = pd.read_csv(io.StringIO(txt))
-    s = pd.Series(pd.to_numeric(df.iloc[:, 1], errors="coerce").values,
-                  index=pd.to_datetime(df.iloc[:, 0]))
-    return s
-
-
-def src_ecb_cross(ccy: str) -> pd.Series:
-    """ECB reference rates: units of `ccy` per 1 USD, via EUR cross."""
-    url = ("https://data-api.ecb.europa.eu/service/data/EXR/D.USD+" + ccy +
-           f".EUR.SP00.A?startPeriod={CFG['start_date']}&format=csvdata")
-    txt = retry(lambda: requests.get(url, headers=UA, timeout=(10, 60)).text, tries=2, wait=10)
-    df = pd.read_csv(io.StringIO(txt))
-    w = df.pivot_table(index="TIME_PERIOD", columns="CURRENCY", values="OBS_VALUE")
-    s = w[ccy] / w["USD"]
-    s.index = pd.to_datetime(s.index)
-    return s
-
-
-def src_akshare(cfg) -> pd.Series:
+def akshare_pp():
     import akshare as ak
-    end = datetime.now().strftime("%Y%m%d")
-
-    def get():
-        try:
-            df = ak.futures_main_sina(symbol=cfg["symbol_src"], start_date="20190101", end_date=end)
-        except Exception:  # fallback function
-            df = ak.futures_zh_daily_sina(symbol=cfg["symbol_src"])
-        if df is None or df.empty:
-            raise ValueError(f"AKShare returned no data for {cfg['symbol_src']}")
-        date_c = next(c for c in df.columns if str(c) in ("日期", "date"))
-        close_c = next(c for c in df.columns if str(c) in ("收盘价", "close"))
-        return pd.Series(df[close_c].values, index=pd.to_datetime(df[date_c]))
-    return retry(get)
+    df = ak.futures_main_sina(symbol="PP0", start_date=START.strftime("%Y%m%d"),
+                              end_date=TODAY.strftime("%Y%m%d"))
+    print("AKShare", ak.__version__, "futures_main_sina(PP0)", list(df.columns))
+    return normalize((str(d).split()[0], v) for d, v in zip(df["日期"], df["收盘价"]))
 
 
-SOURCES = {"westmetall": src_westmetall, "yahoo": src_yahoo, "akshare": src_akshare}
+def combine_fx(code, ticker, history, reference, quotes):
+    if not history or history != reference:
+        raise ValueError(f"FRED {code}: mismatch between table and CSV")
+    valid = [d for d in quotes if d.weekday() < 5]
+    if not valid:
+        raise ValueError(f"Yahoo {ticker}: no weekday quote")
+    last = max(valid)
+    end = max(history)
+    if last < end:
+        raise ValueError(f"Yahoo {ticker} ends before FRED: {last} < {end}")
+    out = history.copy()
+    labels = dict.fromkeys(out, f"FRED {code}")
+    if last > end:
+        out[last] = quotes[last]
+        labels[last] = f"Yahoo {ticker}"
+    shared = sorted(set(history) & set(valid))
+    if not shared:
+        raise ValueError(f"no overlapping FRED/Yahoo dates for {code}")
+    diff = max(abs(quotes[d] / history[d] - 1) * 100 for d in shared)
+    info = (f"FRED {code} · {len(history)} תצפיות זהות בטבלה ובקובץ CSV עד {end}. "
+            f"Yahoo {ticker} · {last} · {quotes[last]:.6f}. "
+            f"נוספה תצפית אחת בלבד אם הייתה מאוחרת יותר. "
+            f"בהשוואה של {len(shared)} תאריכים משותפים הסטייה המרבית הייתה {diff:.3f}%. "
+            f"דילגנו על {len(quotes)-len(valid)} ציטוטי סוף שבוע של Yahoo.")
+    print(f"{code}: {len(history)} FRED table/CSV matches through {end} = {history[end]}, "
+          f"Yahoo {ticker} {last} = {quotes[last]:.6f}, {len(shared)} common dates, max diff {diff:.3f}%")
+    return out, labels, info
 
 
-# ---------- validation ----------
-def validate(s: pd.Series) -> dict:
-    out = {"rows": int(len(s))}
-    if s.empty:
-        return out
-    out["first"] = s.index[0].strftime("%Y-%m-%d")
-    out["last"] = s.index[-1].strftime("%Y-%m-%d")
-    out["last_value"] = float(s.iloc[-1])
-    gaps = s.index.to_series().diff().dt.days
-    big = gaps[gaps > 6]
-    out["gaps_over_6_days"] = [f"{(d - pd.Timedelta(days=int(g))).date()} → {d.date()}" for d, g in big.items()]
-    moves = s.pct_change().abs() * 100
-    jumps = moves[moves > CFG["max_daily_move_pct"]]
-    out["jumps"] = [f"{d.date()}: {m:.1f}%" for d, m in jumps.items()]
-    age = (pd.Timestamp.now().normalize() - s.index[-1]).days
-    out["age_days"] = int(age)
-    out["stale"] = age > CFG["stale_after_days"]
-    out["covers_start"] = s.index[0] <= START + pd.Timedelta(days=10)
-    return out
+def source_name(c):
+    if c.get("source") == "fx":
+        return f"FRED {c['fred_id']} + Yahoo {c['ticker']}"
+    if c.get("source") == "westmetall":
+        return f"Westmetall {c['field']} {c['column']}"
+    if c.get("source") == "akshare":
+        return "AKShare/Sina futures_main_sina(PP0)"
+    if c.get("source") == "yahoo":
+        return "Yahoo " + c["ticker"]
+    if c["formula"] == "inverse":
+        return "1 / " + source_name(next(x for x in CFG["series"] if x["id"] == c["from"]))
+    if c["formula"] == "lb_to_t":
+        return "Yahoo HG=F × 2204.62"
+    return "Westmetall Cash 60% Cu + 40% Zn"
 
 
-def cross_check(s: pd.Series, check: str) -> str:
-    kind, code = check.split(":")
-    label = {"ecb": "ECB", "fred": "FRED"}[kind] + " " + code
-    try:
-        f = clean(src_ecb_cross(code) if kind == "ecb" else src_fred(code))
-        both = pd.concat([s, f], axis=1, join="inner").dropna()
-        if both.empty:
-            return f"{label}: אין תאריכים משותפים"
-        diff = ((both.iloc[:, 0] / both.iloc[:, 1] - 1).abs() * 100)
-        return (f"{label}: {len(both)} תאריכים משותפים, סטייה חציונית {diff.median():.3f}%, "
-                f"מקסימלית {diff.max():.2f}%")
-    except Exception as e:  # noqa: BLE001
-        return f"{label}: בדיקה נכשלה ({e.__class__.__name__}: {e})"
+def derive(c, series):
+    formula, ref = c["formula"], c["from"]
+    if formula == "brass":
+        a, b = [series[k][0] for k in ref]
+        dates = sorted(a.keys() & b.keys())
+        values = normalize((d, 0.6 * a[d] + 0.4 * b[d]) for d in dates)
+        return values, dict.fromkeys(values, source_name(c)), f"מספר התאריכים ללא חפיפה {len(a.keys() ^ b.keys())}"
+    base, sources, note = series[ref]
+    if formula == "inverse":
+        return normalize((d, 1 / v) for d, v in base.items()), {d: "1 / " + s for d, s in sources.items()}, note
+    if formula == "lb_to_t":
+        values = normalize((d, v * 2204.62) for d, v in base.items())
+        return values, dict.fromkeys(values, source_name(c)), ""
+    raise ValueError(f"unknown formula {formula}")
 
 
-# ---------- storage ----------
-def load(sid: str) -> pd.Series:
-    p = DATA / f"{sid}.csv"
-    if not p.exists():
-        return pd.Series(dtype=float)
-    df = pd.read_csv(p, parse_dates=["date"])
-    return pd.Series(df["value"].values, index=df["date"])
+def collect(c, series):
+    if "formula" in c:
+        return derive(c, series)
+    if c["source"] == "fx":
+        code, ticker = c["fred_id"], c["ticker"]
+        publication = fred_publication()
+        errors = [publication[k] for k in (code, "csv") if isinstance(publication[k], str)]
+        if errors:
+            raise ValueError(" / ".join(errors))
+        return combine_fx(code, ticker, publication[code], publication["csv"][code],
+                          yahoo(ticker, True))
+    if c["source"] == "westmetall":
+        values = westmetall(c["field"])[c["column"]]
+    elif c["source"] == "akshare":
+        values = akshare_pp()
+    elif c["source"] == "yahoo":
+        values = yahoo(c["ticker"])
+    else:
+        raise ValueError("unknown source")
+    return values, dict.fromkeys(values, source_name(c)), ""
 
 
-def save(sid: str, s: pd.Series):
-    old = load(sid)
-    merged = pd.concat([old, s])
-    merged = merged[~merged.index.duplicated(keep="last")].sort_index()
-    pd.DataFrame({"date": merged.index.strftime("%Y-%m-%d"), "value": merged.values.round(6)}) \
-        .to_csv(DATA / f"{sid}.csv", index=False)
-    return merged
+def inspect(values, start):
+    dates = list(values)
+    missing = [d.isoformat() for d in weekdays(start, TODAY) if d not in values]
+    jumps = []
+    for d0, d1 in zip(dates, dates[1:]):
+        change = (values[d1] / values[d0] - 1) * 100
+        if abs(change) > CFG["max_daily_move_pct"] + 1e-10:
+            jumps.append(f"{d0} ({values[d0]:.6f}) → {d1} ({values[d1]:.6f}) · {change:+.3f}%")
+    return {"first": str(dates[0]), "last": str(dates[-1]), "last_value": values[dates[-1]],
+            "rows": len(values), "missing": missing, "jumps": jumps}
 
 
-# ---------- main ----------
-def main() -> int:
-    DATA.mkdir(exist_ok=True)
+def check_coverage(values, start):
+    if not values or min(values) < start:
+        raise ValueError("empty history or observation before listing")
+    # Broad completeness check, independent of real holiday calendars.
+    for year in range(start.year, TODAY.year + 1):
+        first, last = max(start, date(year, 1, 1)), min(TODAY, date(year, 12, 31))
+        days = set(weekdays(first, last))
+        if len(days) >= 20 and len(days.intersection(values)) < len(days) * 0.8:
+            raise ValueError(f"insufficient history in {year}: <80% of weekdays")
+    if any((b-a).days > 20 for a, b in zip([start, *values], [*values, TODAY])):
+        raise ValueError("gap longer than 20 calendar days")
+
+
+def write_json(path, doc):
+    path.write_text(json.dumps(doc, ensure_ascii=False, allow_nan=False, indent=1) + "\n",
+                    encoding="utf-8")
+
+
+def export(folder, series, results, now):
+    folder.mkdir(exist_ok=True)
+    meta = {}
+    for key, (values, sources, _) in series.items():
+        r = results[key]
+        rows = [dict(date=str(d), value=v, source=sources[d]) for d, v in values.items()]
+        meta[key] = {k: v for k, v in r.items() if k not in ("jumps", "missing", "note")}
+        write_json(folder / f"{key}.json", dict(id=key, unit=r["unit"], rows=rows))
+        with (folder / f"{key}.csv").open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=["date", "value", "source"], lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+    write_json(folder / "latest.json", dict(updated_at=now, series=meta))
+
+
+def report(results, now, failure, root):
+    ok = sum(x["status"] == "OK" for x in results.values())
+    lines = ["# שלב 1 - בדיקת נתוני שוק", "", f"הרצה ב־{now} · עברו {ok} מתוך {len(results)} סדרות, כולל שני שערי מקור לחישוב.",
+             "", f"**כשל בהרצה. הנתונים לא הוחלפו.** {failure}" if failure else
+             "**האיסוף ובדיקת הקבצים עברו בהצלחה.** תאריכים ללא נתון וקפיצות מפורטים בהמשך.",
+             "", "הטווח מתחיל ב־01.01.2019. עבור מניית Jintian הבדיקה מתחילה ב־22.04.2020. "
+             "נספרים כל ימי שני עד שישי ללא תצפית עד יום ההרצה, כולל חגים וימי פרסום שטרם הגיעו. "
+             "לא כל תאריך ברשימה הוא יום מסחר חסר. לא נוספו מחירים לימי חוסר.",
+             "", "קפיצה היא שינוי מוחלט מעל 15% בין שתי תצפיות עוקבות. שני התאריכים מוצגים. "
+             "בדיקת כיסוי מסמנת כשל בפער מעל 20 ימים קלנדריים או בכיסוי נמוך מ־80% מימי החול בשנה עם לפחות 20 ימי חול.",
+             "", "במטבעות נבדקת התאמה בין שתי צורות פרסום של FRED. "
+             "לכל שער מחושב נשמר מקור השער המקורי. Yahoo מספק לכל היותר את התצפית האחרונה מיום חול. "
+             "הציטוט עשוי להשתנות במהלך היום. נקודות הדגימה של Yahoo ושל FRED עשויות להיות שונות.",
+             "", "| מדד | יחידה | מקור | מצב | שורות | תאריך ראשון | תאריך אחרון | ערך אחרון | ימים ללא נתון | קפיצות |",
+             "|---|---|---|---|---:|---|---|---:|---:|---:|"]
+    for code, r in results.items():
+        stats = ([str(r["rows"]), r["first"], r["last"], f'{r["last_value"]:.8f}'.rstrip("0").rstrip("."),
+                  str(len(r["missing"])), str(len(r["jumps"]))] if "rows" in r
+                 else ["0", "—", "—", "—", "לא נבדק", "לא נבדק"])
+        if private_price(code) and "rows" in r:
+            stats[3] = "בתצוגה האישית"
+        lines.append("| " + " | ".join([r["name"], r["unit"], r["source"],
+                     "הצלחה" if r["status"] == "OK" else "כשל", *stats]) + " |")
+    for key, r in results.items():
+        lines += ["", f'## {r["name"]} ({key})', ""]
+        if r.get("error"):
+            lines += ["שגיאת איסוף או בדיקה", "", "```text", r["error"], "```", ""]
+        if "rows" not in r:
+            continue
+        lines += [f'מקור התצפית האחרונה · {r["last_source"]}', ""]
+        if r.get("note"):
+            lines += [r["note"], ""]
+        lines += ["**קפיצות מעל 15%**", ""] + (["- " + (j.split(" (")[0] + " · " + j.split(" · ")[-1] if private_price(key) else j) for j in r["jumps"]] or ["אין"])
+        lines += ["", f'<details><summary>כל ימי החול ללא נתון ({len(r["missing"])})</summary>', ""]
+        for year in range(START.year, TODAY.year + 1):
+            days = [d for d in r["missing"] if d.startswith(str(year))]
+            if days:
+                lines += [f'- **{year}** · ' + ", ".join(days)]
+        lines += ["", "</details>"]
+    lines += ["", "## מקורות לבדיקה", "",
+              "- [FRED DEXCHUS](https://fred.stlouisfed.org/data/DEXCHUS) · [FRED DEXTAUS](https://fred.stlouisfed.org/data/DEXTAUS) · Board of Governors of the Federal Reserve System, H.10.",
+              f"- [נחושת]({WEST.format('LME_Cu_cash', TODAY.year)}) · [אבץ]({WEST.format('LME_Zn_cash', TODAY.year)}) · Westmetall.",
+              "- [תיעוד AKShare](https://akshare.akfamily.xyz/data/futures/futures.html) · PP0 · 日期 / 收盘价.",
+              "- Yahoo Finance דרך yfinance · Close ללא התאמות · HG=F, 601609.SS, CNY=X, TWD=X."]
+    (root / "data_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main(root=ROOT):
+    from audit_data import audit
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    results, meta, series = {}, {}, {}
-
-    for cfg in CFG["series"]:
-        sid = cfg["id"]
-        r = {"name": cfg["name_he"], "symbol": cfg.get("symbol"), "unit": cfg["unit"],
-             "source": cfg["source"], "internal": cfg.get("internal", False)}
+    print(f"STAGE 1 | {now} | full history from {START} | run {os.getenv('GITHUB_RUN_ID', 'local')}")
+    results, series = {}, {}
+    items = CFG["series"] + CFG["derived"]
+    if len(items) != len(EXPECTED) or {c["id"] for c in items} != EXPECTED:
+        raise ValueError("unexpected series configuration")
+    for c in items:
+        sid = c["id"]
+        start = LISTED if sid == "jtgroup" else START
+        r = results[sid] = dict(name=c["name_he"], source=source_name(c), unit=c["unit"],
+                                symbol=c.get("symbol", sid), internal=c.get("internal", False))
         try:
-            s = clean(SOURCES[cfg["source"]](cfg))
-            if s.empty:
-                raise ValueError("no rows after cleaning")
-            s = save(sid, s)
-            r.update(status="OK", **validate(s))
-            if cfg.get("check"):
-                r["reconciliation"] = cross_check(s, cfg["check"])
-        except Exception as e:  # noqa: BLE001
-            s = load(sid)
-            r.update(status="FAILED", error=f"{e.__class__.__name__}: {e}",
-                     trace=traceback.format_exc(limit=3), **validate(s))
-        series[sid] = s
-        results[sid] = r
-
-    for d in CFG["derived"]:
-        sid = d["id"]
-        r = {"name": d["name_he"], "symbol": d.get("symbol"), "unit": d["unit"], "source": "calculated"}
+            if "formula" in c:
+                inputs = c["from"] if isinstance(c["from"], list) else [c["from"]]
+                unavailable = [s for s in inputs if s not in series]
+                if unavailable:
+                    raise ValueError(f"missing input: {unavailable}")
+            values, labels, note = collect(c, series)
+            r.update(**inspect(values, start), last_source=labels[max(values)], note=note)
+            check_coverage(values, start)
+            series[sid] = values, labels, note
+            r["status"] = "OK"
+            print(f"OK {sid:14s} n={len(values)} {min(values)}..{max(values)} "
+                  f"weekday_gaps={len(r['missing'])} jumps={len(r['jumps'])}")
+        except Exception as exc:
+            reason = str(exc) if not private_price(sid) else "source, dates or value failed validation"
+            r.update(status="FAILED", error=f"{type(exc).__name__}: {reason}")
+            print("FAILED", sid, r["error"])
+    failed = [key for key, r in results.items() if r["status"] != "OK"]
+    failure = ", ".join(failed)
+    if not failure:
         try:
-            if d["formula"] == "inverse":
-                s = 1 / series[d["from"]]
-            s = clean(s)
-            if s.empty:
-                raise ValueError("source series empty")
-            pd.DataFrame({"date": s.index.strftime("%Y-%m-%d"), "value": s.values.round(8)}) \
-                .to_csv(DATA / f"{sid}.csv", index=False)
-            r.update(status="OK", **validate(s))
-        except Exception as e:  # noqa: BLE001
-            r.update(status="FAILED", error=f"{e.__class__.__name__}: {e}")
-        results[sid] = r
-
-    for sid, r in results.items():
-        meta[sid] = {k: r.get(k) for k in ("name", "symbol", "internal", "unit", "source", "status", "first", "last",
-                                           "last_value", "age_days", "stale", "rows")}
-    (DATA / "latest.json").write_text(json.dumps({"updated_at": now, "series": meta},
-                                                 ensure_ascii=False, indent=1), encoding="utf-8")
-    write_report(results, now)
-
-    ok = sum(1 for r in results.values() if r["status"] == "OK")
-    print(f"{ok}/{len(results)} series OK")
-    for sid, r in results.items():
-        print(f"  {r['status']:6} {sid:12} rows={r.get('rows')} last={r.get('last')} {r.get('error', '')}")
-    return 0
-
-
-def write_report(results: dict, now: str):
-    L = [f"# דוח נתונים - GZ Raw Materials", "", f"הרצה: {now}", "",
-         "| מדד | מקור | סטטוס | שורות | מתאריך | עד תאריך | ערך אחרון | מכסה מ-2019 | לא עדכני | קפיצות >15% | פערים >6 ימים |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
-    for sid, r in results.items():
-        L.append("| {n} | {src} | {st} | {rows} | {f} | {l} | {v} | {c} | {stale} | {j} | {g} |".format(
-            n=r["name"], src=r["source"], st="✅" if r["status"] == "OK" else "❌ " + r.get("error", "")[:80],
-            rows=r.get("rows", 0), f=r.get("first", "-"), l=r.get("last", "-"),
-            v=f"{r['last_value']:,.4f}" if r.get("last_value") is not None else "-",
-            c="כן" if r.get("covers_start") else "לא", stale="כן" if r.get("stale") else "לא",
-            j=len(r.get("jumps", [])), g=len(r.get("gaps_over_6_days", []))))
-    L += ["", "## פירוט"]
-    for sid, r in results.items():
-        L.append(f"\n### {r['name']} (`{sid}`)")
-        if r.get("reconciliation"):
-            L.append(f"- השוואה למקור בלתי תלוי: {r['reconciliation']}")
-        for k, title in (("jumps", "קפיצות חריגות"), ("gaps_over_6_days", "פערים בנתונים")):
-            if r.get(k):
-                L.append(f"- {title}: " + "; ".join(r[k][:15]) + (" ..." if len(r[k]) > 15 else ""))
-        if r.get("trace"):
-            L.append("```\n" + r["trace"] + "\n```")
-    (ROOT / "data_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+            with tempfile.TemporaryDirectory(dir=root) as tmp:
+                folder = Path(tmp) / "data"
+                export(folder, series, results, now)
+                audit(folder)
+                output = root / "data"
+                output.mkdir(exist_ok=True)
+                for path in sorted(folder.iterdir()):
+                    path.replace(output / path.name)
+        except Exception as exc:
+            failure = f"export audit: {type(exc).__name__}: {exc}"
+            print("FAILED", failure)
+    report(results, now, failure, root)
+    print(f"STAGE 1: {len(series)}/{len(items)} series | " + ("FAILED" if failure else "PASS"))
+    return int(bool(failure))
 
 
 if __name__ == "__main__":
+    fred_publication()
     sys.exit(main())
