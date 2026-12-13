@@ -28,9 +28,9 @@ jobs:
               try:
                   r=requests.get(url,timeout=21);print('IL',y,m,r.status_code,len(r.content),r.content[:8]); book=openpyxl.load_workbook(io.BytesIO(r.content),read_only=True,data_only=True);print('ILtab',y,m,book.sheetnames);t=list(book.worksheets[0].values)
                   for i,xx in enumerate(t[:51]):
-                      if i in [0,1,2,3,4,5,6,9,11,16,28,37,38,39,40,41,42,43,44] and (y==2020 or y==2026 and m in (9,7)): print('ILrow',y,m,i,repr(xx[:10])[:225])
+                      if i in [0,4,6,7,8,9,10,11,12,13,14]: print("ILrow",y,m,i,repr(xx if i<10 else xx[:4]))
               except Exception as exc: print('ILerr',y,m,str(exc)[:100])
           with ThreadPoolExecutor(4) as e:
-              futures=[e.submit(eu,k) for k in ('CA','NSA')]+[e.submit(il,k) for k in [(2026,9),(2026,8),(2026,7),(2024,12),(2022,12),(2020,12)]]
+              futures=[e.submit(il,k) for k in [(2021,3),(2023,3),(2025,3),(2020,7),(2022,7),(2024,7),(2026,9)]]
               for f in futures:f.result()
           PY
