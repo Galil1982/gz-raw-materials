@@ -1,0 +1,47 @@
+FRED DEXCHUS parsed: 551268 characters
+FRED DEXTAUS parsed: 537431 characters
+FRED csv parsed: 232110 characters
+STAGE 1 | 2026-12-13 07:33 UTC | full history from 2019-01-01 | run 49082414164
+Westmetall LME_Cu_cash 2019: Cash-Settlement / 3-month, 253 rows
+Westmetall LME_Cu_cash 2020: Cash-Settlement / 3-month, 254 rows
+Westmetall LME_Cu_cash 2021: Cash-Settlement / 3-month, 253 rows
+Westmetall LME_Cu_cash 2022: Cash-Settlement / 3-month, 251 rows
+Westmetall LME_Cu_cash 2023: Cash-Settlement / 3-month, 251 rows
+Westmetall LME_Cu_cash 2024: Cash-Settlement / 3-month, 254 rows
+Westmetall LME_Cu_cash 2025: Cash-Settlement / 3-month, 253 rows
+Westmetall LME_Cu_cash 2026: Cash-Settlement / 3-month, 241 rows
+OK lme_cu_cash    n=2010 2019-01-02..2026-12-11 latest=12007.00000000 weekday_gaps=64 jumps=0
+OK lme_cu_3m      n=2010 2019-01-02..2026-12-11 latest=12055.50000000 weekday_gaps=64 jumps=0
+Westmetall LME_Zn_cash 2019: Cash-Settlement / 3-month, 253 rows
+Westmetall LME_Zn_cash 2020: Cash-Settlement / 3-month, 254 rows
+Westmetall LME_Zn_cash 2021: Cash-Settlement / 3-month, 253 rows
+Westmetall LME_Zn_cash 2022: Cash-Settlement / 3-month, 251 rows
+Westmetall LME_Zn_cash 2023: Cash-Settlement / 3-month, 251 rows
+Westmetall LME_Zn_cash 2024: Cash-Settlement / 3-month, 254 rows
+Westmetall LME_Zn_cash 2025: Cash-Settlement / 3-month, 253 rows
+Westmetall LME_Zn_cash 2026: Cash-Settlement / 3-month, 241 rows
+OK lme_zn_cash    n=2010 2019-01-02..2026-12-11 latest=3495.00000000 weekday_gaps=64 jumps=0
+OK lme_zn_3m      n=2010 2019-01-02..2026-12-11 latest=3470.00000000 weekday_gaps=64 jumps=0
+OK comex_hg       n=2001 2019-01-02..2026-12-11 latest=5.46400023 weekday_gaps=73 jumps=1
+AKShare 1.20.78 futures_main_sina(PP0) ['日期', '开盘价', '最高价', '最低价', '收盘价', '成交量', '持仓量', '动态结算价']
+OK dce_pp         n=1926 2019-01-02..2026-12-11 latest=9251.00000000 weekday_gaps=148 jumps=0
+DEXCHUS: 1980 FRED table/CSV matches through 2026-12-04 = 6.6701, Yahoo CNY=X 2026-12-11 = 6.678100, 9 common dates, max diff 0.191%
+OK usd_cny        n=1981 2019-01-02..2026-12-11 latest=6.67810011 weekday_gaps=93 jumps=0
+DEXTAUS: 1980 FRED table/CSV matches through 2026-12-04 = 33.02, Yahoo TWD=X 2026-12-11 = 33.036598, 9 common dates, max diff 0.661%
+OK usd_twd        n=1981 2019-01-02..2026-12-11 latest=33.03659821 weekday_gaps=93 jumps=0
+OK jtgroup        n=1611 2020-04-22..2026-12-11 latest=9.06000042 weekday_gaps=122 jumps=0
+OK cny_usd        n=1981 2019-01-02..2026-12-11 latest=0.14974319 weekday_gaps=93 jumps=0
+OK twd_usd        n=1981 2019-01-02..2026-12-11 latest=0.03026946 weekday_gaps=93 jumps=0
+OK comex_hg_t     n=2001 2019-01-02..2026-12-11 latest=12046.04417619 weekday_gaps=73 jumps=1
+OK brass_idx      n=2010 2019-01-02..2026-12-11 latest=8602.20000000 weekday_gaps=64 jumps=0
+OK 13 series: 25513 CSV/JSON rows, latest.json, FX provenance and 6 source anchors
+OK cny_usd: formula and dates checked on 1981 rows
+OK twd_usd: formula and dates checked on 1981 rows
+OK comex_hg_t: formula and dates checked on 2001 rows
+OK brass_idx: formula and dates checked on 2010 rows
+STAGE 1: 13/13 series | PASS
+OK 13 series: 25513 CSV/JSON rows, latest.json, FX provenance and 6 source anchors
+OK cny_usd: formula and dates checked on 1981 rows
+OK twd_usd: formula and dates checked on 1981 rows
+OK comex_hg_t: formula and dates checked on 2001 rows
+OK brass_idx: formula and dates checked on 2010 rows

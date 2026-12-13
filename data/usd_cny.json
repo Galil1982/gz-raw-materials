@@ -1,0 +1,9911 @@
+{
+ "id": "usd_cny",
+ "unit": "CNY per USD",
+ "rows": [
+  {
+   "date": "2019-01-02",
+   "value": 6.8597,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-03",
+   "value": 6.8708,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-04",
+   "value": 6.8663,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-07",
+   "value": 6.8501,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-08",
+   "value": 6.8519,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-09",
+   "value": 6.8117,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-10",
+   "value": 6.7875,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-11",
+   "value": 6.7596,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-15",
+   "value": 6.7595,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-16",
+   "value": 6.7532,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-17",
+   "value": 6.7735,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-18",
+   "value": 6.7765,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-22",
+   "value": 6.8072,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-23",
+   "value": 6.7897,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-24",
+   "value": 6.7835,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-25",
+   "value": 6.7448,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-28",
+   "value": 6.7437,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-29",
+   "value": 6.7304,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-30",
+   "value": 6.7115,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-01-31",
+   "value": 6.6958,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-01",
+   "value": 6.7426,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-04",
+   "value": 6.7426,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-05",
+   "value": 6.7426,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-06",
+   "value": 6.7426,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-07",
+   "value": 6.7426,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-08",
+   "value": 6.7426,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-11",
+   "value": 6.7907,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-12",
+   "value": 6.7726,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-13",
+   "value": 6.7598,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-14",
+   "value": 6.7711,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-15",
+   "value": 6.768,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-19",
+   "value": 6.756,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-21",
+   "value": 6.7195,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-22",
+   "value": 6.7112,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-25",
+   "value": 6.6844,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-26",
+   "value": 6.698,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-27",
+   "value": 6.6822,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-02-28",
+   "value": 6.6912,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-01",
+   "value": 6.7048,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-04",
+   "value": 6.7045,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-05",
+   "value": 6.706,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-06",
+   "value": 6.7099,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-07",
+   "value": 6.7132,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-08",
+   "value": 6.7201,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-11",
+   "value": 6.7215,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-12",
+   "value": 6.707,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-13",
+   "value": 6.7064,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-14",
+   "value": 6.7209,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-15",
+   "value": 6.7129,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-18",
+   "value": 6.7121,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-19",
+   "value": 6.7106,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-20",
+   "value": 6.6916,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-21",
+   "value": 6.6952,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-22",
+   "value": 6.7162,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-25",
+   "value": 6.7079,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-26",
+   "value": 6.7145,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-27",
+   "value": 6.7262,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-28",
+   "value": 6.7381,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-03-29",
+   "value": 6.7112,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-01",
+   "value": 6.7102,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-02",
+   "value": 6.7223,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-03",
+   "value": 6.7098,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-04",
+   "value": 6.7167,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-05",
+   "value": 6.7182,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-08",
+   "value": 6.7158,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-09",
+   "value": 6.7111,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-10",
+   "value": 6.7153,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-11",
+   "value": 6.7188,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-12",
+   "value": 6.7039,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-15",
+   "value": 6.7072,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-16",
+   "value": 6.7112,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-17",
+   "value": 6.687,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-18",
+   "value": 6.7081,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-19",
+   "value": 6.7032,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-22",
+   "value": 6.7112,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-23",
+   "value": 6.7249,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-24",
+   "value": 6.7207,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-25",
+   "value": 6.7418,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-26",
+   "value": 6.7282,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-29",
+   "value": 6.7332,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-04-30",
+   "value": 6.7347,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-01",
+   "value": 6.7319,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-02",
+   "value": 6.7337,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-03",
+   "value": 6.7337,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-06",
+   "value": 6.7602,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-07",
+   "value": 6.7755,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-08",
+   "value": 6.7818,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-09",
+   "value": 6.8256,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-10",
+   "value": 6.8217,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-13",
+   "value": 6.8765,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-14",
+   "value": 6.8737,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-15",
+   "value": 6.8742,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-16",
+   "value": 6.8832,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-17",
+   "value": 6.9182,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-20",
+   "value": 6.9111,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-21",
+   "value": 6.9007,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-22",
+   "value": 6.9054,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-23",
+   "value": 6.9087,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-24",
+   "value": 6.8997,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-28",
+   "value": 6.9078,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-29",
+   "value": 6.9138,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-30",
+   "value": 6.9011,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-05-31",
+   "value": 6.9027,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-03",
+   "value": 6.9028,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-04",
+   "value": 6.9072,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-05",
+   "value": 6.9084,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-06",
+   "value": 6.9082,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-07",
+   "value": 6.9057,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-10",
+   "value": 6.9298,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-11",
+   "value": 6.9107,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-12",
+   "value": 6.9161,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-13",
+   "value": 6.9212,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-14",
+   "value": 6.9247,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-17",
+   "value": 6.9251,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-18",
+   "value": 6.9002,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-19",
+   "value": 6.8996,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-20",
+   "value": 6.851,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-21",
+   "value": 6.8686,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-24",
+   "value": 6.8758,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-25",
+   "value": 6.8791,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-26",
+   "value": 6.8781,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-27",
+   "value": 6.8762,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-06-28",
+   "value": 6.865,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-01",
+   "value": 6.8487,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-02",
+   "value": 6.8717,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-03",
+   "value": 6.8806,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-05",
+   "value": 6.8925,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-08",
+   "value": 6.8808,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-09",
+   "value": 6.8866,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-10",
+   "value": 6.8705,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-11",
+   "value": 6.8682,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-12",
+   "value": 6.8796,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-15",
+   "value": 6.8769,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-16",
+   "value": 6.8753,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-17",
+   "value": 6.8731,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-18",
+   "value": 6.8788,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-19",
+   "value": 6.8812,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-22",
+   "value": 6.8803,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-23",
+   "value": 6.8787,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-24",
+   "value": 6.8717,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-25",
+   "value": 6.8714,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-26",
+   "value": 6.8785,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-29",
+   "value": 6.8927,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-30",
+   "value": 6.8833,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-07-31",
+   "value": 6.8833,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-01",
+   "value": 6.8972,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-02",
+   "value": 6.9387,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-05",
+   "value": 7.0481,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-06",
+   "value": 7.0192,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-07",
+   "value": 7.0592,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-08",
+   "value": 7.044,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-09",
+   "value": 7.0613,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-12",
+   "value": 7.0578,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-13",
+   "value": 7.0423,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-14",
+   "value": 7.0224,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-15",
+   "value": 7.0327,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-16",
+   "value": 7.0413,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-19",
+   "value": 7.0499,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-20",
+   "value": 7.0597,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-21",
+   "value": 7.0623,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-22",
+   "value": 7.0829,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-23",
+   "value": 7.0928,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-26",
+   "value": 7.1503,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-27",
+   "value": 7.1603,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-28",
+   "value": 7.1628,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-29",
+   "value": 7.1434,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-08-30",
+   "value": 7.1543,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-03",
+   "value": 7.1786,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-04",
+   "value": 7.144,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-05",
+   "value": 7.1468,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-06",
+   "value": 7.1131,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-09",
+   "value": 7.121,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-10",
+   "value": 7.1121,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-11",
+   "value": 7.1153,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-12",
+   "value": 7.0787,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-13",
+   "value": 7.0754,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-16",
+   "value": 7.0659,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-17",
+   "value": 7.0905,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-18",
+   "value": 7.0849,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-19",
+   "value": 7.0959,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-20",
+   "value": 7.0909,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-23",
+   "value": 7.1168,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-24",
+   "value": 7.1138,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-25",
+   "value": 7.1313,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-26",
+   "value": 7.13,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-27",
+   "value": 7.1218,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-09-30",
+   "value": 7.1477,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-01",
+   "value": 7.1473,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-02",
+   "value": 7.1473,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-03",
+   "value": 7.1473,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-04",
+   "value": 7.1473,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-07",
+   "value": 7.1473,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-08",
+   "value": 7.1422,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-09",
+   "value": 7.1316,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-10",
+   "value": 7.1153,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-11",
+   "value": 7.0868,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-15",
+   "value": 7.0814,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-16",
+   "value": 7.092,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-17",
+   "value": 7.0766,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-18",
+   "value": 7.0805,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-21",
+   "value": 7.0748,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-22",
+   "value": 7.0761,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-23",
+   "value": 7.0624,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-24",
+   "value": 7.0684,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-25",
+   "value": 7.0647,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-28",
+   "value": 7.067,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-29",
+   "value": 7.0655,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-30",
+   "value": 7.0541,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-10-31",
+   "value": 7.0379,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-01",
+   "value": 7.0368,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-04",
+   "value": 7.03,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-05",
+   "value": 7.0082,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-06",
+   "value": 6.9968,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-07",
+   "value": 6.9766,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-08",
+   "value": 6.9954,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-12",
+   "value": 7.0066,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-13",
+   "value": 7.0223,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-14",
+   "value": 7.0195,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-15",
+   "value": 7.0075,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-18",
+   "value": 7.0246,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-19",
+   "value": 7.0263,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-20",
+   "value": 7.0344,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-21",
+   "value": 7.0285,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-22",
+   "value": 7.0389,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-25",
+   "value": 7.0349,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-26",
+   "value": 7.0319,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-27",
+   "value": 7.028,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-11-29",
+   "value": 7.0308,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-02",
+   "value": 7.038,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-03",
+   "value": 7.0609,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-04",
+   "value": 7.0489,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-05",
+   "value": 7.0445,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-06",
+   "value": 7.0348,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-09",
+   "value": 7.0389,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-10",
+   "value": 7.0328,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-11",
+   "value": 7.0384,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-12",
+   "value": 6.9925,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-13",
+   "value": 6.9925,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-16",
+   "value": 6.9921,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-17",
+   "value": 6.9967,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-18",
+   "value": 7.0029,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-19",
+   "value": 7.0097,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-20",
+   "value": 7.0063,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-23",
+   "value": 7.0124,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-24",
+   "value": 7.0064,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-26",
+   "value": 6.9949,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-27",
+   "value": 6.9954,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-30",
+   "value": 6.9864,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2019-12-31",
+   "value": 6.9618,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-02",
+   "value": 6.9642,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-03",
+   "value": 6.9649,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-06",
+   "value": 6.9749,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-07",
+   "value": 6.9443,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-08",
+   "value": 6.9447,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-09",
+   "value": 6.9309,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-10",
+   "value": 6.9178,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-13",
+   "value": 6.8924,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-14",
+   "value": 6.8837,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-15",
+   "value": 6.8899,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-16",
+   "value": 6.8769,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-17",
+   "value": 6.8589,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-21",
+   "value": 6.9049,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-22",
+   "value": 6.904,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-23",
+   "value": 6.9364,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-24",
+   "value": 6.9161,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-27",
+   "value": 6.9161,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-28",
+   "value": 6.9161,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-29",
+   "value": 6.9161,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-30",
+   "value": 6.9161,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-01-31",
+   "value": 6.9161,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-03",
+   "value": 7.0208,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-04",
+   "value": 6.9979,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-05",
+   "value": 6.972,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-06",
+   "value": 6.9694,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-07",
+   "value": 7.0003,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-10",
+   "value": 6.982,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-11",
+   "value": 6.965,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-12",
+   "value": 6.9708,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-13",
+   "value": 6.9759,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-14",
+   "value": 6.9859,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-18",
+   "value": 6.9949,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-19",
+   "value": 6.9975,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-20",
+   "value": 7.0225,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-21",
+   "value": 7.0255,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-24",
+   "value": 7.0286,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-25",
+   "value": 7.0128,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-26",
+   "value": 7.0214,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-27",
+   "value": 7.0036,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-02-28",
+   "value": 6.9906,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-02",
+   "value": 6.9595,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-03",
+   "value": 6.9579,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-04",
+   "value": 6.9244,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-05",
+   "value": 6.9366,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-06",
+   "value": 6.9298,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-09",
+   "value": 6.9448,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-10",
+   "value": 6.9549,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-11",
+   "value": 6.9595,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-12",
+   "value": 7.0282,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-13",
+   "value": 7.0079,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-16",
+   "value": 6.9913,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-17",
+   "value": 7.003,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-18",
+   "value": 7.0459,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-19",
+   "value": 7.1058,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-20",
+   "value": 7.095,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-23",
+   "value": 7.09,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-24",
+   "value": 7.061,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-25",
+   "value": 7.1099,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-26",
+   "value": 7.0709,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-27",
+   "value": 7.0942,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-30",
+   "value": 7.0986,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-03-31",
+   "value": 7.0808,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-01",
+   "value": 7.0989,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-02",
+   "value": 7.0857,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-03",
+   "value": 7.0908,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-06",
+   "value": 7.0895,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-07",
+   "value": 7.0448,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-08",
+   "value": 7.0649,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-09",
+   "value": 7.0428,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-10",
+   "value": 7.0341,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-13",
+   "value": 7.0501,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-14",
+   "value": 7.0479,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-15",
+   "value": 7.0664,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-16",
+   "value": 7.0778,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-17",
+   "value": 7.0711,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-20",
+   "value": 7.0721,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-21",
+   "value": 7.0914,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-22",
+   "value": 7.0831,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-23",
+   "value": 7.0654,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-24",
+   "value": 7.0813,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-27",
+   "value": 7.0848,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-28",
+   "value": 7.0776,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-29",
+   "value": 7.0755,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-04-30",
+   "value": 7.0622,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-01",
+   "value": 7.0622,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-04",
+   "value": 7.0622,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-05",
+   "value": 7.0622,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-06",
+   "value": 7.1031,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-07",
+   "value": 7.0825,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-08",
+   "value": 7.0732,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-11",
+   "value": 7.0972,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-12",
+   "value": 7.0816,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-13",
+   "value": 7.0911,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-14",
+   "value": 7.0935,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-15",
+   "value": 7.1013,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-18",
+   "value": 7.1086,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-19",
+   "value": 7.098,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-20",
+   "value": 7.0928,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-21",
+   "value": 7.1138,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-22",
+   "value": 7.1269,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-26",
+   "value": 7.134,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-27",
+   "value": 7.1681,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-28",
+   "value": 7.1447,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-05-29",
+   "value": 7.1348,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-01",
+   "value": 7.1263,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-02",
+   "value": 7.0992,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-03",
+   "value": 7.1115,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-04",
+   "value": 7.1075,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-05",
+   "value": 7.0808,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-08",
+   "value": 7.07,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-09",
+   "value": 7.0765,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-10",
+   "value": 7.0599,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-11",
+   "value": 7.064,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-12",
+   "value": 7.0825,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-15",
+   "value": 7.0887,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-16",
+   "value": 7.0854,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-17",
+   "value": 7.084,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-18",
+   "value": 7.0869,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-19",
+   "value": 7.0707,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-22",
+   "value": 7.0678,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-23",
+   "value": 7.0575,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-24",
+   "value": 7.077,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-25",
+   "value": 7.0768,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-26",
+   "value": 7.0768,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-29",
+   "value": 7.0794,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-06-30",
+   "value": 7.0651,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-01",
+   "value": 7.0703,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-02",
+   "value": 7.066,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-06",
+   "value": 7.0159,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-07",
+   "value": 7.0127,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-08",
+   "value": 7.0041,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-09",
+   "value": 6.9923,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-10",
+   "value": 6.999,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-13",
+   "value": 6.9959,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-14",
+   "value": 7.006,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-15",
+   "value": 6.9885,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-16",
+   "value": 6.9881,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-17",
+   "value": 6.9912,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-20",
+   "value": 6.9829,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-21",
+   "value": 6.98,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-22",
+   "value": 6.9988,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-23",
+   "value": 7.0034,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-24",
+   "value": 7.0168,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-27",
+   "value": 6.995,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-28",
+   "value": 6.9998,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-29",
+   "value": 7.0014,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-30",
+   "value": 7.008,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-07-31",
+   "value": 6.9744,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-03",
+   "value": 6.9799,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-04",
+   "value": 6.972,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-05",
+   "value": 6.9353,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-06",
+   "value": 6.952,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-07",
+   "value": 6.967,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-10",
+   "value": 6.9611,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-11",
+   "value": 6.9451,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-12",
+   "value": 6.9363,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-13",
+   "value": 6.944,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-14",
+   "value": 6.9501,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-17",
+   "value": 6.9318,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-18",
+   "value": 6.9215,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-19",
+   "value": 6.9192,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-20",
+   "value": 6.9143,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-21",
+   "value": 6.9179,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-24",
+   "value": 6.918,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-25",
+   "value": 6.9116,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-26",
+   "value": 6.8855,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-27",
+   "value": 6.8925,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-28",
+   "value": 6.8647,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-08-31",
+   "value": 6.8474,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-01",
+   "value": 6.8272,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-02",
+   "value": 6.8375,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-03",
+   "value": 6.8474,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-04",
+   "value": 6.8409,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-08",
+   "value": 6.8435,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-09",
+   "value": 6.8308,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-10",
+   "value": 6.8335,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-11",
+   "value": 6.833,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-14",
+   "value": 6.808,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-15",
+   "value": 6.7819,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-16",
+   "value": 6.7529,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-17",
+   "value": 6.7628,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-18",
+   "value": 6.7675,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-21",
+   "value": 6.8043,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-22",
+   "value": 6.7779,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-23",
+   "value": 6.8089,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-24",
+   "value": 6.8273,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-25",
+   "value": 6.822,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-28",
+   "value": 6.8106,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-29",
+   "value": 6.815,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-09-30",
+   "value": 6.7896,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-01",
+   "value": 6.7898,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-02",
+   "value": 6.7898,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-05",
+   "value": 6.7896,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-06",
+   "value": 6.7896,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-07",
+   "value": 6.7896,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-08",
+   "value": 6.7896,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-09",
+   "value": 6.6933,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-13",
+   "value": 6.7452,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-14",
+   "value": 6.7136,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-15",
+   "value": 6.7233,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-16",
+   "value": 6.6962,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-19",
+   "value": 6.6803,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-20",
+   "value": 6.6754,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-21",
+   "value": 6.6503,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-22",
+   "value": 6.6821,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-23",
+   "value": 6.6861,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-26",
+   "value": 6.7119,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-27",
+   "value": 6.7044,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-28",
+   "value": 6.7279,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-29",
+   "value": 6.714,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-10-30",
+   "value": 6.6919,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-02",
+   "value": 6.6899,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-03",
+   "value": 6.6759,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-04",
+   "value": 6.6504,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-05",
+   "value": 6.6027,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-06",
+   "value": 6.608,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-09",
+   "value": 6.628,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-10",
+   "value": 6.6146,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-12",
+   "value": 6.6114,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-13",
+   "value": 6.6039,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-16",
+   "value": 6.583,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-17",
+   "value": 6.5556,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-18",
+   "value": 6.5588,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-19",
+   "value": 6.5823,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-20",
+   "value": 6.5608,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-23",
+   "value": 6.585,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-24",
+   "value": 6.59,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-25",
+   "value": 6.575,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-11-30",
+   "value": 6.576,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-01",
+   "value": 6.5705,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-02",
+   "value": 6.5622,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-03",
+   "value": 6.5418,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-04",
+   "value": 6.5301,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-07",
+   "value": 6.5295,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-08",
+   "value": 6.5307,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-09",
+   "value": 6.541,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-10",
+   "value": 6.5419,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-11",
+   "value": 6.5445,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-14",
+   "value": 6.548,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-15",
+   "value": 6.5388,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-16",
+   "value": 6.5323,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-17",
+   "value": 6.5321,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-18",
+   "value": 6.5395,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-21",
+   "value": 6.5493,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-22",
+   "value": 6.5426,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-23",
+   "value": 6.54,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-28",
+   "value": 6.5346,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-29",
+   "value": 6.53,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-30",
+   "value": 6.5208,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2020-12-31",
+   "value": 6.525,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-04",
+   "value": 6.4601,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-05",
+   "value": 6.455,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-06",
+   "value": 6.4617,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-07",
+   "value": 6.476,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-08",
+   "value": 6.475,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-11",
+   "value": 6.4795,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-12",
+   "value": 6.461,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-13",
+   "value": 6.4677,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-14",
+   "value": 6.4736,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-15",
+   "value": 6.48,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-19",
+   "value": 6.4777,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-21",
+   "value": 6.4595,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-22",
+   "value": 6.481,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-25",
+   "value": 6.4784,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-26",
+   "value": 6.4635,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-27",
+   "value": 6.4822,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-28",
+   "value": 6.4491,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-01-29",
+   "value": 6.4282,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-01",
+   "value": 6.4669,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-02",
+   "value": 6.457,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-03",
+   "value": 6.4614,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-04",
+   "value": 6.4715,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-05",
+   "value": 6.4664,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-08",
+   "value": 6.4475,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-09",
+   "value": 6.4344,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-10",
+   "value": 6.4576,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-11",
+   "value": 6.4567,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-12",
+   "value": 6.4567,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-16",
+   "value": 6.4567,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-17",
+   "value": 6.4567,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-18",
+   "value": 6.4869,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-19",
+   "value": 6.4555,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-22",
+   "value": 6.4625,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-23",
+   "value": 6.464,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-24",
+   "value": 6.4556,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-25",
+   "value": 6.4541,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-02-26",
+   "value": 6.473,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-01",
+   "value": 6.4648,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-02",
+   "value": 6.4702,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-03",
+   "value": 6.4675,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-04",
+   "value": 6.4694,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-05",
+   "value": 6.496,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-08",
+   "value": 6.525,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-09",
+   "value": 6.505,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-10",
+   "value": 6.505,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-11",
+   "value": 6.4932,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-12",
+   "value": 6.5081,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-15",
+   "value": 6.4996,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-16",
+   "value": 6.5052,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-17",
+   "value": 6.503,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-18",
+   "value": 6.5054,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-19",
+   "value": 6.507,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-22",
+   "value": 6.507,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-23",
+   "value": 6.516,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-24",
+   "value": 6.523,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-25",
+   "value": 6.5452,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-26",
+   "value": 6.5412,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-29",
+   "value": 6.5696,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-30",
+   "value": 6.5716,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-03-31",
+   "value": 6.5518,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-01",
+   "value": 6.5645,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-02",
+   "value": 6.5646,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-05",
+   "value": 6.5649,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-06",
+   "value": 6.537,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-07",
+   "value": 6.5415,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-08",
+   "value": 6.5505,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-09",
+   "value": 6.5522,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-12",
+   "value": 6.5475,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-13",
+   "value": 6.5431,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-14",
+   "value": 6.5292,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-15",
+   "value": 6.522,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-16",
+   "value": 6.5203,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-19",
+   "value": 6.5085,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-20",
+   "value": 6.4981,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-21",
+   "value": 6.4903,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-22",
+   "value": 6.491,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-23",
+   "value": 6.4945,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-26",
+   "value": 6.4844,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-27",
+   "value": 6.483,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-28",
+   "value": 6.4771,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-29",
+   "value": 6.471,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-04-30",
+   "value": 6.4749,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-03",
+   "value": 6.4749,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-04",
+   "value": 6.4749,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-05",
+   "value": 6.4749,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-06",
+   "value": 6.4635,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-07",
+   "value": 6.431,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-10",
+   "value": 6.4156,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-11",
+   "value": 6.4285,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-12",
+   "value": 6.4566,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-13",
+   "value": 6.4506,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-14",
+   "value": 6.4367,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-17",
+   "value": 6.4388,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-18",
+   "value": 6.425,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-19",
+   "value": 6.4342,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-20",
+   "value": 6.4339,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-21",
+   "value": 6.4339,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-24",
+   "value": 6.4177,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-25",
+   "value": 6.41,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-26",
+   "value": 6.3905,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-27",
+   "value": 6.3824,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-05-28",
+   "value": 6.3674,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-01",
+   "value": 6.3796,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-02",
+   "value": 6.3805,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-03",
+   "value": 6.4036,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-04",
+   "value": 6.3945,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-07",
+   "value": 6.3963,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-08",
+   "value": 6.4,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-09",
+   "value": 6.3865,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-10",
+   "value": 6.3929,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-11",
+   "value": 6.3967,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-14",
+   "value": 6.3979,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-15",
+   "value": 6.4052,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-16",
+   "value": 6.3969,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-17",
+   "value": 6.4477,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-18",
+   "value": 6.4525,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-21",
+   "value": 6.4659,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-22",
+   "value": 6.4811,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-23",
+   "value": 6.4727,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-24",
+   "value": 6.4701,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-25",
+   "value": 6.4545,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-28",
+   "value": 6.4555,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-29",
+   "value": 6.4635,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-06-30",
+   "value": 6.4566,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-01",
+   "value": 6.4679,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-02",
+   "value": 6.4721,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-06",
+   "value": 6.4786,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-07",
+   "value": 6.4718,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-08",
+   "value": 6.4898,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-09",
+   "value": 6.4788,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-12",
+   "value": 6.4751,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-13",
+   "value": 6.4685,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-14",
+   "value": 6.4688,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-15",
+   "value": 6.46,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-16",
+   "value": 6.4785,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-19",
+   "value": 6.4893,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-20",
+   "value": 6.4845,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-21",
+   "value": 6.4664,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-22",
+   "value": 6.47,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-23",
+   "value": 6.4808,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-26",
+   "value": 6.4825,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-27",
+   "value": 6.5104,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-28",
+   "value": 6.4905,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-29",
+   "value": 6.4562,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-07-30",
+   "value": 6.4609,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-02",
+   "value": 6.462,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-03",
+   "value": 6.47,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-04",
+   "value": 6.4655,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-05",
+   "value": 6.4608,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-06",
+   "value": 6.4825,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-09",
+   "value": 6.4857,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-10",
+   "value": 6.4852,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-11",
+   "value": 6.4783,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-12",
+   "value": 6.4782,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-13",
+   "value": 6.4768,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-16",
+   "value": 6.4742,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-17",
+   "value": 6.4854,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-18",
+   "value": 6.4841,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-19",
+   "value": 6.4942,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-20",
+   "value": 6.5012,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-23",
+   "value": 6.4805,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-24",
+   "value": 6.471,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-25",
+   "value": 6.4756,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-26",
+   "value": 6.4809,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-27",
+   "value": 6.4711,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-30",
+   "value": 6.4658,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-08-31",
+   "value": 6.4604,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-01",
+   "value": 6.4586,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-02",
+   "value": 6.456,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-03",
+   "value": 6.4528,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-07",
+   "value": 6.4662,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-08",
+   "value": 6.4612,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-09",
+   "value": 6.4547,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-10",
+   "value": 6.444,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-13",
+   "value": 6.4511,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-14",
+   "value": 6.4382,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-15",
+   "value": 6.432,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-16",
+   "value": 6.4566,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-17",
+   "value": 6.4655,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-20",
+   "value": 6.4651,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-21",
+   "value": 6.4651,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-22",
+   "value": 6.4611,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-23",
+   "value": 6.459,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-24",
+   "value": 6.466,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-27",
+   "value": 6.456,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-28",
+   "value": 6.4595,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-29",
+   "value": 6.4702,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-09-30",
+   "value": 6.4434,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-01",
+   "value": 6.4434,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-04",
+   "value": 6.4434,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-05",
+   "value": 6.4434,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-06",
+   "value": 6.4434,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-07",
+   "value": 6.4434,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-08",
+   "value": 6.4435,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-12",
+   "value": 6.4485,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-13",
+   "value": 6.4262,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-14",
+   "value": 6.438,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-15",
+   "value": 6.434,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-18",
+   "value": 6.429,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-19",
+   "value": 6.3822,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-20",
+   "value": 6.3936,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-21",
+   "value": 6.3925,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-22",
+   "value": 6.3839,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-25",
+   "value": 6.3856,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-26",
+   "value": 6.382,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-27",
+   "value": 6.3915,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-28",
+   "value": 6.3917,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-10-29",
+   "value": 6.405,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-01",
+   "value": 6.3972,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-02",
+   "value": 6.3995,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-03",
+   "value": 6.4061,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-04",
+   "value": 6.397,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-05",
+   "value": 6.3961,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-08",
+   "value": 6.3902,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-09",
+   "value": 6.3916,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-10",
+   "value": 6.3882,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-12",
+   "value": 6.3787,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-15",
+   "value": 6.3824,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-16",
+   "value": 6.3919,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-17",
+   "value": 6.3775,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-18",
+   "value": 6.3851,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-19",
+   "value": 6.3863,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-22",
+   "value": 6.3842,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-23",
+   "value": 6.391,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-24",
+   "value": 6.3917,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-26",
+   "value": 6.3924,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-29",
+   "value": 6.3875,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-11-30",
+   "value": 6.364,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-01",
+   "value": 6.3641,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-02",
+   "value": 6.3763,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-03",
+   "value": 6.3758,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-06",
+   "value": 6.3756,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-07",
+   "value": 6.3657,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-08",
+   "value": 6.3435,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-09",
+   "value": 6.3772,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-10",
+   "value": 6.3685,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-13",
+   "value": 6.3659,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-14",
+   "value": 6.3671,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-15",
+   "value": 6.3673,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-16",
+   "value": 6.3674,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-17",
+   "value": 6.3748,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-20",
+   "value": 6.3756,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-21",
+   "value": 6.3716,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-22",
+   "value": 6.3695,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-23",
+   "value": 6.3696,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-27",
+   "value": 6.3705,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-28",
+   "value": 6.3684,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-29",
+   "value": 6.368,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2021-12-30",
+   "value": 6.3726,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-03",
+   "value": 6.355,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-04",
+   "value": 6.3721,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-05",
+   "value": 6.364,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-06",
+   "value": 6.3822,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-07",
+   "value": 6.3769,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-10",
+   "value": 6.3756,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-11",
+   "value": 6.3735,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-12",
+   "value": 6.358,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-13",
+   "value": 6.3595,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-14",
+   "value": 6.3524,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-18",
+   "value": 6.3525,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-19",
+   "value": 6.3447,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-20",
+   "value": 6.3406,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-21",
+   "value": 6.3385,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-24",
+   "value": 6.3304,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-25",
+   "value": 6.3257,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-26",
+   "value": 6.3206,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-27",
+   "value": 6.3677,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-28",
+   "value": 6.3605,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-01-31",
+   "value": 6.361,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-01",
+   "value": 6.361,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-02",
+   "value": 6.361,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-03",
+   "value": 6.361,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-04",
+   "value": 6.361,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-07",
+   "value": 6.361,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-08",
+   "value": 6.366,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-09",
+   "value": 6.3619,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-10",
+   "value": 6.3526,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-11",
+   "value": 6.354,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-14",
+   "value": 6.3567,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-15",
+   "value": 6.3385,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-16",
+   "value": 6.3366,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-17",
+   "value": 6.3381,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-18",
+   "value": 6.3251,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-22",
+   "value": 6.326,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-23",
+   "value": 6.3134,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-24",
+   "value": 6.3283,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-25",
+   "value": 6.3169,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-02-28",
+   "value": 6.3084,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-01",
+   "value": 6.3116,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-02",
+   "value": 6.321,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-03",
+   "value": 6.3195,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-04",
+   "value": 6.3188,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-07",
+   "value": 6.3194,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-08",
+   "value": 6.3178,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-09",
+   "value": 6.3174,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-10",
+   "value": 6.3212,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-11",
+   "value": 6.3389,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-14",
+   "value": 6.3645,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-15",
+   "value": 6.3696,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-16",
+   "value": 6.351,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-17",
+   "value": 6.3459,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-18",
+   "value": 6.3609,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-21",
+   "value": 6.3552,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-22",
+   "value": 6.366,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-23",
+   "value": 6.372,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-24",
+   "value": 6.367,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-25",
+   "value": 6.3658,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-28",
+   "value": 6.3714,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-29",
+   "value": 6.3635,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-30",
+   "value": 6.347,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-03-31",
+   "value": 6.3393,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-01",
+   "value": 6.3625,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-04",
+   "value": 6.3619,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-05",
+   "value": 6.3619,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-06",
+   "value": 6.359,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-07",
+   "value": 6.36,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-08",
+   "value": 6.3643,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-11",
+   "value": 6.3692,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-12",
+   "value": 6.3651,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-13",
+   "value": 6.3678,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-14",
+   "value": 6.3775,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-15",
+   "value": 6.3705,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-18",
+   "value": 6.363,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-19",
+   "value": 6.393,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-20",
+   "value": 6.4188,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-21",
+   "value": 6.45,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-22",
+   "value": 6.501,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-25",
+   "value": 6.5585,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-26",
+   "value": 6.5552,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-27",
+   "value": 6.5595,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-28",
+   "value": 6.6243,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-04-29",
+   "value": 6.608,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-02",
+   "value": 6.6079,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-03",
+   "value": 6.6079,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-04",
+   "value": 6.6079,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-05",
+   "value": 6.6535,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-06",
+   "value": 6.6651,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-09",
+   "value": 6.7295,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-10",
+   "value": 6.7343,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-11",
+   "value": 6.7186,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-12",
+   "value": 6.786,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-13",
+   "value": 6.788,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-16",
+   "value": 6.7852,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-17",
+   "value": 6.7361,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-18",
+   "value": 6.754,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-19",
+   "value": 6.7109,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-20",
+   "value": 6.6921,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-23",
+   "value": 6.649,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-24",
+   "value": 6.653,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-25",
+   "value": 6.6916,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-26",
+   "value": 6.738,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-27",
+   "value": 6.698,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-05-31",
+   "value": 6.6715,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-01",
+   "value": 6.6858,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-02",
+   "value": 6.6596,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-03",
+   "value": 6.6595,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-06",
+   "value": 6.6534,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-07",
+   "value": 6.6675,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-08",
+   "value": 6.6825,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-09",
+   "value": 6.6915,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-10",
+   "value": 6.7081,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-13",
+   "value": 6.753,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-14",
+   "value": 6.7395,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-15",
+   "value": 6.7128,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-16",
+   "value": 6.703,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-17",
+   "value": 6.716,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-21",
+   "value": 6.688,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-22",
+   "value": 6.6983,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-23",
+   "value": 6.698,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-24",
+   "value": 6.6878,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-27",
+   "value": 6.6899,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-28",
+   "value": 6.707,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-29",
+   "value": 6.6997,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-06-30",
+   "value": 6.6981,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-01",
+   "value": 6.7,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-05",
+   "value": 6.7192,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-06",
+   "value": 6.707,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-07",
+   "value": 6.7005,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-08",
+   "value": 6.6945,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-11",
+   "value": 6.7175,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-12",
+   "value": 6.7234,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-13",
+   "value": 6.7175,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-14",
+   "value": 6.7542,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-15",
+   "value": 6.7565,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-18",
+   "value": 6.742,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-19",
+   "value": 6.743,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-20",
+   "value": 6.754,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-21",
+   "value": 6.7655,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-22",
+   "value": 6.75,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-25",
+   "value": 6.7499,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-26",
+   "value": 6.7616,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-27",
+   "value": 6.757,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-28",
+   "value": 6.7465,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-07-29",
+   "value": 6.7433,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-01",
+   "value": 6.7674,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-02",
+   "value": 6.7499,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-03",
+   "value": 6.7565,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-04",
+   "value": 6.7485,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-05",
+   "value": 6.7607,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-08",
+   "value": 6.7505,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-09",
+   "value": 6.7525,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-10",
+   "value": 6.723,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-11",
+   "value": 6.7445,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-12",
+   "value": 6.7425,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-15",
+   "value": 6.7715,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-16",
+   "value": 6.7875,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-17",
+   "value": 6.7805,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-18",
+   "value": 6.7855,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-19",
+   "value": 6.8164,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-22",
+   "value": 6.8476,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-23",
+   "value": 6.8476,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-24",
+   "value": 6.8581,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-25",
+   "value": 6.8477,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-26",
+   "value": 6.8715,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-29",
+   "value": 6.9067,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-30",
+   "value": 6.91,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-08-31",
+   "value": 6.889,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-01",
+   "value": 6.9066,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-02",
+   "value": 6.8985,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-06",
+   "value": 6.9532,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-07",
+   "value": 6.965,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-08",
+   "value": 6.9562,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-09",
+   "value": 6.924,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-12",
+   "value": 6.9265,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-13",
+   "value": 6.9245,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-14",
+   "value": 6.9612,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-15",
+   "value": 6.9934,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-16",
+   "value": 6.9799,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-19",
+   "value": 7.005,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-20",
+   "value": 7.0176,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-21",
+   "value": 7.0479,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-22",
+   "value": 7.0772,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-23",
+   "value": 7.1266,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-26",
+   "value": 7.1384,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-27",
+   "value": 7.176,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-28",
+   "value": 7.199,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-29",
+   "value": 7.1196,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-09-30",
+   "value": 7.1135,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-03",
+   "value": 7.1103,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-04",
+   "value": 7.1103,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-05",
+   "value": 7.1103,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-06",
+   "value": 7.1103,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-07",
+   "value": 7.1103,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-11",
+   "value": 7.1639,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-12",
+   "value": 7.172,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-13",
+   "value": 7.17,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-14",
+   "value": 7.1895,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-17",
+   "value": 7.1946,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-18",
+   "value": 7.2001,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-19",
+   "value": 7.228,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-20",
+   "value": 7.2129,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-21",
+   "value": 7.2399,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-24",
+   "value": 7.2629,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-25",
+   "value": 7.2688,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-26",
+   "value": 7.171,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-27",
+   "value": 7.2239,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-28",
+   "value": 7.2499,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-10-31",
+   "value": 7.3048,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-01",
+   "value": 7.273,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-02",
+   "value": 7.289,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-03",
+   "value": 7.3,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-04",
+   "value": 7.2996,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-07",
+   "value": 7.2266,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-08",
+   "value": 7.2485,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-09",
+   "value": 7.2401,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-10",
+   "value": 7.184,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-14",
+   "value": 7.071,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-15",
+   "value": 7.044,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-16",
+   "value": 7.0964,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-17",
+   "value": 7.1551,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-18",
+   "value": 7.1192,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-21",
+   "value": 7.164,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-22",
+   "value": 7.1388,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-23",
+   "value": 7.158,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-25",
+   "value": 7.1642,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-28",
+   "value": 7.2074,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-29",
+   "value": 7.1568,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-11-30",
+   "value": 7.0879,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-01",
+   "value": 7.0424,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-02",
+   "value": 7.019,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-05",
+   "value": 6.961,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-06",
+   "value": 6.9935,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-07",
+   "value": 6.9702,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-08",
+   "value": 6.9649,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-09",
+   "value": 6.9559,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-12",
+   "value": 6.9773,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-13",
+   "value": 6.943,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-14",
+   "value": 6.9498,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-15",
+   "value": 6.9716,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-16",
+   "value": 6.9708,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-19",
+   "value": 6.9772,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-20",
+   "value": 6.96,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-21",
+   "value": 6.981,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-22",
+   "value": 6.9829,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-23",
+   "value": 6.988,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-27",
+   "value": 6.96,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-28",
+   "value": 6.9774,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-29",
+   "value": 6.9625,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2022-12-30",
+   "value": 6.8972,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-03",
+   "value": 6.9135,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-04",
+   "value": 6.8875,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-05",
+   "value": 6.88,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-06",
+   "value": 6.837,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-09",
+   "value": 6.77,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-10",
+   "value": 6.777,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-11",
+   "value": 6.77,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-12",
+   "value": 6.7365,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-13",
+   "value": 6.701,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-17",
+   "value": 6.7723,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-18",
+   "value": 6.7534,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-19",
+   "value": 6.7738,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-20",
+   "value": 6.7825,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-23",
+   "value": 6.7899,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-24",
+   "value": 6.7899,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-25",
+   "value": 6.7899,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-26",
+   "value": 6.7899,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-27",
+   "value": 6.7899,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-30",
+   "value": 6.7501,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-01-31",
+   "value": 6.754,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-01",
+   "value": 6.7406,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-02",
+   "value": 6.7266,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-03",
+   "value": 6.7733,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-06",
+   "value": 6.7918,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-07",
+   "value": 6.791,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-08",
+   "value": 6.789,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-09",
+   "value": 6.7782,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-10",
+   "value": 6.8106,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-13",
+   "value": 6.8198,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-14",
+   "value": 6.8255,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-15",
+   "value": 6.851,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-16",
+   "value": 6.859,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-17",
+   "value": 6.8661,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-21",
+   "value": 6.87,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-22",
+   "value": 6.8908,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-23",
+   "value": 6.9075,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-24",
+   "value": 6.9545,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-27",
+   "value": 6.945,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-02-28",
+   "value": 6.9325,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-01",
+   "value": 6.8656,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-02",
+   "value": 6.9122,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-03",
+   "value": 6.9048,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-06",
+   "value": 6.9295,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-07",
+   "value": 6.9605,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-08",
+   "value": 6.9496,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-09",
+   "value": 6.963,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-10",
+   "value": 6.9025,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-13",
+   "value": 6.8455,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-14",
+   "value": 6.868,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-15",
+   "value": 6.9005,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-16",
+   "value": 6.8965,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-17",
+   "value": 6.887,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-20",
+   "value": 6.877,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-21",
+   "value": 6.883,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-22",
+   "value": 6.8802,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-23",
+   "value": 6.8188,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-24",
+   "value": 6.8675,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-27",
+   "value": 6.8834,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-28",
+   "value": 6.8725,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-29",
+   "value": 6.8862,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-30",
+   "value": 6.87,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-03-31",
+   "value": 6.8676,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-03",
+   "value": 6.8776,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-04",
+   "value": 6.878,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-05",
+   "value": 6.8781,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-06",
+   "value": 6.875,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-07",
+   "value": 6.875,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-10",
+   "value": 6.8807,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-11",
+   "value": 6.8866,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-12",
+   "value": 6.873,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-13",
+   "value": 6.8677,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-14",
+   "value": 6.869,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-17",
+   "value": 6.8786,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-18",
+   "value": 6.8755,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-19",
+   "value": 6.8851,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-20",
+   "value": 6.8725,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-21",
+   "value": 6.892,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-24",
+   "value": 6.8958,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-25",
+   "value": 6.932,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-26",
+   "value": 6.9261,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-27",
+   "value": 6.922,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-04-28",
+   "value": 6.911,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-01",
+   "value": 6.9164,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-02",
+   "value": 6.9164,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-03",
+   "value": 6.9164,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-04",
+   "value": 6.9094,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-05",
+   "value": 6.9101,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-08",
+   "value": 6.9125,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-09",
+   "value": 6.9201,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-10",
+   "value": 6.9321,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-11",
+   "value": 6.948,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-12",
+   "value": 6.9575,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-15",
+   "value": 6.952,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-16",
+   "value": 6.9751,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-17",
+   "value": 6.9981,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-18",
+   "value": 7.0355,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-19",
+   "value": 7.006,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-22",
+   "value": 7.0351,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-23",
+   "value": 7.049,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-24",
+   "value": 7.0585,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-25",
+   "value": 7.0775,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-26",
+   "value": 7.063,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-30",
+   "value": 7.0792,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-05-31",
+   "value": 7.11,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-01",
+   "value": 7.0934,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-02",
+   "value": 7.0827,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-05",
+   "value": 7.105,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-06",
+   "value": 7.119,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-07",
+   "value": 7.1287,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-08",
+   "value": 7.1109,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-09",
+   "value": 7.1273,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-12",
+   "value": 7.1437,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-13",
+   "value": 7.1585,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-14",
+   "value": 7.148,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-15",
+   "value": 7.13,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-16",
+   "value": 7.125,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-20",
+   "value": 7.1811,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-21",
+   "value": 7.1779,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-22",
+   "value": 7.1777,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-23",
+   "value": 7.1777,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-26",
+   "value": 7.2364,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-27",
+   "value": 7.2193,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-28",
+   "value": 7.2436,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-29",
+   "value": 7.2515,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-06-30",
+   "value": 7.2513,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-03",
+   "value": 7.24,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-05",
+   "value": 7.2465,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-06",
+   "value": 7.25,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-07",
+   "value": 7.2205,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-10",
+   "value": 7.2315,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-11",
+   "value": 7.209,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-12",
+   "value": 7.1656,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-13",
+   "value": 7.15,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-14",
+   "value": 7.1403,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-17",
+   "value": 7.1711,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-18",
+   "value": 7.1786,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-19",
+   "value": 7.226,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-20",
+   "value": 7.1761,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-21",
+   "value": 7.1861,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-24",
+   "value": 7.1855,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-25",
+   "value": 7.134,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-26",
+   "value": 7.1503,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-27",
+   "value": 7.173,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-28",
+   "value": 7.1488,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-07-31",
+   "value": 7.1426,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-01",
+   "value": 7.1775,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-02",
+   "value": 7.192,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-03",
+   "value": 7.1651,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-04",
+   "value": 7.1709,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-07",
+   "value": 7.1895,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-08",
+   "value": 7.216,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-09",
+   "value": 7.2085,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-10",
+   "value": 7.2165,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-11",
+   "value": 7.2367,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-14",
+   "value": 7.2585,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-15",
+   "value": 7.2817,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-16",
+   "value": 7.2985,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-17",
+   "value": 7.291,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-18",
+   "value": 7.28,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-21",
+   "value": 7.2865,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-22",
+   "value": 7.293,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-23",
+   "value": 7.2771,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-24",
+   "value": 7.2786,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-25",
+   "value": 7.289,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-28",
+   "value": 7.29,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-29",
+   "value": 7.2796,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-30",
+   "value": 7.2839,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-08-31",
+   "value": 7.2582,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-01",
+   "value": 7.2606,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-05",
+   "value": 7.3018,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-06",
+   "value": 7.316,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-07",
+   "value": 7.3287,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-08",
+   "value": 7.343,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-11",
+   "value": 7.2882,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-12",
+   "value": 7.2911,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-13",
+   "value": 7.27,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-14",
+   "value": 7.277,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-15",
+   "value": 7.2744,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-18",
+   "value": 7.2915,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-19",
+   "value": 7.2964,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-20",
+   "value": 7.287,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-21",
+   "value": 7.3066,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-22",
+   "value": 7.298,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-25",
+   "value": 7.311,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-26",
+   "value": 7.31,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-27",
+   "value": 7.3105,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-28",
+   "value": 7.301,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-09-29",
+   "value": 7.296,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-02",
+   "value": 7.296,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-03",
+   "value": 7.296,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-04",
+   "value": 7.296,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-05",
+   "value": 7.296,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-06",
+   "value": 7.296,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-10",
+   "value": 7.2948,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-11",
+   "value": 7.2992,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-12",
+   "value": 7.3019,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-13",
+   "value": 7.3049,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-16",
+   "value": 7.3105,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-17",
+   "value": 7.3105,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-18",
+   "value": 7.3161,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-19",
+   "value": 7.3126,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-20",
+   "value": 7.3155,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-23",
+   "value": 7.3158,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-24",
+   "value": 7.309,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-25",
+   "value": 7.3165,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-26",
+   "value": 7.315,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-27",
+   "value": 7.3171,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-30",
+   "value": 7.3133,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-10-31",
+   "value": 7.3166,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-01",
+   "value": 7.3175,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-02",
+   "value": 7.316,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-03",
+   "value": 7.3005,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-06",
+   "value": 7.2695,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-07",
+   "value": 7.2788,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-08",
+   "value": 7.28,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-09",
+   "value": 7.2835,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-13",
+   "value": 7.289,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-14",
+   "value": 7.253,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-15",
+   "value": 7.2466,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-16",
+   "value": 7.2416,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-17",
+   "value": 7.212,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-20",
+   "value": 7.168,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-21",
+   "value": 7.1352,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-22",
+   "value": 7.155,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-24",
+   "value": 7.1488,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-27",
+   "value": 7.1528,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-28",
+   "value": 7.138,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-29",
+   "value": 7.13,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-11-30",
+   "value": 7.136,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-01",
+   "value": 7.1386,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-04",
+   "value": 7.1424,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-05",
+   "value": 7.1444,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-06",
+   "value": 7.158,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-07",
+   "value": 7.1515,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-08",
+   "value": 7.1645,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-11",
+   "value": 7.1765,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-12",
+   "value": 7.1755,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-13",
+   "value": 7.1725,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-14",
+   "value": 7.1088,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-15",
+   "value": 7.1179,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-18",
+   "value": 7.1297,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-19",
+   "value": 7.1287,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-20",
+   "value": 7.1355,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-21",
+   "value": 7.1381,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-22",
+   "value": 7.1315,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-26",
+   "value": 7.1432,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-27",
+   "value": 7.1405,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-28",
+   "value": 7.1065,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2023-12-29",
+   "value": 7.0999,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-02",
+   "value": 7.1426,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-03",
+   "value": 7.1497,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-04",
+   "value": 7.1589,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-05",
+   "value": 7.145,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-08",
+   "value": 7.154,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-09",
+   "value": 7.1675,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-10",
+   "value": 7.1711,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-11",
+   "value": 7.167,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-12",
+   "value": 7.1665,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-16",
+   "value": 7.1874,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-17",
+   "value": 7.196,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-18",
+   "value": 7.1961,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-19",
+   "value": 7.1931,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-22",
+   "value": 7.192,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-23",
+   "value": 7.172,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-24",
+   "value": 7.158,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-25",
+   "value": 7.169,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-26",
+   "value": 7.1763,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-29",
+   "value": 7.1798,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-30",
+   "value": 7.1755,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-01-31",
+   "value": 7.1673,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-01",
+   "value": 7.1799,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-02",
+   "value": 7.192,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-05",
+   "value": 7.1982,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-06",
+   "value": 7.1908,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-07",
+   "value": 7.1943,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-08",
+   "value": 7.1965,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-09",
+   "value": 7.1929,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-12",
+   "value": 7.1928,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-13",
+   "value": 7.1928,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-14",
+   "value": 7.1928,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-15",
+   "value": 7.1928,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-16",
+   "value": 7.1928,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-20",
+   "value": 7.1905,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-21",
+   "value": 7.1891,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-22",
+   "value": 7.1944,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-23",
+   "value": 7.197,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-26",
+   "value": 7.1972,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-27",
+   "value": 7.1977,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-28",
+   "value": 7.1976,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-02-29",
+   "value": 7.1977,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-01",
+   "value": 7.196,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-04",
+   "value": 7.1987,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-05",
+   "value": 7.1965,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-06",
+   "value": 7.1977,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-07",
+   "value": 7.1925,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-08",
+   "value": 7.1855,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-11",
+   "value": 7.182,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-12",
+   "value": 7.1804,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-13",
+   "value": 7.1875,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-14",
+   "value": 7.1932,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-15",
+   "value": 7.1953,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-18",
+   "value": 7.1981,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-19",
+   "value": 7.1991,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-20",
+   "value": 7.1992,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-21",
+   "value": 7.1993,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-22",
+   "value": 7.2289,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-25",
+   "value": 7.2102,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-26",
+   "value": 7.2176,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-27",
+   "value": 7.227,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-28",
+   "value": 7.2262,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-03-29",
+   "value": 7.2203,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-01",
+   "value": 7.2308,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-02",
+   "value": 7.232,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-03",
+   "value": 7.233,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-04",
+   "value": 7.2339,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-05",
+   "value": 7.2339,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-08",
+   "value": 7.2305,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-09",
+   "value": 7.2316,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-10",
+   "value": 7.2341,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-11",
+   "value": 7.2373,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-12",
+   "value": 7.2374,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-15",
+   "value": 7.2382,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-16",
+   "value": 7.2383,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-17",
+   "value": 7.2389,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-18",
+   "value": 7.2382,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-19",
+   "value": 7.2403,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-22",
+   "value": 7.2403,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-23",
+   "value": 7.2445,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-24",
+   "value": 7.246,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-25",
+   "value": 7.246,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-26",
+   "value": 7.2464,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-29",
+   "value": 7.2318,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-04-30",
+   "value": 7.2401,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-01",
+   "value": 7.2405,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-02",
+   "value": 7.2405,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-03",
+   "value": 7.2405,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-06",
+   "value": 7.2071,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-07",
+   "value": 7.2185,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-08",
+   "value": 7.2185,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-09",
+   "value": 7.2198,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-10",
+   "value": 7.226,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-13",
+   "value": 7.2325,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-14",
+   "value": 7.2335,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-15",
+   "value": 7.219,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-16",
+   "value": 7.2181,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-17",
+   "value": 7.2233,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-20",
+   "value": 7.2344,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-21",
+   "value": 7.2376,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-22",
+   "value": 7.2405,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-23",
+   "value": 7.2421,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-24",
+   "value": 7.2425,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-28",
+   "value": 7.2451,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-29",
+   "value": 7.2494,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-30",
+   "value": 7.2493,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-05-31",
+   "value": 7.241,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-03",
+   "value": 7.242,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-04",
+   "value": 7.2393,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-05",
+   "value": 7.2475,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-06",
+   "value": 7.2451,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-07",
+   "value": 7.2466,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-10",
+   "value": 7.2475,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-11",
+   "value": 7.2544,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-12",
+   "value": 7.2544,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-13",
+   "value": 7.2519,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-14",
+   "value": 7.2557,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-17",
+   "value": 7.2561,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-18",
+   "value": 7.2543,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-20",
+   "value": 7.2604,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-21",
+   "value": 7.2609,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-24",
+   "value": 7.2586,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-25",
+   "value": 7.2629,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-26",
+   "value": 7.2666,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-27",
+   "value": 7.2688,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-06-28",
+   "value": 7.2672,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-01",
+   "value": 7.2683,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-02",
+   "value": 7.2712,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-03",
+   "value": 7.2699,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-05",
+   "value": 7.268,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-08",
+   "value": 7.2683,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-09",
+   "value": 7.2725,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-10",
+   "value": 7.2758,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-11",
+   "value": 7.2573,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-12",
+   "value": 7.2495,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-15",
+   "value": 7.2592,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-16",
+   "value": 7.2685,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-17",
+   "value": 7.2607,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-18",
+   "value": 7.26,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-19",
+   "value": 7.2695,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-22",
+   "value": 7.2736,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-23",
+   "value": 7.2748,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-24",
+   "value": 7.2622,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-25",
+   "value": 7.231,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-26",
+   "value": 7.2502,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-29",
+   "value": 7.2597,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-30",
+   "value": 7.2511,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-07-31",
+   "value": 7.2193,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-01",
+   "value": 7.2441,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-02",
+   "value": 7.16,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-05",
+   "value": 7.13,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-06",
+   "value": 7.1563,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-07",
+   "value": 7.176,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-08",
+   "value": 7.1747,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-09",
+   "value": 7.166,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-12",
+   "value": 7.1744,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-13",
+   "value": 7.1558,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-14",
+   "value": 7.1382,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-15",
+   "value": 7.1734,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-16",
+   "value": 7.1644,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-19",
+   "value": 7.1393,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-20",
+   "value": 7.132,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-21",
+   "value": 7.1344,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-22",
+   "value": 7.144,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-23",
+   "value": 7.1244,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-26",
+   "value": 7.1212,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-27",
+   "value": 7.1244,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-28",
+   "value": 7.1245,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-29",
+   "value": 7.0972,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-08-30",
+   "value": 7.09,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-03",
+   "value": 7.1209,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-04",
+   "value": 7.1119,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-05",
+   "value": 7.0921,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-06",
+   "value": 7.0876,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-09",
+   "value": 7.1133,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-10",
+   "value": 7.1205,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-11",
+   "value": 7.1192,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-12",
+   "value": 7.1173,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-13",
+   "value": 7.093,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-16",
+   "value": 7.0958,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-17",
+   "value": 7.0958,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-18",
+   "value": 7.0812,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-19",
+   "value": 7.0675,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-20",
+   "value": 7.0505,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-23",
+   "value": 7.0508,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-24",
+   "value": 7.0318,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-25",
+   "value": 7.0315,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-26",
+   "value": 7.0106,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-27",
+   "value": 7.0111,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-09-30",
+   "value": 7.0176,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-01",
+   "value": 7.0175,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-02",
+   "value": 7.0175,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-03",
+   "value": 7.0175,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-04",
+   "value": 7.0175,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-07",
+   "value": 7.0175,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-08",
+   "value": 7.0595,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-09",
+   "value": 7.0818,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-10",
+   "value": 7.0794,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-11",
+   "value": 7.0667,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-15",
+   "value": 7.1192,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-16",
+   "value": 7.1192,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-17",
+   "value": 7.1216,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-18",
+   "value": 7.1015,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-21",
+   "value": 7.1189,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-22",
+   "value": 7.123,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-23",
+   "value": 7.1252,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-24",
+   "value": 7.119,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-25",
+   "value": 7.1199,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-28",
+   "value": 7.1254,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-29",
+   "value": 7.1301,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-30",
+   "value": 7.1229,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-10-31",
+   "value": 7.1178,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-01",
+   "value": 7.1214,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-04",
+   "value": 7.0995,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-05",
+   "value": 7.1047,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-06",
+   "value": 7.1782,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-07",
+   "value": 7.1412,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-08",
+   "value": 7.1785,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-12",
+   "value": 7.232,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-13",
+   "value": 7.2245,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-14",
+   "value": 7.2272,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-15",
+   "value": 7.2288,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-18",
+   "value": 7.2364,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-19",
+   "value": 7.2392,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-20",
+   "value": 7.2459,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-21",
+   "value": 7.2368,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-22",
+   "value": 7.2455,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-25",
+   "value": 7.2395,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-26",
+   "value": 7.252,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-27",
+   "value": 7.2458,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-11-29",
+   "value": 7.2423,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-02",
+   "value": 7.2714,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-03",
+   "value": 7.2858,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-04",
+   "value": 7.2632,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-05",
+   "value": 7.2558,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-06",
+   "value": 7.27,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-09",
+   "value": 7.2604,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-10",
+   "value": 7.25,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-11",
+   "value": 7.2605,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-12",
+   "value": 7.2685,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-13",
+   "value": 7.2756,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-16",
+   "value": 7.2836,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-17",
+   "value": 7.2846,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-18",
+   "value": 7.2864,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-19",
+   "value": 7.2965,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-20",
+   "value": 7.2953,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-23",
+   "value": 7.2977,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-24",
+   "value": 7.2946,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-26",
+   "value": 7.2981,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-27",
+   "value": 7.298,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-30",
+   "value": 7.2993,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2024-12-31",
+   "value": 7.2993,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-02",
+   "value": 7.2994,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-03",
+   "value": 7.3199,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-06",
+   "value": 7.3223,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-07",
+   "value": 7.3264,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-08",
+   "value": 7.3316,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-09",
+   "value": 7.3321,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-10",
+   "value": 7.3326,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-13",
+   "value": 7.3319,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-14",
+   "value": 7.3311,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-15",
+   "value": 7.3304,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-16",
+   "value": 7.3316,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-17",
+   "value": 7.3249,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-21",
+   "value": 7.2712,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-22",
+   "value": 7.2728,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-23",
+   "value": 7.288,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-24",
+   "value": 7.244,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-27",
+   "value": 7.2507,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-28",
+   "value": 7.2422,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-29",
+   "value": 7.2422,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-30",
+   "value": 7.2422,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-01-31",
+   "value": 7.2422,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-03",
+   "value": 7.2422,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-04",
+   "value": 7.2422,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-05",
+   "value": 7.272,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-06",
+   "value": 7.2883,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-07",
+   "value": 7.2943,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-10",
+   "value": 7.3045,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-11",
+   "value": 7.3072,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-12",
+   "value": 7.3088,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-13",
+   "value": 7.2888,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-14",
+   "value": 7.253,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-18",
+   "value": 7.2786,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-19",
+   "value": 7.2833,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-20",
+   "value": 7.2555,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-21",
+   "value": 7.2501,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-24",
+   "value": 7.2476,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-25",
+   "value": 7.2512,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-26",
+   "value": 7.2595,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-27",
+   "value": 7.2853,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-02-28",
+   "value": 7.2828,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-03",
+   "value": 7.2843,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-04",
+   "value": 7.2651,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-05",
+   "value": 7.2506,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-06",
+   "value": 7.2468,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-07",
+   "value": 7.234,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-10",
+   "value": 7.2591,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-11",
+   "value": 7.2278,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-12",
+   "value": 7.2372,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-13",
+   "value": 7.2439,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-14",
+   "value": 7.2377,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-17",
+   "value": 7.2327,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-18",
+   "value": 7.2273,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-19",
+   "value": 7.23,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-20",
+   "value": 7.2477,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-21",
+   "value": 7.2486,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-24",
+   "value": 7.2531,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-25",
+   "value": 7.2569,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-26",
+   "value": 7.2675,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-27",
+   "value": 7.2645,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-28",
+   "value": 7.2628,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-03-31",
+   "value": 7.2567,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-01",
+   "value": 7.2697,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-02",
+   "value": 7.2675,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-03",
+   "value": 7.2813,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-04",
+   "value": 7.2803,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-07",
+   "value": 7.3081,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-08",
+   "value": 7.3388,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-09",
+   "value": 7.3499,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-10",
+   "value": 7.314,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-11",
+   "value": 7.2915,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-14",
+   "value": 7.3119,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-15",
+   "value": 7.315,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-16",
+   "value": 7.3053,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-17",
+   "value": 7.299,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-18",
+   "value": 7.2996,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-21",
+   "value": 7.2914,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-22",
+   "value": 7.3118,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-23",
+   "value": 7.286,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-24",
+   "value": 7.2879,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-25",
+   "value": 7.2864,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-28",
+   "value": 7.2942,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-29",
+   "value": 7.269,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-04-30",
+   "value": 7.2706,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-01",
+   "value": 7.2706,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-02",
+   "value": 7.2706,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-05",
+   "value": 7.2706,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-06",
+   "value": 7.2164,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-07",
+   "value": 7.225,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-08",
+   "value": 7.234,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-09",
+   "value": 7.2364,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-12",
+   "value": 7.2018,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-13",
+   "value": 7.2057,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-14",
+   "value": 7.208,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-15",
+   "value": 7.2067,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-16",
+   "value": 7.209,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-19",
+   "value": 7.2144,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-20",
+   "value": 7.2194,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-21",
+   "value": 7.2019,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-22",
+   "value": 7.2037,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-23",
+   "value": 7.1798,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-27",
+   "value": 7.195,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-28",
+   "value": 7.1941,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-29",
+   "value": 7.1855,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-05-30",
+   "value": 7.1991,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-02",
+   "value": 7.1975,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-03",
+   "value": 7.1872,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-04",
+   "value": 7.1844,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-05",
+   "value": 7.175,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-06",
+   "value": 7.1886,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-09",
+   "value": 7.1802,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-10",
+   "value": 7.187,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-11",
+   "value": 7.1928,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-12",
+   "value": 7.1726,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-13",
+   "value": 7.181,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-16",
+   "value": 7.179,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-17",
+   "value": 7.1845,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-18",
+   "value": 7.1888,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-20",
+   "value": 7.1785,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-23",
+   "value": 7.179,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-24",
+   "value": 7.1713,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-25",
+   "value": 7.1764,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-26",
+   "value": 7.1675,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-27",
+   "value": 7.1721,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-06-30",
+   "value": 7.1636,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-01",
+   "value": 7.1647,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-02",
+   "value": 7.1649,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-03",
+   "value": 7.1684,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-07",
+   "value": 7.1744,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-08",
+   "value": 7.1738,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-09",
+   "value": 7.18,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-10",
+   "value": 7.1748,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-11",
+   "value": 7.1681,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-14",
+   "value": 7.167,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-15",
+   "value": 7.1729,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-16",
+   "value": 7.1791,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-17",
+   "value": 7.1832,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-18",
+   "value": 7.1776,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-21",
+   "value": 7.176,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-22",
+   "value": 7.1748,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-23",
+   "value": 7.1599,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-24",
+   "value": 7.1541,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-25",
+   "value": 7.1679,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-28",
+   "value": 7.1778,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-29",
+   "value": 7.1769,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-30",
+   "value": 7.1934,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-07-31",
+   "value": 7.2002,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-01",
+   "value": 7.2116,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-04",
+   "value": 7.178,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-05",
+   "value": 7.1835,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-06",
+   "value": 7.1822,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-07",
+   "value": 7.1806,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-08",
+   "value": 7.1839,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-11",
+   "value": 7.1884,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-12",
+   "value": 7.1785,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-13",
+   "value": 7.1744,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-14",
+   "value": 7.1795,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-15",
+   "value": 7.1817,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-18",
+   "value": 7.1847,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-19",
+   "value": 7.1819,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-20",
+   "value": 7.1757,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-21",
+   "value": 7.1793,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-22",
+   "value": 7.1651,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-25",
+   "value": 7.151,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-26",
+   "value": 7.152,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-27",
+   "value": 7.1536,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-28",
+   "value": 7.1306,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-08-29",
+   "value": 7.1304,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-02",
+   "value": 7.139,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-03",
+   "value": 7.1415,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-04",
+   "value": 7.1414,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-05",
+   "value": 7.1323,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-08",
+   "value": 7.1293,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-09",
+   "value": 7.1209,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-10",
+   "value": 7.1207,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-11",
+   "value": 7.1184,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-12",
+   "value": 7.1242,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-15",
+   "value": 7.1186,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-16",
+   "value": 7.1142,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-17",
+   "value": 7.1033,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-18",
+   "value": 7.1125,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-19",
+   "value": 7.1142,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-22",
+   "value": 7.114,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-23",
+   "value": 7.1116,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-24",
+   "value": 7.1315,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-25",
+   "value": 7.1338,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-26",
+   "value": 7.1328,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-29",
+   "value": 7.1194,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-09-30",
+   "value": 7.119,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-01",
+   "value": 7.12,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-02",
+   "value": 7.12,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-03",
+   "value": 7.12,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-06",
+   "value": 7.12,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-07",
+   "value": 7.12,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-08",
+   "value": 7.12,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-09",
+   "value": 7.1275,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-10",
+   "value": 7.134,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-14",
+   "value": 7.1384,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-15",
+   "value": 7.1262,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-16",
+   "value": 7.123,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-17",
+   "value": 7.1264,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-20",
+   "value": 7.1195,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-21",
+   "value": 7.1218,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-22",
+   "value": 7.1257,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-23",
+   "value": 7.1221,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-24",
+   "value": 7.1211,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-27",
+   "value": 7.1102,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-28",
+   "value": 7.0988,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-29",
+   "value": 7.098,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-30",
+   "value": 7.1097,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-10-31",
+   "value": 7.1169,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-03",
+   "value": 7.1222,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-04",
+   "value": 7.1295,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-05",
+   "value": 7.126,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-06",
+   "value": 7.1195,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-07",
+   "value": 7.1219,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-10",
+   "value": 7.1193,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-12",
+   "value": 7.112,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-13",
+   "value": 7.095,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-14",
+   "value": 7.0992,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-17",
+   "value": 7.1075,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-18",
+   "value": 7.1074,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-19",
+   "value": 7.1106,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-20",
+   "value": 7.1098,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-21",
+   "value": 7.1066,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-24",
+   "value": 7.102,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-25",
+   "value": 7.0845,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-26",
+   "value": 7.0758,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-11-28",
+   "value": 7.0751,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-01",
+   "value": 7.0717,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-02",
+   "value": 7.07,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-03",
+   "value": 7.0636,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-04",
+   "value": 7.0714,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-05",
+   "value": 7.0696,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-08",
+   "value": 7.071,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-09",
+   "value": 7.0633,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-10",
+   "value": 7.064,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-11",
+   "value": 7.0579,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-12",
+   "value": 7.0548,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-15",
+   "value": 7.047,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-16",
+   "value": 7.0417,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-17",
+   "value": 7.0431,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-18",
+   "value": 7.0404,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-19",
+   "value": 7.0409,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-22",
+   "value": 7.0367,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-23",
+   "value": 7.028,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-24",
+   "value": 7.0142,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-26",
+   "value": 7.0063,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-29",
+   "value": 7.0056,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-30",
+   "value": 6.9961,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2025-12-31",
+   "value": 6.9931,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-02",
+   "value": 6.9877,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-05",
+   "value": 6.988,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-06",
+   "value": 6.9834,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-07",
+   "value": 6.9965,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-08",
+   "value": 6.9835,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-09",
+   "value": 6.9772,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-12",
+   "value": 6.9731,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-13",
+   "value": 6.9775,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-14",
+   "value": 6.973,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-15",
+   "value": 6.966,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-16",
+   "value": 6.9681,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-20",
+   "value": 6.9599,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-21",
+   "value": 6.9637,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-22",
+   "value": 6.97,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-23",
+   "value": 6.9631,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-26",
+   "value": 6.9542,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-27",
+   "value": 6.9545,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-28",
+   "value": 6.9462,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-29",
+   "value": 6.948,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-01-30",
+   "value": 6.951,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-02",
+   "value": 6.9463,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-03",
+   "value": 6.9377,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-04",
+   "value": 6.9415,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-05",
+   "value": 6.9378,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-06",
+   "value": 6.9388,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-09",
+   "value": 6.92,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-10",
+   "value": 6.9106,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-11",
+   "value": 6.9125,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-12",
+   "value": 6.901,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-13",
+   "value": 6.908,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-17",
+   "value": 6.9031,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-18",
+   "value": 6.9031,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-19",
+   "value": 6.9031,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-20",
+   "value": 6.9031,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-23",
+   "value": 6.9031,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-24",
+   "value": 6.883,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-25",
+   "value": 6.8692,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-26",
+   "value": 6.8409,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-02-27",
+   "value": 6.8579,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-02",
+   "value": 6.8821,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-03",
+   "value": 6.8996,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-04",
+   "value": 6.8969,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-05",
+   "value": 6.8912,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-06",
+   "value": 6.8965,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-09",
+   "value": 6.9066,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-10",
+   "value": 6.8766,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-11",
+   "value": 6.8655,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-12",
+   "value": 6.8689,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-13",
+   "value": 6.8961,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-16",
+   "value": 6.8955,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-17",
+   "value": 6.8863,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-18",
+   "value": 6.8726,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-19",
+   "value": 6.8998,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-20",
+   "value": 6.8857,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-23",
+   "value": 6.8807,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-24",
+   "value": 6.8918,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-25",
+   "value": 6.9011,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-26",
+   "value": 6.9107,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-27",
+   "value": 6.9116,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-30",
+   "value": 6.9119,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-03-31",
+   "value": 6.898,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-01",
+   "value": 6.872,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-02",
+   "value": 6.8856,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-03",
+   "value": 6.8824,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-06",
+   "value": 6.8778,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-07",
+   "value": 6.8567,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-08",
+   "value": 6.8287,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-09",
+   "value": 6.8314,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-10",
+   "value": 6.8278,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-13",
+   "value": 6.8303,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-14",
+   "value": 6.8157,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-15",
+   "value": 6.818,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-16",
+   "value": 6.8208,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-17",
+   "value": 6.817,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-20",
+   "value": 6.8172,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-21",
+   "value": 6.8208,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-22",
+   "value": 6.8275,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-23",
+   "value": 6.826,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-24",
+   "value": 6.8359,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-27",
+   "value": 6.8228,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-28",
+   "value": 6.8374,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-29",
+   "value": 6.8375,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-04-30",
+   "value": 6.8273,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-01",
+   "value": 6.8276,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-04",
+   "value": 6.83,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-05",
+   "value": 6.8276,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-06",
+   "value": 6.811,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-07",
+   "value": 6.8014,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-08",
+   "value": 6.8005,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-11",
+   "value": 6.7948,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-12",
+   "value": 6.792,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-13",
+   "value": 6.7908,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-14",
+   "value": 6.7851,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-15",
+   "value": 6.8092,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-18",
+   "value": 6.8,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-19",
+   "value": 6.8145,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-20",
+   "value": 6.8005,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-21",
+   "value": 6.8025,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-22",
+   "value": 6.7945,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-26",
+   "value": 6.786,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-27",
+   "value": 6.7788,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-28",
+   "value": 6.7796,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-05-29",
+   "value": 6.7662,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-01",
+   "value": 6.765,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-02",
+   "value": 6.7622,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-03",
+   "value": 6.7692,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-04",
+   "value": 6.7735,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-05",
+   "value": 6.7655,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-08",
+   "value": 6.7832,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-09",
+   "value": 6.7722,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-10",
+   "value": 6.7745,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-11",
+   "value": 6.7756,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-12",
+   "value": 6.7626,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-15",
+   "value": 6.757,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-16",
+   "value": 6.7562,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-17",
+   "value": 6.7577,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-18",
+   "value": 6.7686,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-22",
+   "value": 6.7745,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-23",
+   "value": 6.79,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-24",
+   "value": 6.8106,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-25",
+   "value": 6.7976,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-26",
+   "value": 6.798,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-29",
+   "value": 6.7936,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-06-30",
+   "value": 6.7851,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-01",
+   "value": 6.7942,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-02",
+   "value": 6.7886,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-06",
+   "value": 6.7958,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-07",
+   "value": 6.7934,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-08",
+   "value": 6.8025,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-09",
+   "value": 6.7921,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-10",
+   "value": 6.7766,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-13",
+   "value": 6.7795,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-14",
+   "value": 6.77,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-15",
+   "value": 6.7682,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-16",
+   "value": 6.7726,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-17",
+   "value": 6.776,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-20",
+   "value": 6.7668,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-21",
+   "value": 6.7656,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-22",
+   "value": 6.7725,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-23",
+   "value": 6.7701,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-24",
+   "value": 6.7719,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-27",
+   "value": 6.7657,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-28",
+   "value": 6.771,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-29",
+   "value": 6.7661,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-30",
+   "value": 6.755,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-07-31",
+   "value": 6.7509,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-03",
+   "value": 6.7563,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-04",
+   "value": 6.7532,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-05",
+   "value": 6.7483,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-06",
+   "value": 6.7488,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-07",
+   "value": 6.7474,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-10",
+   "value": 6.7452,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-11",
+   "value": 6.745,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-12",
+   "value": 6.7433,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-13",
+   "value": 6.7428,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-14",
+   "value": 6.7412,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-17",
+   "value": 6.7399,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-18",
+   "value": 6.743,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-19",
+   "value": 6.7295,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-20",
+   "value": 6.7225,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-21",
+   "value": 6.721,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-24",
+   "value": 6.7219,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-25",
+   "value": 6.7203,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-26",
+   "value": 6.7225,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-27",
+   "value": 6.7198,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-28",
+   "value": 6.726,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-08-31",
+   "value": 6.7197,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-01",
+   "value": 6.7202,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-02",
+   "value": 6.719,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-03",
+   "value": 6.7181,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-04",
+   "value": 6.7108,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-08",
+   "value": 6.7105,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-09",
+   "value": 6.7059,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-10",
+   "value": 6.7061,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-11",
+   "value": 6.708,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-14",
+   "value": 6.7082,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-15",
+   "value": 6.7112,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-16",
+   "value": 6.706,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-17",
+   "value": 6.7074,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-18",
+   "value": 6.6975,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-21",
+   "value": 6.6947,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-22",
+   "value": 6.6996,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-23",
+   "value": 6.7111,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-24",
+   "value": 6.7128,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-25",
+   "value": 6.711,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-28",
+   "value": 6.7103,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-29",
+   "value": 6.703,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-09-30",
+   "value": 6.7045,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-01",
+   "value": 6.7038,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-02",
+   "value": 6.7038,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-05",
+   "value": 6.7038,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-06",
+   "value": 6.7038,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-07",
+   "value": 6.7038,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-08",
+   "value": 6.7021,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-09",
+   "value": 6.692,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-13",
+   "value": 6.6937,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-14",
+   "value": 6.6926,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-15",
+   "value": 6.6909,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-16",
+   "value": 6.6861,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-19",
+   "value": 6.6806,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-20",
+   "value": 6.6779,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-21",
+   "value": 6.6758,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-22",
+   "value": 6.6745,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-23",
+   "value": 6.6702,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-26",
+   "value": 6.67,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-27",
+   "value": 6.666,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-28",
+   "value": 6.6662,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-29",
+   "value": 6.6604,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-10-30",
+   "value": 6.6538,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-02",
+   "value": 6.648,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-03",
+   "value": 6.6701,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-04",
+   "value": 6.6731,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-05",
+   "value": 6.668,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-06",
+   "value": 6.676,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-09",
+   "value": 6.6727,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-10",
+   "value": 6.6703,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-12",
+   "value": 6.6704,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-13",
+   "value": 6.671,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-16",
+   "value": 6.6642,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-17",
+   "value": 6.6659,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-18",
+   "value": 6.6676,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-19",
+   "value": 6.6665,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-20",
+   "value": 6.677,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-23",
+   "value": 6.6643,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-24",
+   "value": 6.664,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-25",
+   "value": 6.6752,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-27",
+   "value": 6.6542,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-11-30",
+   "value": 6.6522,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-12-01",
+   "value": 6.6633,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-12-02",
+   "value": 6.6606,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-12-03",
+   "value": 6.66,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-12-04",
+   "value": 6.6701,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-12-11",
+   "value": 6.678100109100342,
+   "source": "Yahoo CNY=X"
+  }
+ ]
+}
