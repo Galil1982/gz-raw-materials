@@ -124,6 +124,15 @@ def exercise(context, base, label):
     expect(loc("#home-preview"), label + ": stock showed a material cost preview").to_be_hidden(timeout=15000)
     loc("#home-price").click()
     graph_ready("jtgroup", "601609.SS")
+    # Cards remain synchronized when the graph is already open and no hash event fires.
+    loc('#home-tiles [data-id="comex_hg_t"]').click()
+    graph_ready("comex_hg_t", "HG=F")
+    expect(selected_home, label + ": an already-open graph kept a different home card").to_contain_text("COMEX Copper Futures", timeout=15000)
+    expect(loc("#home-supplier-options")).to_be_visible()
+    loc('#home-tiles [data-id="jtgroup"]').click()
+    graph_ready("jtgroup", "601609.SS")
+    expect(selected_home).to_contain_text("601609.SS")
+    expect(loc("#home-supplier-options")).to_be_hidden()
     expect(loc('#home-tiles [data-id="jtgroup"] .quote-checked'), label + ": stock tile checked timestamp").to_have_text(checked("jtgroup"), timeout=15000)
 
     # MCU has one latest-price choice. A locked source never switches to another one.
@@ -292,6 +301,26 @@ def exercise(context, base, label):
     if not mcu_available:
         assert c("market-error").is_visible()
         assert not c("weighted-result").is_visible()
+    layout()
+
+    # An explicit material change in detailed analysis must not leave the old
+    # material card above a comparison for a different product on the home page.
+    saved_claim = page.evaluate("localStorage.getItem('gz_claim')")
+    page.goto(base + "#home", wait_until="networkidle")
+    home_search.fill("COMEX")
+    loc('#home-instruments [data-instrument="comex_hg_t"]').click()
+    expect(selected_home, label + ": material regression did not start from COMEX").to_contain_text("COMEX Copper Futures", timeout=15000)
+    if loc(".home-full").get_attribute("open") is None:
+        loc(".home-full > summary").click()
+    loc('.home-full a[href="#supplier-details"]').click()
+    expect(loc("#qc-material"), label + ": detailed analysis did not start with copper").to_have_value("copper", timeout=15000)
+    loc("#qc-material").select_option("pp")
+    expect(loc("#qc-basis"), label + ": detailed material change did not select PP0").to_have_value("dce_pp", timeout=15000)
+    loc('#tabs a[data-view="home"]').click()
+    expect(selected_home, label + ": home kept an old material card after the explicit PP change").to_contain_text("PP0", timeout=15000)
+    expect(loc("#home-preview-summary"), label + ": home comparison disagrees with the PP card").to_contain_text("מחיר הפוליפרופילן", timeout=15000)
+    expect(loc("#home-preview-source"), label + ": home preview uses a different source than PP0").to_contain_text("PP0", timeout=15000)
+    assert page.evaluate("localStorage.getItem('gz_claim')") == saved_claim, "browsing materials changed the saved supplier scenario"
     layout()
     page.close()
 

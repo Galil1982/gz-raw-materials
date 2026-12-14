@@ -68,6 +68,7 @@ const Home=(()=>{
     $("#pr-ranges").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.r===prRange)));
     if(stay){prMonthly=false;renderPrices();return;}
     Quick.track(id);
+    if(location.hash==="#prices")Quick.home();
     selectPrice(id);
     if(location.hash==="#prices"&&!$("#prices").hidden)$("#prices").scrollIntoView({block:"start"});
   }

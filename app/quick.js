@@ -184,7 +184,10 @@ const Quick=(()=>{
   function home(){
     if(state.basis==="lme_cu_3m"){state.basis="lme_cu_close";explicitBasis=true;save();}
     fields("home");Offer.home();
-    if(!homeSelection)homeSelection=state.basis;
+    // A material card follows its comparison. Stock and FX browsing stays independent.
+    if(!homeSelection||Instruments.isMaterial(homeSelection)){
+      homeSelection=Instruments.canonicalId(state.basis);store.set("homeInstrument",homeSelection);
+    }
     const material=Instruments.isMaterial(homeSelection);
     byId("supplier-options","home").hidden=!material;
     $("#home-preview").hidden=!material;
