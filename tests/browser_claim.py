@@ -13,7 +13,7 @@ import re
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from browser_labor import normalized, site
 
@@ -82,6 +82,18 @@ def exercise(context, base, label):
         time = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(ZoneInfo("Asia/Jerusalem"))
         return "נבדק: " + time.strftime("%d.%m.%Y, %H:%M") + " · שעון ישראל"
 
+    def graph_ready(instrument, symbol):
+        # The hash changes before its hashchange handler renders the graph.
+        # Wait for the selected quote, not just the URL or an attached empty node.
+        page.wait_for_url(base + "#prices")
+        prefix = f"{label}: graph for {instrument}"
+        expect(loc("#prices"), prefix + " did not become visible").to_be_visible(timeout=15000)
+        expect(loc("#pr-index"), prefix + " has the wrong selected instrument").to_have_value(instrument, timeout=15000)
+        expect(loc("#pr-title"), prefix + " has the wrong title").to_contain_text(symbol, timeout=15000)
+        last_day = date.fromisoformat(payload("latest")["series"][instrument]["last"]).strftime("%d.%m.%Y")
+        expect(loc("#pr-sub"), prefix + " has the wrong observation date").to_contain_text("נתון אחרון " + last_day, timeout=15000)
+        expect(loc("#pr-checked"), prefix + " has the wrong checked timestamp").to_have_text(checked(instrument), timeout=15000)
+
     def choose(instrument, query):
         c("instrument-search").fill(query)
         row = loc(f'#claim-instrument [data-instrument="{instrument}"]')
@@ -100,13 +112,19 @@ def exercise(context, base, label):
     assert "יואן למניה" in home_stock.inner_text()
     assert date.fromisoformat(quote["date"]).strftime("%d.%m.%Y") in home_stock.inner_text()
     number(home_stock.locator(".instrument-value strong"), quote["value"], "public stock quote", percent=False)
-    assert home_stock.locator(".quote-checked").inner_text() == checked("jtgroup")
+    expect(home_stock.locator(".quote-checked"), label + ": stock search checked timestamp").to_have_text(checked("jtgroup"), timeout=15000)
     assert home_stock.locator(".quote-checked").evaluate("el => parseFloat(getComputedStyle(el).fontSize)") >= 14
     layout()
     home_stock.click()
-    page.wait_for_url(base + "#prices")
-    assert loc("#pr-checked").inner_text() == checked("jtgroup")
-    assert loc('#home-tiles [data-id="jtgroup"] .quote-checked').inner_text() == checked("jtgroup")
+    graph_ready("jtgroup", "601609.SS")
+    selected_home = loc("#home-instruments .instrument-selected")
+    expect(selected_home, label + ": stock selection changed while opening its graph").to_contain_text("601609.SS", timeout=15000)
+    number(selected_home.locator(".instrument-price"), quote["value"], "selected stock quote survives graph route", percent=False)
+    expect(loc("#home-supplier-options"), label + ": stock showed unrelated supplier controls").to_be_hidden(timeout=15000)
+    expect(loc("#home-preview"), label + ": stock showed a material cost preview").to_be_hidden(timeout=15000)
+    loc("#home-price").click()
+    graph_ready("jtgroup", "601609.SS")
+    expect(loc('#home-tiles [data-id="jtgroup"] .quote-checked'), label + ": stock tile checked timestamp").to_have_text(checked("jtgroup"), timeout=15000)
 
     # MCU has one latest-price choice. A locked source never switches to another one.
     page.goto(base + "#home", wait_until="networkidle")
@@ -125,9 +143,11 @@ def exercise(context, base, label):
     # A material quote has an explicit action to its graph as well as the supplier path.
     home_search.fill("COMEX")
     loc('#home-instruments [data-instrument="comex_hg_t"]').click()
+    expect(selected_home, label + ": material selection did not replace the stock").to_contain_text("COMEX Copper Futures", timeout=15000)
+    expect(loc("#home-supplier-options"), label + ": material did not restore supplier controls").to_be_visible(timeout=15000)
+    expect(loc("#home-preview"), label + ": material did not restore its comparison preview").to_be_visible(timeout=15000)
     loc("#home-price").click()
-    page.wait_for_url(base + "#prices")
-    assert loc("#pr-checked").inner_text() == checked("comex_hg_t")
+    graph_ready("comex_hg_t", "HG=F")
     page.goto(base + "#supplier", wait_until="networkidle")
     c("previous-date").wait_for()
     assert not c("previous-date").input_value()

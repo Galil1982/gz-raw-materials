@@ -38,6 +38,7 @@
 .home-cta.secondary{background:#fff;color:#19467b;border:1px solid #b4c9e0;box-shadow:none}
 .home-cta:disabled{cursor:default;opacity:.55}
 .home-form .home-supplier-label{margin:12px 0 0;padding-top:14px;border-top:1px solid #dce6ef;font-size:14px;color:#435b76}
+#home-supplier-options{display:grid;gap:10px;min-width:0}
 .home-form .qc-fields label{font-size:14px}
 .home-form .home-catalog-find{margin-bottom:2px;padding-bottom:10px}
 .tile{grid-template-rows:auto auto auto auto auto auto 1fr auto}

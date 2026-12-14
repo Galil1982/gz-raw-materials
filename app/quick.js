@@ -65,6 +65,7 @@ const Quick=(()=>{
     if(!k)return;
     if(k!==state.material){state.material=k;Offer.changed("material");}
     state.basis=id;explicitBasis=true;
+    if(prefix==="home"){homeSelection=id;store.set("homeInstrument",id);}
     
     byId("catalog",prefix).open=false;
     if(prefix==="home")home();else render();
@@ -78,7 +79,17 @@ const Quick=(()=>{
   const state={material:"copper",country:"cn",pair:"USD",range:"3M",from:"",to:"",basis:""};
   const local=()=>Labor.currency(state.country);
   const idList=()=>types[state.material][1].filter(x=>DATA[x]);
-  let daily={},explicitBasis=false;
+  let daily={},explicitBasis=false,homeSelection="";
+  function track(id){
+    id=Instruments.canonicalId(id);
+    if(!DATA[id])return;
+    homeSelection=id;store.set("homeInstrument",id);
+    const material=Object.keys(types).find(k=>types[k][1].includes(id));
+    if(material){
+      if(material!==state.material)Offer.changed("material");
+      state.material=material;state.basis=id;explicitBasis=true;save();
+    }
+  }
   function example(){
     Object.assign(state,{material:"copper",country:"cn",pair:"USD",range:"3M",basis:"",from:"",to:""});
     explicitBasis=false;Offer.reset();
@@ -92,6 +103,8 @@ const Quick=(()=>{
   }
   function setRates(r){daily=r;}
   function restore(){
+    const selected=store.get("homeInstrument","");
+    if(typeof selected==="string"&&BYID[selected])homeSelection=Instruments.canonicalId(selected);
     const v=store.get("quick",null);
     if(!v)return;
     if(Object.hasOwn(types,v.material))state.material=v.material;
@@ -170,11 +183,17 @@ const Quick=(()=>{
   }
   function home(){
     if(state.basis==="lme_cu_3m"){state.basis="lme_cu_close";explicitBasis=true;save();}
-    fields("home");Offer.home();preview();
-    Instruments.mount($("#home-instruments"),{selected:state.basis,onChoose:id=>{
-      if(Instruments.isMaterial(id))pick(id,"home");else Home.open(id);
+    fields("home");Offer.home();
+    if(!homeSelection)homeSelection=state.basis;
+    const material=Instruments.isMaterial(homeSelection);
+    byId("supplier-options","home").hidden=!material;
+    $("#home-preview").hidden=!material;
+    if(material)preview();
+    Instruments.mount($("#home-instruments"),{selected:homeSelection,onChoose:id=>{
+      track(id);
+      if(Instruments.isMaterial(id))pick(id,"home");else {home();Home.open(id);}
     }});
-    byId("price","home").disabled=!DATA[state.basis];
+    byId("price","home").disabled=!DATA[homeSelection];
   }
   function context(){return {...state,rates:{...daily,CNY:DATA.cny_usd,TWD:DATA.twd_usd}};}
   function adopt(value){
@@ -196,7 +215,7 @@ const Quick=(()=>{
       byId(k,prefix).onchange=e=>{
         state[k]=e.target.value;
         if(k==="country")state.pair="USD";
-        if(k==="material"){state.basis="";explicitBasis=false;}
+        if(k==="material"){state.basis="";explicitBasis=false;if(prefix==="home")homeSelection="";}
         Offer.changed(k);
         if(prefix==="qc")render();else home();
         save();
@@ -205,7 +224,7 @@ const Quick=(()=>{
     byId("compare","home").onclick=()=>{
       Claim.useQuick();location.hash="supplier";
     };
-    byId("price","home").onclick=()=>Home.open(state.basis);
+    byId("price","home").onclick=()=>Home.open(homeSelection);
     byId("basis").onchange=e=>pick(e.target.value,"qc");
     for(const k of ["from","to"])byId(k).oninput=e=>{
       state[k]=e.target.value;
@@ -334,6 +353,6 @@ const Quick=(()=>{
     }));
     graph.setOption(opt,true);
   }
-  return {bind,render,home,preview,load,setRates,example,option,context,adopt};
+  return {bind,render,home,preview,load,setRates,example,option,context,adopt,track};
 })();
 

@@ -11,7 +11,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(os.environ.get("GZ_TEST_ROOT", Path(__file__).resolve().parents[1]))
 PRIVATE = "lme_cu_close lme_cu_3m lme_cu_cash lme_zn_cash lme_zn_3m brass_idx".split()
@@ -233,9 +233,43 @@ def check(browser, base, width, height, key, closing_rows, months, closing_month
         assert closing_months["coverage"]["2019-01"]["missing"]
         assert "2019-01" not in closing_months["eligible"]
         january_row = loc("#pr-month-table tbody tr").filter(has_text="ינואר 2019")
-        assert "חסרים ימי מסחר" in january_row.inner_text()
-        assert price_text(closing_months["means"]["2019-01"]) not in loc("#pr-kpis").inner_text()
-        assert price_text(closing_months["means"][close_first]) in loc("#pr-kpis").inner_text()
+        history_detail = loc("#pr-history")
+        try:
+            # The monthly table is in its own closed details element, separate
+            # from the chart controls. Open it before reading rendered row text.
+            expect(history_detail).to_be_visible()
+            if history_detail.get_attribute("open") is None:
+                loc("#pr-history > summary").click()
+            expect(january_row).to_be_visible()
+            expect(january_row.locator('td[colspan="4"]')).to_contain_text("חסרים ימי מסחר")
+            assert price_text(closing_months["means"]["2019-01"]) not in loc("#pr-kpis").inner_text()
+            assert price_text(closing_months["means"][close_first]) in loc("#pr-kpis").inner_text()
+        except Exception:
+            # Deliberately omit URLs, storage, keys and numeric price values.
+            # Keep the UI state and calendar reason visible in CI failure logs.
+            details = page.evaluate("""() => {
+                const history = document.querySelector('#pr-history');
+                const row = [...document.querySelectorAll('#pr-month-table tbody tr')]
+                    .find(item => item.textContent.includes('ינואר 2019'));
+                const month = monthly.buckets('lme_cu_close').get('2019-01');
+                const redact = text => String(text || '').replace(/[0-9][0-9,.:-]*/g, '[number]');
+                return {
+                    source: document.querySelector('#pr-month-source')?.value,
+                    from: document.querySelector('#pr-month-from')?.value,
+                    to: document.querySelector('#pr-month-to')?.value,
+                    history: {open: history?.open, hidden: history?.hidden},
+                    row: row ? {text: redact(row.innerText), content: redact(row.textContent),
+                        hidden: row.hidden, height: row.getBoundingClientRect().height,
+                        cells: row.cells.length, reasonColspan: row.querySelector('td[colspan]')?.getAttribute('colspan')} : null,
+                    month: month ? {ok: month.ok, reason: month.reason, count: month.count,
+                        first: month.first, last: month.last} : null
+                };
+            }""")
+            details["fixture_missing_dates"] = closing_months["coverage"]["2019-01"]["missing"]
+            details["first_eligible_month"] = close_first
+            print("MONTHLY_DIAGNOSTIC " + json.dumps(details, ensure_ascii=False), flush=True)
+            raise
+        loc("#pr-history > summary").click()
         # A long graph may contain source gaps. Do not assume every month is complete.
         loc("#pr-month-source").select_option("lme_cu_3m")
         assert price_text(means[latest]) in loc("#pr-kpis").inner_text()
