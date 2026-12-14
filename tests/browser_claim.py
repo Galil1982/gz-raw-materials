@@ -32,7 +32,10 @@ def exercise(context, base, label):
 
     def restrict(route):
         request = route.request
-        if locked or request.method != "GET" or request.post_data is not None or not request.url.startswith(base):
+        static_icon = request.url == base + "app/icon-192.png"
+        # Chromium may re-request its unchanged favicon after a hash navigation.
+        # Only this exact static URL is permitted while the input form is locked.
+        if (locked and not static_icon) or request.method != "GET" or request.post_data is not None or not request.url.startswith(base):
             issues.append("unexpected network request: " + request.method + " " + urlsplit(request.url).path + " (" + request.resource_type + ")")
             return route.abort()
         return route.continue_()
