@@ -43,7 +43,9 @@ jobs:
           python tests/browser_refresh.py
       - name: Verify real protected observations in disposable browser
         if: matrix.suite == 'private'
-        run: python -u publish_data.py --browser
+        run: |
+          python -c "from pathlib import Path; import labor_data; labor_data.publish_quick_fx(Path.cwd(), strict=True)"
+          python -u publish_data.py --browser
       - name: Save validated market files
         if: matrix.suite == 'private'
         uses: actions/upload-artifact@v4

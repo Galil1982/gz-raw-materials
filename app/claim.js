@@ -56,6 +56,21 @@ const Claim=(()=>{
     el("basis").onchange=e=>{state.basis=e.target.value;save();update();};
     el("settled").onchange=e=>{state.settled=e.target.checked;save();update();};
     el("details-link").onclick=()=>{Quick.adopt?.(context());};
+    el("show-result").setAttribute("aria-controls",el("answer").id);
+    el("show-result").onclick=()=>{
+      update();
+      el("answer").scrollIntoView({block:"start"});
+      el("answer").focus({preventScroll:true});
+    };
+    const costDetail=el("cost-detail"),costAction=el("open-cost");
+    costAction.setAttribute("aria-controls",costDetail.id);
+    const reflectCost=()=>costAction.setAttribute("aria-expanded",String(costDetail.open));
+    costDetail.addEventListener("toggle",reflectCost);reflectCost();
+    costAction.onclick=()=>{
+      costDetail.open=true;reflectCost();
+      el("weight").focus({preventScroll:true});
+      el("weight").scrollIntoView({block:"center"});
+    };
   }
   function render(){
     if(!bound)bind();
@@ -141,6 +156,7 @@ const Claim=(()=>{
       const row=body.insertRow(),name=row.insertCell();
       const s=BYID[state.id];
       name.textContent=key==="material"?"חומר הגלם · "+s.unit:key+"/USD · דולר ליחידת מטבע";
+      name.append(Freshness.node(series));
       for(const point of [model.start,model.end]){
         const obs=point.used[key],i=series.d.indexOf(obs.day),cell=row.insertCell(),value=document.createElement("strong"),meta=document.createElement("small");
         value.append(bdi(fmt(series.v[i],key==="material"?s.dec:6)));
@@ -220,6 +236,8 @@ const Claim=(()=>{
       text("market-error",model.error);el("market-error").hidden=false;
     }
     const result=cost(model,path);
+    el("open-cost").hidden=!!model.error||!!model.gaps||!!path.error||missingRequest;
+    el("open-cost").textContent=result?"עדכון פרטי העלות":"חישוב ההשפעה על מחיר המוצר";
     if(result&&!missingRequest){
       answer.dataset.state=result.status||"waiting";
       const gap=fmt(Math.abs(result.gap)*100,2);
@@ -242,7 +260,7 @@ const Claim=(()=>{
       text("result-note",model.gaps?
         "יש פערי נתונים בתוך התקופה. אפשר לראות את השינוי בין הקצוות, אך אין מסקנה לגבי עלות המוצר.":
         !blank(state.weight)?el("cost-message").textContent:
-        "לבחינת ההשפעה על מחיר המוצר כולו, פתח את החישוב למטה והזן את חלקו של החומר בעלות.");
+        "בחר „חישוב ההשפעה על מחיר המוצר” כדי להוסיף את חלקו של החומר בעלות.");
     }
   }
   return {bind,render,select,useQuick,context};

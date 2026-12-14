@@ -47,7 +47,7 @@ def seal(data, recipient, filename):
                 nonce=enc(nonce), sealed=enc(encrypted))
 
 
-def close_files(folder, values):
+def close_files(folder, values, collected_at=None):
     name = closing.CLOSE
     src = "Stock Market Data · LME 3M Close"
     rows = [{"date": str(d), "value": v, "source": src} for d, v in values.items()]
@@ -63,9 +63,13 @@ def close_files(folder, values):
             r["date"] != j["date"] or float(r["value"]) != j["value"] or r["source"] != j["source"]
             for r, j in zip(raw, parsed)):
             raise ValueError("close verification failed")
-    return dict(name="נחושת LME ל־3 חודשים · סגירה", unit="USD/t", symbol="LME 3M Close",
+    meta = dict(name="נחושת LME ל־3 חודשים · סגירה", unit="USD/t", symbol="LME 3M Close",
                 source=src, status="OK", last_source=src, first=rows[0]["date"],
                 last=rows[-1]["date"], rows=len(rows))
+    # Re-exporting/encrypting a snapshot does not mean its source was checked again.
+    if collected_at is not None:
+        meta["collected_at"] = collected_at
+    return meta
 
 
 def prepare(raw, target, recipient, close_meta):
@@ -123,7 +127,7 @@ def run():
         note = ["", "## נחושת Copper MCU · היסטוריה ומחיר אחרון", ""]
         try:
             close = closing.copper_close()
-            summary = close_files(raw, close)
+            summary = close_files(raw, close, fetch.utc_stamp())
             info = fetch.inspect(close, min(close))
             note += [f"הצלחה · {summary['source']} · הצלבת המחיר האחרון מול Cnyes · {len(close)} תצפיות מ־{min(close)} עד {max(close)}.",
                      "ההיסטוריה היומית פוענחה מהגרף המקושר של Stock Market Data ונבדקה מול כל התצפיות בטבלה האחרונה. הסדרה אינה מצורפת למחירי Westmetall. מחירי העבר אינם מאומתים בנפרד מול ספק שני.",

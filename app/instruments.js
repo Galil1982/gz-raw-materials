@@ -26,6 +26,7 @@ const Instruments=(()=>{
       date:available?d.d.at(-1):null,price:available?d.v.at(-1):null,
       priceText:available?fmt(d.v.at(-1),s.dec)+" "+s.unit:"המחיר אינו פתוח בדפדפן הזה",
       source:available?sourceAt(s,d,d.d.length-1):(s.source||""),
+      collected_at:META?.series[id]?.collected_at,
       lock:!available&&META?.series[id]?.private?"נדרשת פתיחת הקישור האישי בדפדפן הזה":"הנתון אינו זמין כעת",
       note:id==="brass_idx"?"הערכה, ללא פרמיה ועיבוד":id==="comex_hg_t"?"מחיר לליברה כפול 2,204.62":
         id==="dce_pp"?"חוזה PP0 הראשי הרציף. סימול DCCPc1 מסייע בחיפוש, אך עשוי להתייחס לחוזה אחר ובמחיר שונה.":
@@ -67,7 +68,9 @@ const Instruments=(()=>{
       const source=node("small",p.available?"נתון מ־"+dmy(p.date)+" · "+p.source:p.lock);
       const change=node("button","החלפת מדד","instrument-change");change.type="button";
       change.onclick=()=>{open();input.focus();};
-      selectedCard.append(title,english,price,source,change);
+      selectedCard.append(title,english,price,source);
+      if(p.available)selectedCard.append(Freshness.node(p));
+      selectedCard.append(change);
       if(p.note)selectedCard.append(node("small",p.note,"instrument-note"));
     }
     function renderResults(){
@@ -83,6 +86,7 @@ const Instruments=(()=>{
         main.append(node("b",p.name),node("span",p.english+" · "+p.symbol,"instrument-english"),node("small",p.kind));
         const value=node("span",undefined,"instrument-value");
         value.append(node("strong",p.priceText),node("small",p.available?dmy(p.date)+" · "+p.source:p.lock));
+        if(p.available)value.append(Freshness.node(p));
         row.append(main,value);
         if(!usable)row.append(node("small",p.id==="jtgroup"?"מניה משלימה. לצפייה בגרף חפש אותה בדף הבית.":"שער מטבע. בוחרים את מטבע הספק בשדה המדינה.","instrument-note"));
         row.onclick=()=>choose(id);results.append(row);

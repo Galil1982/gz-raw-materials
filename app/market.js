@@ -50,7 +50,7 @@ const Market = (() => {
           !Number.isFinite(row.value) || row.value<=0 || !row.source) throw Error("row");
         d.push(row.date);v.push(row.value);src.push(row.source);
       }
-      data[s.id]={d,v,src};
+      data[s.id]={d,v,src,collected_at:entry.collected_at};
       if(entry.private) unlocked=true;
     }));
     if (unlocked && fragment) { try { localStorage.setItem("gz_market_view",local); } catch {} }

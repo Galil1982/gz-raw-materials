@@ -277,6 +277,11 @@ def write_json(path, doc):
                     encoding="utf-8")
 
 
+def utc_stamp():
+    """Collection/check time, never a market quote's time of day."""
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
 def export(folder, series, results, now):
     folder.mkdir(exist_ok=True)
     meta = {}
@@ -361,6 +366,9 @@ def main(root=ROOT):
             values, labels, note = collect(c, series)
             r.update(**inspect(values, start), last_source=labels[max(values)], note=note)
             check_coverage(values, start)
+            # A derived price cannot be fresher than its least recently collected input.
+            r["collected_at"] = (min(results[key]["collected_at"] for key in inputs)
+                                 if "formula" in c else utc_stamp())
             series[sid] = values, labels, note
             r["status"] = "OK"
             print(f"OK {sid:14s} n={len(values)} {min(values)}..{max(values)} "

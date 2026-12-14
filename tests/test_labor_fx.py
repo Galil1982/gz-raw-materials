@@ -1,5 +1,5 @@
 """Synthetic quotes. Dates exercise the TARGET calendar, not observed prices."""
-from datetime import date
+from datetime import date, datetime, timezone
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -63,7 +63,8 @@ class Tests(unittest.TestCase):
     @patch("builtins.print")
     def test_daily_exports_and_failure(self, _log):
         today=date(2019,2,28)
-        with TemporaryDirectory() as root:
+        with TemporaryDirectory() as root, patch.object(ld, "datetime") as clock:
+            clock.now.return_value = datetime(2019, 2, 28, 19, 2, 3, tzinfo=timezone.utc)
             root=Path(root)
             ld.publish_quick_fx(root,True,archive,today)
             path=root/"data"/"quick_fx.json"
@@ -73,18 +74,36 @@ class Tests(unittest.TestCase):
             self.assertEqual(doc["source"],"ECB")
             self.assertEqual(doc["checked"],"2019-02-28")
             self.assertEqual(doc["status"],"ok")
+            self.assertEqual(doc["collected_at"],"2019-02-28T19:02:03Z")
             with sheet.open() as stream:
                 rows=[[r["currency"],r["date"],float(r["usd_per_unit"])] for r in csv.DictReader(stream)]
             self.assertEqual(rows,[[k,*row] for k in ld.FX for row in doc["rates"][k]])
             with self.assertRaises(ValueError):
                 ld.publish_quick_fx(root,True,lambda:archive(today),today)
             self.assertEqual(json.loads(path.read_text()),doc)
+            clock.now.return_value = datetime(2019, 3, 1, 19, 2, 3, tzinfo=timezone.utc)
             ld.publish_quick_fx(root,False,lambda:b"invalid",today)
             doc=json.loads(path.read_text())
             self.assertEqual(doc["status"],"unavailable")
             self.assertEqual(doc["last_success"],"2019-02-28")
+            self.assertEqual(doc["collected_at"],"2019-02-28T19:02:03Z")
+            clock.now.assert_called_once()
             self.assertEqual(rows,[[k,*row] for k in ld.FX for row in doc["rates"][k]])
             self.assertEqual(len(sheet.read_text().splitlines()),1+len(rows))
+
+    @patch("builtins.print")
+    def test_failed_daily_refresh_does_not_invent_legacy_collection_time(self, _log):
+        with TemporaryDirectory() as root:
+            root=Path(root)
+            path=root/"data"/"quick_fx.json"
+            path.parent.mkdir()
+            previous={"checked":"2019-02-27","status":"ok", "rates":{"ILS":[["2019-02-27",0.3]]}}
+            path.write_text(json.dumps(previous))
+            ld.publish_quick_fx(root,False,lambda:b"invalid",date(2019,2,28))
+            doc=json.loads(path.read_text())
+            self.assertEqual(doc["rates"],previous["rates"])
+            self.assertEqual(doc["last_success"],previous["checked"])
+            self.assertNotIn("collected_at",doc)
 
     def test_cross_daily_then_mean_and_month_not_finished(self):
         rates = fx.parse_archive(archive(),date(2019,2,28))

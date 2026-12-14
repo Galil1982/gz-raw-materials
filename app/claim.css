@@ -54,6 +54,13 @@
 .claim-more { padding:24px 2px 8px; }
 .claim-more a { color:#235c91; font-size:.9375rem; font-weight:700; }
 .claim-more p { margin:7px 0 0; font-size:.875rem; color:#63778f; max-width:760px; line-height:1.7; }
+#claim-show-result,#claim-open-cost { display:inline-flex; align-items:center; justify-content:center; min-height:48px; max-width:100%; border:1px solid #235c91; border-radius:10px; padding:12px 18px; font:700 1rem/1.5 Tahoma,Arial,sans-serif; cursor:pointer; white-space:normal; }
+#claim-show-result { width:100%; margin-top:16px; background:#235c91; color:#fff; }
+#claim-show-result:hover { background:#194b7c; }
+#claim-open-cost { justify-self:start; margin-top:14px; background:#fff; color:#235c91; }
+#claim-open-cost:hover { background:#edf4fb; }
+#claim-show-result:focus-visible,#claim-open-cost:focus-visible,#claim-answer:focus-visible { outline:3px solid #4b8bc3; outline-offset:4px; }
+#claim-answer,#claim-cost-detail { scroll-margin-top:100px; }
 @media(max-width:860px) {
  .claim-layout { grid-template-columns:1fr; }
  .claim-intro { display:block; }

@@ -164,6 +164,7 @@ const SimpleCompare=(()=>{
           add(desc,"div",during.join(" / ")+" · בטווח עד "+dmy(points.at(-1).date),"small muted");
       }
       add(desc,"div",source+" · נתון אחרון "+dmy(d.d.at(-1)),"small muted");
+      desc.append(Freshness.node(META?.series[id]));
       if(key==="brass_idx")add(desc,"div","הערכה, ללא פרמיה ועיבוד","small muted");
       const value=add(tr,"td","","n");
       if(reason)value.textContent="—";

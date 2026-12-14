@@ -23,18 +23,40 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 def source_months(fixture, series_id):
-    """Independent Decimal means from the requested daily source only."""
+    """Independent Decimal means and eligibility from the raw source dates."""
     meta = json.loads((ROOT / "data/latest.json").read_text(encoding="utf8"))
-    current = meta["updated_at"][:7]
-    source = fixture if series_id == "lme_cu_close" else fixture.with_name(series_id + ".json")
-    ref = json.loads(source.read_text(encoding="utf8"), parse_float=Decimal, parse_int=Decimal)
-    assert ref["id"] == series_id
-    groups = defaultdict(list)
-    for sample in ref["rows"]:
-        groups[sample["date"][:7]].append(sample["value"])
+    as_of, current = meta["updated_at"][:10], meta["updated_at"][:7]
+    peers = ("lme_cu_3m", "lme_cu_cash", "lme_zn_3m", "lme_zn_cash")
+    sources = {}
+    for name in dict.fromkeys((series_id, *peers)):
+        path = fixture if name == "lme_cu_close" else fixture.with_name(name + ".json")
+        source = json.loads(path.read_text(encoding="utf8"), parse_float=Decimal, parse_int=Decimal)
+        assert source["id"] == name
+        sources[name] = [row for row in source["rows"] if row["date"] <= as_of]
+    groups, dates = defaultdict(list), defaultdict(set)
+    for sample in sources[series_id]:
+        month = sample["date"][:7]
+        groups[month].append(sample["value"])
+        dates[month].add(sample["date"])
     means = {month: sum(values) / len(values) for month, values in groups.items()}
-    prior, latest = sorted(month for month in means if month < min(current,max(means)))[-2:]
-    return current, prior, latest, means
+    calendars = {}
+    for name in peers:
+        calendars[name] = defaultdict(set)
+        for row in sources[name]:
+            calendars[name][row["date"][:7]].add(row["date"])
+    coverage, eligible = {}, []
+    for month in sorted(means):
+        expected = set().union(*(calendars[name][month] for name in peers))
+        missing = sorted(expected - dates[month])
+        unmatched = sorted(dates[month] - calendars["lme_cu_3m"][month]) if series_id == "lme_cu_close" else []
+        coverage[month] = {"missing": missing, "unmatched": unmatched}
+        # A closed month needs a later observation and complete peer-date coverage.
+        # Only this series' values enter its mean; the peer values are never used.
+        if month < min(current, max(means)) and len(groups[month]) >= 2 and not missing and not unmatched:
+            eligible.append(month)
+    assert len(eligible) >= 2, f"Not enough complete months for {series_id}: {coverage}"
+    return dict(current=current, prior=eligible[-2], latest=eligible[-1], means=means,
+                eligible=eligible, coverage=coverage)
 
 
 def price_text(value):
@@ -46,7 +68,7 @@ def percent_text(ratio):
 
 
 def check_supplier_months(page, months, closing_months):
-    current, prior, latest, means = months
+    current, prior, latest, means = (months[name] for name in ("current", "prior", "latest", "means"))
     loc = page.locator
     loc('#sp-modes button[data-mode="monthly"]').click()
     start, end = loc("#sp-month-from"), loc("#sp-month-to")
@@ -70,20 +92,29 @@ def check_supplier_months(page, months, closing_months):
     assert not result.count() and "לא ניתן לחשב" in loc("#sp-result").inner_text()
     start.select_option(prior)
     assert result.inner_text().strip() == expected
-    # Historical closing means use the closing observations, never reference values.
-    _, _, close_latest, close_means = closing_months
+    # Reject a known incomplete closing month, even though daily observations exist.
+    close_latest, close_means = closing_months["latest"], closing_months["means"]
+    close_first = closing_months["eligible"][0]
+    assert close_first.startswith("2019-")
+    assert closing_months["coverage"]["2019-01"]["missing"]
+    assert "2019-01" not in closing_months["eligible"]
     loc("#sp-rows select").first.select_option("lme_cu_close")
     end.select_option(close_latest)
     start.select_option("2019-01")
-    close_expected = percent_text(close_means[close_latest] / close_means["2019-01"] - 1)
+    assert not result.count() and "לא ניתן לחשב" in loc("#sp-result").inner_text()
+    assert "חסרים ימי מסחר" in loc("#sp-result").inner_text()
+    assert price_text(close_means["2019-01"]) not in loc("#sp-result").inner_text()
+    # Use an independently eligible historical month for the Decimal comparison.
+    start.select_option(close_first)
+    close_expected = percent_text(close_means[close_latest] / close_means[close_first] - 1)
     result.wait_for()
     assert result.inner_text().strip() == close_expected
-    assert price_text(close_means["2019-01"]) in loc("#sp-result").inner_text()
+    assert price_text(close_means[close_first]) in loc("#sp-result").inner_text()
     loc("#sp-rows select").first.select_option("lme_cu_3m")
     end.select_option(latest)
     start.select_option(prior)
     assert result.inner_text().strip() == expected
-    print(f"PASS supplier {prior} vs {latest}, independent Decimal means, closing history from January 2019")
+    print(f"PASS supplier {prior} vs {latest}, January 2019 rejection, independent closing means {close_first} to {close_latest}")
 
 
 def check(browser, base, width, height, key, closing_rows, months, closing_months):
@@ -105,6 +136,9 @@ def check(browser, base, width, height, key, closing_rows, months, closing_month
         page.goto(base + ("#view=" + key if unlocked else ""), wait_until="networkidle")
         for name in PUBLIC + (VISIBLE_PRIVATE if unlocked else []):
             tile(name).locator(".v").wait_for()
+            stamp = tile(name).locator(".quote-checked")
+            assert "נבדק:" in stamp.inner_text() and "שעון ישראל" in stamp.inner_text(), name
+            assert stamp.evaluate("el => parseFloat(getComputedStyle(el).fontSize)") >= 14, name
         assert not loc('[data-id*="2424"]').count() and not issues
         for fx in ["cny_usd","twd_usd"]:
             assert "Yahoo" in tile(fx).inner_text() or "FRED" in tile(fx).inner_text()
@@ -181,7 +215,7 @@ def check(browser, base, width, height, key, closing_rows, months, closing_month
         page.wait_for_url(base + "#prices")
         loc("#pr-sub").wait_for()
         assert day in loc("#pr-sub").inner_text() and "מחיר אחרון" in loc("#pr-sub").inner_text()
-        current, _, latest, means = months
+        current, latest, means = (months[name] for name in ("current", "latest", "means"))
         assert loc("#pr-more").get_attribute("open") is None
         loc("#pr-more > summary").click()
         loc('#pr-modes button[data-mode="monthly"]').click()
@@ -194,7 +228,14 @@ def check(browser, base, width, height, key, closing_rows, months, closing_month
         assert "2019" in loc("#pr-kpis").inner_text()
         loc("#pr-month-source").select_option("lme_cu_close")
         assert "MCU" in loc("#pr-title").inner_text()
-        assert price_text(closing_months[3]["2019-01"]) in loc("#pr-kpis").inner_text()
+        close_first = closing_months["eligible"][0]
+        assert close_first.startswith("2019-")
+        assert closing_months["coverage"]["2019-01"]["missing"]
+        assert "2019-01" not in closing_months["eligible"]
+        january_row = loc("#pr-month-table tbody tr").filter(has_text="ינואר 2019")
+        assert "חסרים ימי מסחר" in january_row.inner_text()
+        assert price_text(closing_months["means"]["2019-01"]) not in loc("#pr-kpis").inner_text()
+        assert price_text(closing_months["means"][close_first]) in loc("#pr-kpis").inner_text()
         # A long graph may contain source gaps. Do not assume every month is complete.
         loc("#pr-month-source").select_option("lme_cu_3m")
         assert price_text(means[latest]) in loc("#pr-kpis").inner_text()

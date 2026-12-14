@@ -28,3 +28,19 @@
 .home-form .qc-fields .field:last-child{grid-column:auto}
 
 #pr-more{display:block;padding-bottom:14px}#pr-more>summary{cursor:pointer;color:#27557f;font-weight:700;margin-bottom:12px}
+
+/* The observation date and the collection time stay separate, including on phones. */
+.quote-checked,.instrument-selected .quote-checked,.instrument-value .quote-checked,.cat-list .quote-checked{display:block;font-size:14px;line-height:1.55;color:#435b76;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.tile .quote-date{font-size:14px;line-height:1.5;color:#435b76}
+.instrument-value .quote-checked{flex-basis:100%;text-align:right}
+.freshness-explainer{margin:0;color:#435b76;font-size:14px;line-height:1.65}
+#pr-checked{margin-top:4px}
+.home-cta.secondary{background:#fff;color:#19467b;border:1px solid #b4c9e0;box-shadow:none}
+.home-cta:disabled{cursor:default;opacity:.55}
+.home-form .home-supplier-label{margin:12px 0 0;padding-top:14px;border-top:1px solid #dce6ef;font-size:14px;color:#435b76}
+.home-form .qc-fields label{font-size:14px}
+.home-form .home-catalog-find{margin-bottom:2px;padding-bottom:10px}
+.tile{grid-template-rows:auto auto auto auto auto auto 1fr auto}
+#home-preview-source,#qc-status,#qc-sources{font-size:14px}
+@media(max-width:640px){.tile .quote-checked,.tile .quote-date{font-size:14px}.home-lead{font-size:14px}.instrument-value .quote-checked{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

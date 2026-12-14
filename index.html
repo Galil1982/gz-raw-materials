@@ -13,9 +13,9 @@
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" href="app/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app/style.css?v=5.6">
-<link rel="stylesheet" href="app/instruments.css?v=5.6">
-<link rel="stylesheet" href="app/claim.css?v=5.6">
+<link rel="stylesheet" href="app/style.css?v=5.7">
+<link rel="stylesheet" href="app/instruments.css?v=5.7">
+<link rel="stylesheet" href="app/claim.css?v=5.7">
 </head>
 <body>
 <header class="banner">
@@ -44,16 +44,18 @@
     <div class="home-hero">
       <div class="home-copy">
         <h1>חומרי גלם <span>ומטבעות</span></h1>
-        <p class="home-lead">בחרו חומר גלם ומדינה כדי לראות איך השתנה המחיר בשוק ובמטבע הספק.</p>
+        <p class="home-lead">חפשו חומר גלם, מטבע או מניה כדי לראות את המחיר האחרון ואת מועד הבדיקה. לבדיקת התייקרות, בחרו חומר גלם והמשיכו לבדיקת ספק.</p>
         <ul class="home-facts" id="home-facts"></ul>
       </div>
       <div class="home-form">
-        <h2>מצא את המחיר ובדוק את הספק</h2>
+        <h2>איזה מחיר רוצים לבדוק?</h2>
         <div id="home-instruments" class="home-catalog-find"></div>
+        <button class="home-cta" id="home-price">לגרף המחיר</button>
+        <p class="home-supplier-label">לבדיקת השפעת המטבע והמחיר של הספק</p>
         <div class="qc-fields">
           <div class="field" hidden><label for="home-material">חומר גלם</label><select id="home-material"></select></div>
           <div class="field"><label for="home-country">מדינת הספק</label><select id="home-country"></select></div>
-          <div class="field"><label for="home-pair">שער המטבע</label><select id="home-pair"></select></div>
+          <div class="field"><label for="home-pair">מטבע להשוואה</label><select id="home-pair"></select></div>
         </div>
         <details id="home-catalog" class="qc-catalog" hidden>
           <summary><span id="home-last"></span><span class="cat-all">כל המחירים</span></summary>
@@ -66,11 +68,11 @@
           <div class="field"><label for="q-demand">העלאה מבוקשת (%)</label><input id="q-demand" type="number" step="any" min="0" inputmode="decimal" placeholder="רשות"></div>
           <label class="lci-check"><input type="checkbox" id="home-lci">כולל מדד עלות העבודה</label>
         </div>
-        <button class="home-cta" id="home-compare">בדיקת התייקרות נוספת</button>
+        <button class="home-cta secondary" id="home-compare">בדיקת התייקרות נוספת</button>
         <details class="home-full"><summary>אפשרויות נוספות</summary>
         <a class="qc-link" href="#supplier-details">בדיקה מפורטת ושילוב עלות עבודה</a>
         <div class="field"><label for="q-base">מאיזה תאריך המחיר הקודם?</label><input id="q-base" type="date"></div>
-        <button class="home-cta" id="q-go">למחשבון המתקדם ←</button>
+        <button class="home-cta" id="q-go">למחשבון המתקדם</button>
         </details>
       </div>
     </div>
@@ -90,6 +92,7 @@
     </div>
     <div class="card" id="home-market">
       <div class="card-h"><h2>המדדים שלך<button class="ib" data-ib="tiles">?</button></h2><span class="muted small" id="home-asof"></span></div>
+      <p class="freshness-explainer">תאריך הנתון הוא היום שאליו שייך המחיר. שעת הבדיקה מציינת מתי הוא נבדק במקור, לפי שעון ישראל.</p>
       <button id="monthly-link" class="quick" hidden><span><b>נחושת · ממוצע חודשי</b><small id="month-preview"></small></span><span>לגרף ←</span></button>
       <div id="home-ranges" class="seg" role="group" aria-label="טווח המדדים"></div>
       <div id="home-custom" class="qc-dates" hidden>
@@ -135,7 +138,7 @@
         </div>
         <div class="seg" id="pr-month-ranges"></div>
       </div>
-      <div class="detail-head"><div><h2 id="pr-title"></h2><div class="muted small" id="pr-sub"></div></div><span class="pill" id="pr-pill"></span></div>
+      <div class="detail-head"><div><h2 id="pr-title"></h2><div class="muted small" id="pr-sub"></div><div id="pr-checked" class="quote-checked"></div></div><span class="pill" id="pr-pill"></span></div>
       <div id="pr-summary" aria-live="polite"></div>
       <div id="pr-partial" hidden></div>
       <div class="cv tall" id="pr-chart"></div>
@@ -258,10 +261,11 @@
               <small id="claim-current-unit"></small>
             </div>
           </details>
+          <button type="button" id="claim-show-result" aria-controls="claim-answer">לתוצאת הבדיקה</button>
         </div>
       </div>
       <div class="claim-results">
-        <div class="card claim-card claim-answer" id="claim-answer" data-state="waiting" aria-live="polite">
+        <div class="card claim-card claim-answer" id="claim-answer" data-state="waiting" aria-live="polite" tabindex="-1">
           <span class="claim-eyebrow">תוצאת הבדיקה</span>
           <h3 id="claim-outcome">הזן את פרטי ההעלאה כדי להתחיל.</h3>
           <p id="claim-result-note" class="claim-note"></p>
@@ -281,6 +285,7 @@
           <p id="claim-price-path-note" class="claim-note" hidden></p>
           <p id="claim-market-error" class="claim-alert" hidden></p>
           <div id="claim-fx" class="claim-fx" hidden></div>
+          <button type="button" id="claim-open-cost" aria-controls="claim-cost-detail" aria-expanded="false" hidden>חישוב ההשפעה על מחיר המוצר</button>
         </div>
         <details class="card claim-card claim-cost" id="claim-cost-detail">
           <summary>פרטים נוספים · השפעה על מחיר המוצר</summary>
@@ -489,26 +494,27 @@
     </div>
   </section>
 
-  <footer class="muted small">נתונים יומיים לפי התאריך שמופיע בכל מדד. מקורות המידע הם Westmetall, Stock Market Data, Cnyes, Yahoo Finance, FRED, ECB ו־AKShare/Sina.</footer>
+  <footer class="muted small">מחירים יומיים לפי התאריך של כל מדד. שעת הבדיקה היא מועד בדיקת הנתון במקור, ואינה שעת עסקה. מקורות המידע הם Westmetall, Stock Market Data, Cnyes, Yahoo Finance, FRED, ECB ו־AKShare/Sina.</footer>
 </main>
 
 <div class="ib-pop" id="ib-pop" role="dialog" aria-labelledby="help-name" hidden></div>
 <script src="app/vendor/echarts.min.js"></script>
-<script src="app/market.js?v=5.6"></script>
-<script src="app/months.js?v=5.6"></script>
-<script src="app/labor.js?v=5.6"></script>
-<script src="app/labor-form.js?v=5.6"></script>
-<script src="app/quick-math.js?v=5.6"></script>
-<script src="app/supplier-math.js?v=5.6"></script>
-<script src="app/offer.js?v=5.6"></script>
-<script src="app/quick.js?v=5.6"></script>
-<script src="app/compare.js?v=5.6"></script>
-<script src="app/home.js?v=5.6"></script>
-<script src="app/refresh.js?v=5.6"></script>
-<script src="app/instruments.js?v=5.6"></script>
-<script src="app/repeat-math.js?v=5.6"></script>
-<script src="app/claim.js?v=5.6"></script>
-<script src="app/app.js?v=5.6"></script>
+<script src="app/freshness.js?v=5.7"></script>
+<script src="app/market.js?v=5.7"></script>
+<script src="app/months.js?v=5.7"></script>
+<script src="app/labor.js?v=5.7"></script>
+<script src="app/labor-form.js?v=5.7"></script>
+<script src="app/quick-math.js?v=5.7"></script>
+<script src="app/supplier-math.js?v=5.7"></script>
+<script src="app/offer.js?v=5.7"></script>
+<script src="app/quick.js?v=5.7"></script>
+<script src="app/compare.js?v=5.7"></script>
+<script src="app/home.js?v=5.7"></script>
+<script src="app/refresh.js?v=5.7"></script>
+<script src="app/instruments.js?v=5.7"></script>
+<script src="app/repeat-math.js?v=5.7"></script>
+<script src="app/claim.js?v=5.7"></script>
+<script src="app/app.js?v=5.7"></script>
 </body>
 </html>
 

@@ -5,12 +5,13 @@ All price percentages and product prices below are synthetic test inputs.
 Run python tests/browser_claim.py [--live] [--webkit].
 """
 import argparse
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from decimal import Decimal as D, ROUND_HALF_UP
 import json
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 from playwright.sync_api import sync_playwright
 
@@ -74,6 +75,13 @@ def exercise(context, base, label):
         assert not issues, issues
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "horizontal overflow"
 
+    def checked(instrument):
+        stamp = payload("latest")["series"][instrument].get("collected_at")
+        if not stamp:
+            return "שעת הבדיקה אינה זמינה"
+        time = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(ZoneInfo("Asia/Jerusalem"))
+        return "נבדק: " + time.strftime("%d.%m.%Y, %H:%M") + " · שעון ישראל"
+
     def choose(instrument, query):
         c("instrument-search").fill(query)
         row = loc(f'#claim-instrument [data-instrument="{instrument}"]')
@@ -92,9 +100,13 @@ def exercise(context, base, label):
     assert "יואן למניה" in home_stock.inner_text()
     assert date.fromisoformat(quote["date"]).strftime("%d.%m.%Y") in home_stock.inner_text()
     number(home_stock.locator(".instrument-value strong"), quote["value"], "public stock quote", percent=False)
+    assert home_stock.locator(".quote-checked").inner_text() == checked("jtgroup")
+    assert home_stock.locator(".quote-checked").evaluate("el => parseFloat(getComputedStyle(el).fontSize)") >= 14
     layout()
     home_stock.click()
     page.wait_for_url(base + "#prices")
+    assert loc("#pr-checked").inner_text() == checked("jtgroup")
+    assert loc('#home-tiles [data-id="jtgroup"] .quote-checked').inner_text() == checked("jtgroup")
 
     # MCU has one latest-price choice. A locked source never switches to another one.
     page.goto(base + "#home", wait_until="networkidle")
@@ -110,12 +122,22 @@ def exercise(context, base, label):
         if not mcu_available:
             assert "המחיר אינו פתוח בדפדפן הזה" in close.inner_text()
     layout()
+    # A material quote has an explicit action to its graph as well as the supplier path.
+    home_search.fill("COMEX")
+    loc('#home-instruments [data-instrument="comex_hg_t"]').click()
+    loc("#home-price").click()
+    page.wait_for_url(base + "#prices")
+    assert loc("#pr-checked").inner_text() == checked("comex_hg_t")
     page.goto(base + "#supplier", wait_until="networkidle")
     c("previous-date").wait_for()
     assert not c("previous-date").input_value()
     assert not c("previous-percent").input_value()
     assert not c("requested-percent").input_value()
     assert not c("weighted-result").is_visible()
+    assert not c("open-cost").is_visible()
+    c("show-result").click()
+    assert c("answer").evaluate("el => el === document.activeElement"), "result action did not focus the answer"
+    assert "הזן" in normalized(c("outcome")), "an empty form produced a completed result"
 
     # A stock stays searchable, with its own share price and a cost-model boundary.
     c("instrument-search").fill("601609")
@@ -134,9 +156,16 @@ def exercise(context, base, label):
     assert "108.15" in normalized(c("price-path"))
     assert not c("weighted-result").is_visible()
     assert c("previous-date").input_value() == previous
+    c("show-result").click()
+    assert c("answer").evaluate("el => el === document.activeElement"), "result action lost keyboard focus"
+    assert c("answer").evaluate("el => { const r=el.getBoundingClientRect(); return r.top>=0 && r.top<innerHeight; }"), "result is outside the viewport"
+    assert c("previous-percent").input_value() == "3" and c("requested-percent").input_value() == "5"
     layout()
 
-    loc("#claim-cost-detail > summary").click()
+    c("open-cost").click()
+    assert c("cost-detail").get_attribute("open") is not None, "cost action did not open the details"
+    assert c("weight").evaluate("el => el === document.activeElement"), "cost action did not focus the required weight"
+    assert c("open-cost").get_attribute("aria-expanded") == "true"
     c("weight").fill("60")
     assert not c("weighted-result").is_visible(), "a previous price reset was assumed"
     c("settled").check()
@@ -169,6 +198,7 @@ def exercise(context, base, label):
     c("previous-date").fill((date.fromisoformat(end) + timedelta(days=1)).isoformat())
     assert not c("weighted-result").is_visible()
     assert c("market-error").is_visible()
+    assert not c("open-cost").is_visible(), "cost action offered a calculation without a valid market period"
     number(c("total"), D(".0815"), "cumulative prices survive an invalid market period")
     c("previous-date").fill(previous)
     c("basis").select_option("last_agreed")
@@ -247,7 +277,7 @@ def exercise(context, base, label):
 
 
 def run(browser, base, label, options):
-    context = browser.new_context(service_workers="block", **options)
+    context = browser.new_context(service_workers="block", timezone_id="America/New_York", **options)
     try:
         exercise(context, base, label)
     finally:

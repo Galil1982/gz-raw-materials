@@ -85,8 +85,10 @@ async function loadAll(force) {
   if(!DATA[prSel]) prSel=SERIES[0].id;
   cmpSel=SimpleCompare.normalize(cmpSel);
   if(!cmpSel.length) cmpSel=SimpleCompare.normalize(SERIES.map(s=>s.id)).slice(0,2);
-  const u=META.updated_at;
-  $("#stamp").textContent="בדיקה אחרונה · "+dmy(u.slice(0,10))+" "+u.slice(11,16)+" UTC";
+  const checks=Object.values(META.series).map(s=>Freshness.instant(s.collected_at)).filter(Boolean);
+  const checked=checks.length?new Date(Math.max(...checks.map(t=>t.getTime()))).toISOString():null;
+  const shown=Freshness.format(checked||META.updated_at);
+  $("#stamp").textContent=shown?(checked?"בדיקה אחרונה: ":"איסוף הנתונים: ")+shown+" · שעון ישראל":"מועד הבדיקה אינו זמין";
   const notice=$("#market-note");
   const notices=[];
   if(!unlocked) notices.push("מחירי לונדון והפליז זמינים בקישור האישי. פתחו אותו פעם אחת בדפדפן הזה.");
@@ -141,9 +143,10 @@ function tileHtml(s, d, sub, chg, idPrefix, pressed, n=d.v.length-1) {
   return `<button class="tile" data-id="${s.id}" style="--tc:${s.color}" ${pressed != null ? `aria-pressed="${pressed}"` : ""}>
     <div class="h"><span class="l">${s.name}</span><span class="sym">${s.sym}</span></div>
     <div class="v">${fmt(d.v[n], s.dec)}</div>
-    <div class="s">${s.unit} · <bdi>${dmy(latest)}</bdi></div>
+    <div class="s quote-date">${s.unit} · נתון מ־<bdi>${dmy(latest)}</bdi></div>
     <div class="s kind">${caption}</div>
     <div class="s source">${sourceAt(s,d,n)}</div>
+    <div class="quote-checked" title="${Freshness.note}">${Freshness.label(META?.series[s.id])}</div>
     <div class="f"><span class="s">${sub}</span>${chg==null?"":`<span class="chg ${cls(chg)}">${pct(chg)}</span>`}</div>
     ${idPrefix ? `<div class="sp" id="${idPrefix}_${s.id}"></div>` : ""}</button>`;
 }
@@ -270,6 +273,7 @@ function priceMonths(from,to) {
   const pill=$("#pr-pill"), summary=$("#pr-summary");
   $("#pr-title").innerHTML=`${s.name} <span class="muted ltr">${s.sym}</span> · ממוצע חודשי`;
   $("#pr-sub").textContent=`${s.unit} · ממוצע המחירים שפורסמו בכל חודש · ${sourceAt(s,d,d.d.length-1)} · נתון אחרון ${dmy(d.d.at(-1))}`;
+  $("#pr-checked").replaceChildren(Freshness.node(META?.series[s.id]));
   const current=rows.get(monthly.current);
   if(current && current.count && to===monthly.end && from<=to) {
     const partial=$("#pr-partial");
@@ -338,6 +342,7 @@ function renderDetail(from, to) {
   if(!d) return;
   $("#pr-title").innerHTML = `${s.name} <span class="muted ltr" style="font-size:15px">${s.sym}</span>` + ((s.id==="lme_cu_3m" || s.id==="lme_cu_close") ? '<button class="ib" data-ib="mcu">?</button>' : "");
   const tail=d.d.length-1;
+  $("#pr-checked").replaceChildren(Freshness.node(META?.series[s.id]));
   const details=[s.unit, sideLabel(s,d,tail),sourceAt(s,d,tail),"נתון אחרון "+dmy(d.d[tail])];
   if(s.id==="lme_cu_close") details.push("היסטוריה מאותו מקור מ־"+dmy(d.d[0]));
   if(s.ccy==="FX") details.push("היסטוריה מ־FRED וציטוט אחרון מ־Yahoo לפי מועד הפרסום.");

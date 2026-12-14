@@ -130,11 +130,14 @@ def publish_quick_fx(root, strict=False, fetch_fx=None, today=None):
             if not rows or (previous and rows[-1][0] < previous[-1][0]):
                 raise ValueError(f"ECB {name} lost daily coverage")
             print("PASS daily FX", name, len(rows), rows[0][0], rows[-1][0])
-        doc.update(status="ok", rates=rates)
+        doc.update(status="ok", rates=rates, collected_at=datetime.now(timezone.utc)
+                   .isoformat(timespec="seconds").replace("+00:00", "Z"))
     except Exception as exc:
         if strict:
             raise
         doc.update(rates=prior.get("rates", {}), last_success=prior.get("last_success", prior.get("checked") if prior.get("status")=="ok" else None))
+        if prior.get("collected_at"):
+            doc["collected_at"] = prior["collected_at"]
         print("::warning::ECB daily FX unavailable", type(exc).__name__, str(exc)[:100])
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")

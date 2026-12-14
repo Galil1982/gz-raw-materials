@@ -53,7 +53,7 @@ const Quick=(()=>{
       source.textContent=series?sourceAt(s,series,series.d.length-1):
         META.series[k]?.private&&!DATA.lme_cu_3m?"גישה אישית":"חסר נתון במקור";
       if(k==="brass_idx")source.textContent+=" · הערכה, ללא פרמיה ועיבוד";
-      b.append(source);buttons.push(b);
+      b.append(source);if(series)b.append(Freshness.node(META?.series[k]));buttons.push(b);
     }
     el("list").replaceChildren(...buttons);
     el("access").textContent="המחירים האחרונים במטבע המקור. בחירת הטווח משפיעה על ההשוואה בלבד."+
@@ -156,11 +156,11 @@ const Quick=(()=>{
     ];
 
     legend.innerHTML=items.map(([_,key,label,c])=>'<span><i class="dot" style="--c:'+c+'"></i><bdi>'+label+'</bdi> <bdi>'+pct(changes[key])+'</bdi></span>').join("");
-    const notes=[labels[id],sourceAt(s,DATA[id],DATA[id].d.length-1)+" · "+dmy(DATA[id].d.at(-1))];
+    const notes=[labels[id],sourceAt(s,DATA[id],DATA[id].d.length-1)+" · "+dmy(DATA[id].d.at(-1)),Freshness.label(DATA[id])];
     for(const cur of new Set([cc,quote,s.ccy])){
       if(cur==="USD")continue;
       const f=rates[cur];
-      notes.push(cur+"/USD · "+sourceAt({},f,f.d.length-1)+" · "+dmy(f.d.at(-1)));
+      notes.push(cur+"/USD · "+sourceAt({},f,f.d.length-1)+" · "+dmy(f.d.at(-1))+" · "+Freshness.label(f));
     }
     if(model.carries)notes.push("נתון קודם מסומן בגרף לפי תאריך המקור.");
     if(id==="brass_idx")notes.push("הערכה, ללא פרמיה ועיבוד.");
@@ -174,6 +174,7 @@ const Quick=(()=>{
     Instruments.mount($("#home-instruments"),{selected:state.basis,onChoose:id=>{
       if(Instruments.isMaterial(id))pick(id,"home");else Home.open(id);
     }});
+    byId("price","home").disabled=!DATA[state.basis];
   }
   function context(){return {...state,rates:{...daily,CNY:DATA.cny_usd,TWD:DATA.twd_usd}};}
   function adopt(value){
@@ -204,6 +205,7 @@ const Quick=(()=>{
     byId("compare","home").onclick=()=>{
       Claim.useQuick();location.hash="supplier";
     };
+    byId("price","home").onclick=()=>Home.open(state.basis);
     byId("basis").onchange=e=>pick(e.target.value,"qc");
     for(const k of ["from","to"])byId(k).oninput=e=>{
       state[k]=e.target.value;
@@ -265,13 +267,13 @@ const Quick=(()=>{
         '<small dir="ltr">'+num(start[attr],places)+' → '+num(end[attr],places)+'</small></div>';
     }).join("");
     const m=DATA[id];
-    const notes=[labels[id]+" · "+sourceAt(s,m,m.d.length-1)+" · "+dmy(m.d.at(-1))];
+    const notes=[labels[id]+" · "+sourceAt(s,m,m.d.length-1)+" · "+dmy(m.d.at(-1))+" · "+Freshness.label(m)];
     const extra=[];
     if(Offer.on()){
       const cross=new Set([cc,s.ccy,quote]);cross.delete("USD");
       for(const code of cross){
         const f=rates[code];
-        notes.push(code+"/USD · "+sourceAt({},f,f.d.length-1)+" · "+dmy(f.d.at(-1)));
+        notes.push(code+"/USD · "+sourceAt({},f,f.d.length-1)+" · "+dmy(f.d.at(-1))+" · "+Freshness.label(f));
       }
       extra.push(...model.warnings);
       if(id==="brass_idx")extra.push("הערכה, ללא פרמיה ועיבוד.");
@@ -284,7 +286,7 @@ const Quick=(()=>{
       return;
     }
     for(const [key,a] of Object.entries(model.required)){
-      if(key!=="material")notes.push(key+"/USD · "+sourceAt({source:null},a,a.d.length-1)+" · "+dmy(a.d.at(-1)));
+      if(key!=="material")notes.push(key+"/USD · "+sourceAt({source:null},a,a.d.length-1)+" · "+dmy(a.d.at(-1))+" · "+Freshness.label(a));
       for(const point of [start,end]){
         const obs=point.used[key];
         if(obs.day!==point.date)extra.push((key==="material"?name:key)+" ל־"+dmy(point.date)+" לפי "+dmy(obs.day));

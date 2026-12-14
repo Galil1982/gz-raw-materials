@@ -1,6 +1,7 @@
 "use strict";
 // USD per 1 unit everywhere. No conversion is applied twice, including for CNY PP.
 const QuickMath=(()=>{
+  const checks=typeof module!=="undefined"&&module.exports?require("./freshness.js"):Freshness;
   function validDay(s){
     if(typeof s!=="string"||!/^20\d\d-\d\d-\d\d$/.test(s)||s<"2019-01-01")return false;
     const t=Date.parse(s);
@@ -13,7 +14,7 @@ const QuickMath=(()=>{
       const rows=payload.rates?.[key];
       if(!Array.isArray(rows)||rows.length<2||!rows.every((r,i)=>Array.isArray(r)&&r.length===2&&validDay(r[0])&&
         r[0]<=payload.checked&&(!i||r[0]>rows[i-1][0])&&Number.isFinite(r[1])&&r[1]>0))continue;
-      result[key]={d:rows.map(r=>r[0]),v:rows.map(r=>r[1]),src:rows.map(()=>"ECB")};
+      result[key]={d:rows.map(r=>r[0]),v:rows.map(r=>r[1]),src:rows.map(()=>"ECB"),collected_at:payload.collected_at};
     }
     return result;
   }
@@ -24,8 +25,11 @@ const QuickMath=(()=>{
     if(!current||!before||before.d.at(-1)>=since)return null;
     const i=current.d.findIndex(t=>t>=since);
     if(i<0)return null;
+    const known=[before.collected_at,current.collected_at];
+    const instants=known.map(t=>checks.instant(t));
+    const collected_at=instants.every(Boolean)?known[instants[0]<=instants[1]?0:1]:undefined;
     return {d:before.d.concat(current.d.slice(i)),v:before.v.map(x=>x*factor).concat(current.v.slice(i)),
-      src:before.src.map(()=>old+" · ECB").concat(current.src.slice(i))};
+      src:before.src.map(()=>old+" · ECB").concat(current.src.slice(i)),collected_at};
   }
   function calculate({price,base,local,quote,rates,country,from,to,all=false}){
     if(!validDay(from)||!validDay(to)||from>=to)return {error:"בחר תאריך התחלה מוקדם מתאריך הסיום."};

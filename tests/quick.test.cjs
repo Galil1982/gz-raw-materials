@@ -56,3 +56,12 @@ test("Euro conversion factors keep predecessor currencies comparable across adop
     close(out.v[0],1);close(out.v[1],1.1);assert.equal(out.d.length,2);
   }
 });
+test("a bridged currency check is known only when both source check times are valid",()=>{
+  const earlier="2026-12-13T08:01:02Z",later="2026-12-14T08:01:02Z";
+  const rates={HRK:{...row([.13],["2022-12-30"]),collected_at:earlier},
+    EUR:{...row([1,1.1],["2022-12-30","2023-01-02"]),collected_at:later}};
+  assert.equal(localRate("hr","EUR",rates).collected_at,earlier);
+  for(const stamp of [undefined,"2026-12-14","2026-02-30T08:01:02Z","2026-12-14T08:01:02"]){
+    assert.equal(localRate("hr","EUR",{...rates,EUR:{...rates.EUR,collected_at:stamp}}).collected_at,undefined);
+  }
+});
