@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13 20:26 UTC",
+ "updated_at": "2026-12-14 07:15 UTC",
  "series": {
   "lme_cu_cash": {
    "name": "נחושת LME cash",
@@ -13,7 +13,7 @@
    "last_source": "Westmetall LME_Cu_cash cash",
    "status": "OK",
    "private": true,
-   "sha256": "798e43de287832c49b70b1abd2bff8664f8e7c8dfe98eaf609aea0924c931a7b"
+   "sha256": "e589180c467b00bff462241d895842881d00b6af020ac8dbc5aa2b321933918b"
   },
   "lme_cu_3m": {
    "name": "נחושת LME 3m",
@@ -27,7 +27,7 @@
    "last_source": "Westmetall LME_Cu_cash 3m",
    "status": "OK",
    "private": true,
-   "sha256": "25efd0debd670f3176a826786d0dfc49f9e3468c02e4f8a34626678f9f5b4789"
+   "sha256": "57f625933fd4a17e7465d5387d2b5323f6aa53e1f2c8606beaa22fb55e7c5f1a"
   },
   "lme_zn_cash": {
    "name": "אבץ LME cash",
@@ -41,7 +41,7 @@
    "last_source": "Westmetall LME_Zn_cash cash",
    "status": "OK",
    "private": true,
-   "sha256": "ee0e824bec8f7144c05b22f2d09455223792785e2bef4c28c57b32f8b13f1b0b"
+   "sha256": "ed206bd7e987a6072c2c86f04185848463a00975fb45c7693996801282d43080"
   },
   "lme_zn_3m": {
    "name": "אבץ LME 3m",
@@ -55,7 +55,7 @@
    "last_source": "Westmetall LME_Zn_cash 3m",
    "status": "OK",
    "private": true,
-   "sha256": "472cbb0ee4f394345e692efe9392278e71fe76733c289dbf5e4ee93e9777413c"
+   "sha256": "cdf02836fdc01679508f01709039512609a39adeaec53f1fc07026504c5bfd3b"
   },
   "comex_hg": {
    "name": "נחושת COMEX",
@@ -64,12 +64,12 @@
    "symbol": "HG=F",
    "internal": false,
    "first": "2019-01-02",
-   "last": "2026-12-11",
-   "last_value": 5.464000225067139,
-   "rows": 2001,
+   "last": "2026-12-14",
+   "last_value": 5.417500019073486,
+   "rows": 2002,
    "last_source": "Yahoo HG=F",
    "status": "OK",
-   "sha256": "94d1c747084f948b41fee8a5a6f6dd2af18ac80702894c20a8c0c6c316aa1ca9"
+   "sha256": "c70df43d53c5fc97dc7cdcf6affe0d63c7a33f2dd9543670aefaafc7e262a7b0"
   },
   "dce_pp": {
    "name": "פוליפרופילן DCE",
@@ -92,12 +92,12 @@
    "symbol": "USD/CNY",
    "internal": true,
    "first": "2019-01-02",
-   "last": "2026-12-11",
-   "last_value": 6.678100109100342,
+   "last": "2026-12-14",
+   "last_value": 6.683599948883057,
    "rows": 1981,
    "last_source": "Yahoo CNY=X",
    "status": "OK",
-   "sha256": "c511aeaa899537480839091999db1fc954223c6b787d4b409a70064fa05b4298"
+   "sha256": "59b1e7bc386014ea2bb7a0d18e259d1559b8aa0c522e8347934d6b4c3c799ab5"
   },
   "usd_twd": {
    "name": "טאיוואני לדולר",
@@ -106,12 +106,12 @@
    "symbol": "USD/TWD",
    "internal": true,
    "first": "2019-01-02",
-   "last": "2026-12-11",
-   "last_value": 33.036598205566406,
+   "last": "2026-12-14",
+   "last_value": 33.058998107910156,
    "rows": 1981,
    "last_source": "Yahoo TWD=X",
    "status": "OK",
-   "sha256": "3a4dc93f8bcaa6f2fafcee39a9e02804b158acee2f0c63c38caf314beed72b6f"
+   "sha256": "090d6f352c72cd0237a11587c4005a9629e7a13ce7bac4665db37e19c46dacf2"
   },
   "jtgroup": {
    "name": "Ningbo Jintian - משלים",
@@ -120,12 +120,12 @@
    "symbol": "601609.SS",
    "internal": false,
    "first": "2020-04-22",
-   "last": "2026-12-11",
-   "last_value": 9.0600004196167,
-   "rows": 1611,
+   "last": "2026-12-14",
+   "last_value": 9.100000381469727,
+   "rows": 1612,
    "last_source": "Yahoo 601609.SS",
    "status": "OK",
-   "sha256": "d5f746e1d6f459ad1b94db6998754163318166328e1293a306e0a73134e49c46"
+   "sha256": "6a29b43e00d305480c70bd47755f537044c922003eb9226ac8579d34f56e0f99"
   },
   "cny_usd": {
    "name": "יואן מול דולר",
@@ -134,12 +134,12 @@
    "symbol": "CNY/USD",
    "internal": false,
    "first": "2019-01-02",
-   "last": "2026-12-11",
-   "last_value": 0.14974318798205583,
+   "last": "2026-12-14",
+   "last_value": 0.1496199664324788,
    "rows": 1981,
    "last_source": "1 / Yahoo CNY=X",
    "status": "OK",
-   "sha256": "fc4120dc2e0c2277cfcb1976b9e62fc810f9341867eaf48b4dd4418c6e64e0c5"
+   "sha256": "13116f2fe59fe2935385f475316a5aa422a88d23acb444990d48492709769b78"
   },
   "twd_usd": {
    "name": "טאיוואני מול דולר",
@@ -148,12 +148,12 @@
    "symbol": "TWD/USD",
    "internal": false,
    "first": "2019-01-02",
-   "last": "2026-12-11",
-   "last_value": 0.030269460365671304,
+   "last": "2026-12-14",
+   "last_value": 0.030248950580287735,
    "rows": 1981,
    "last_source": "1 / Yahoo TWD=X",
    "status": "OK",
-   "sha256": "fe59fbe997b259994b8c3e9d6fa5ddf74cc4abdb62e536cbf3822fe0cbab2d66"
+   "sha256": "ff199b380e0fcfb780147758ab2ac983c1c0476ca2484507321fa6705d20dc58"
   },
   "comex_hg_t": {
    "name": "נחושת COMEX לטון",
@@ -162,12 +162,12 @@
    "symbol": "comex_hg_t",
    "internal": false,
    "first": "2019-01-02",
-   "last": "2026-12-11",
-   "last_value": 12046.044176187515,
-   "rows": 2001,
+   "last": "2026-12-14",
+   "last_value": 11943.52889204979,
+   "rows": 2002,
    "last_source": "Yahoo HG=F × 2204.62",
    "status": "OK",
-   "sha256": "ac6c92986207c14eeb3aec7b7cf51310b102e49124b2c6264c998cfb46f94338"
+   "sha256": "f2c353e12f6f3b5aaea9d1fe730430c47534752abe70636eb79d3f0d5ebbb835"
   },
   "brass_idx": {
    "name": "פליז Cash 60/40 - הערכה, ללא פרמיה ועיבוד",
@@ -181,7 +181,7 @@
    "last_source": "Westmetall Cash 60% Cu + 40% Zn",
    "status": "OK",
    "private": true,
-   "sha256": "93d13ec8695d9d62d2691f83bbd08692b6e60784e77f2210034a4a3fb1318490"
+   "sha256": "19e71f9b8d0bede5cffc5d9df627df34aac22ae2a6d978ad080c20b66e65fe98"
   },
   "lme_cu_close": {
    "name": "נחושת LME ל־3 חודשים · סגירה",
@@ -194,7 +194,7 @@
    "last": "2026-12-11",
    "rows": 30,
    "private": true,
-   "sha256": "c43db16b758976fb75b900f6dcfe6548c8c6d8c953b51789251e103d73f09836"
+   "sha256": "2e001b6e3fdd5c072ffaa53277d79341eea9f9fbe92764bc26f1b51efca2d223"
   }
  }
 }
