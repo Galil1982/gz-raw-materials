@@ -151,11 +151,13 @@ def exercise(context, base):
     initial = preview()
     loc("#home-country").select_option("tw")
     tw = changed(initial)
-    loc("#home-material").select_option("pp")
+    loc("#home-instruments-search").fill("PP")
+    loc('#home-instruments [data-instrument="dce_pp"]').click()
     pp = changed(tw)
     loc("#home-country").select_option("cn")
     cn = changed(pp)
-    loc("#home-material").select_option("copper")
+    loc("#home-instruments-search").fill("COMEX")
+    loc('#home-instruments [data-instrument="comex_hg_t"]').click()
     before = changed(cn)
     assert before == initial
     for code in ("1M", "1W", "3M"):
@@ -215,6 +217,7 @@ def exercise(context, base):
         loc("#cmp-table tbody tr").first.wait_for()
         layout()
     loc('#tabs [data-view="supplier"]').click()
+    page.goto(base+"#supplier-details", wait_until="networkidle")
     loc("#qc-country").wait_for()
     active("supplier")
     for key in ("claim", "offer", "lci"):
@@ -256,3 +259,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

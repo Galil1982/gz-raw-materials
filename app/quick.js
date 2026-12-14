@@ -96,7 +96,7 @@ const Quick=(()=>{
     if(!v)return;
     if(Object.hasOwn(types,v.material))state.material=v.material;
     if(countries.includes(v.country))state.country=v.country;
-    if(symbols.includes(v.pair)&&v.pair!==local())state.pair=v.pair;
+    if(symbols.includes(v.pair))state.pair=v.pair;
     if(RANGES.some(([k])=>v.range===k))state.range=v.range;
     if(QuickMath.validDay(v.from)&&QuickMath.validDay(v.to)){
       state.from=v.from;state.to=v.to;
@@ -116,7 +116,7 @@ const Quick=(()=>{
       return [k,label+" · "+english[k]+(locked?" · לא זמין כאן":""),locked];
     }),state.material);
     choices(byId("country",prefix),countries.map(k=>[k,Labor.countries[k]]),state.country);
-    choices(byId("pair",prefix),symbols.filter(k=>k!==cc).map(k=>[k,money[cc]+" מול "+money[k]+"  ·  \u2066"+cc+"/"+k+"\u2069"]),state.pair);
+    choices(byId("pair",prefix),symbols.map(k=>[k,money[cc]+" מול "+money[k]+"  ·  \u2066"+cc+"/"+k+"\u2069"]),state.pair);
     const ids=idList();
     if(!state.basis)state.basis=ids[0]||"";
     catalog(prefix);
@@ -136,18 +136,16 @@ const Quick=(()=>{
       plot.hidden=true;charts["home-preview-chart"]?.clear();
     };
     if(!s||!DATA[id])return fail("יש לבחור מדד זמין.");
-    if(!Offer.on()&&!Home.valid())return fail("בחר תאריך התחלה מוקדם מתאריך הסיום.");
+    if(!Home.valid())return fail("בחר תאריך התחלה מוקדם מתאריך הסיום.");
     const rates={...daily,CNY:DATA.cny_usd,TWD:DATA.twd_usd};
-    Offer.setup();
-    const model=Offer.on()?Offer.compute(rates):QuickMath.calculate({
+    const model=QuickMath.calculate({
       price:DATA[id],base:s.ccy,local:cc,quote,rates,country:state.country,from,to,all:Home.selection().range==="ALL"});
     if(model.error){
-      const more=Offer.on()?" לשינוי תקופות עם עבודה, פתח את בדיקת הספק.":
-        id==="lme_cu_close"&&from<DATA[id].d[0]?" מחירי הסגירה זמינים מ־"+dmy(DATA[id].d[0])+". נסה חודש או שבוע.":"";
+      const more=id==="lme_cu_close"&&from<DATA[id].d[0]?" מחירי הסגירה זמינים מ־"+dmy(DATA[id].d[0])+". נסה חודש או שבוע.":"";
       return fail(model.error+more);
     }
     const {start,end,changes}=model;
-    const format=Offer.on()?Offer.changeDate:dmy;
+    const format=dmy;
     $("#home-period").textContent=format(start.date)+" עד "+format(end.date);
     const name=types[state.material][0];
     box.textContent="מחיר ה"+name+" ב"+money[cc]+" "+directions(changes.localCost)+".";
@@ -156,7 +154,7 @@ const Quick=(()=>{
       ["fx","fx",cc+"/"+quote,"#275fbe",6],
       ["local","localCost",name+" ב"+money[cc],"#007c72",id==="comex_hg"?4:2]
     ];
-    if(Offer.on())items.push(["wage","labor","עבודה ב"+quote,"#7047b3",2]);
+
     legend.innerHTML=items.map(([_,key,label,c])=>'<span><i class="dot" style="--c:'+c+'"></i><bdi>'+label+'</bdi> <bdi>'+pct(changes[key])+'</bdi></span>').join("");
     const notes=[labels[id],sourceAt(s,DATA[id],DATA[id].d.length-1)+" · "+dmy(DATA[id].d.at(-1))];
     for(const cur of new Set([cc,quote,s.ccy])){
@@ -164,17 +162,27 @@ const Quick=(()=>{
       const f=rates[cur];
       notes.push(cur+"/USD · "+sourceAt({},f,f.d.length-1)+" · "+dmy(f.d.at(-1)));
     }
-    if(Offer.on())notes.push(byId("labor-source").textContent,...model.warnings);
-    else if(model.carries)notes.push("נתון קודם מסומן בגרף לפי תאריך המקור.");
+    if(model.carries)notes.push("נתון קודם מסומן בגרף לפי תאריך המקור.");
     if(id==="brass_idx")notes.push("הערכה, ללא פרמיה ועיבוד.");
     source.textContent=notes.join(" · ");
-    Offer.result(model);
-    const extra=$("#home-preview-ask");
-    extra.hidden=byId("offer").hidden;
-    if(!extra.hidden)extra.textContent=byId("breakdown").hidden?"לבדיקת השפעה על המוצר, הזן את משקלות העלות בבדיקת הספק.":byId("outcome").textContent+" עלות משוקללת "+byId("total").textContent;
-    plot.hidden=false;draw(model,items,plot);
+    $("#home-preview-ask").hidden=true;
+    plot.hidden=false;draw(model,items,plot,false);
   }
-  function home(){fields("home");Offer.home();preview();}
+  function home(){
+    fields("home");Offer.home();preview();
+    Instruments.mount($("#home-instruments"),{selected:state.basis,onChoose:id=>{
+      if(Instruments.isMaterial(id))pick(id,"home");else Home.open(id);
+    }});
+  }
+  function context(){return {...state,rates:{...daily,CNY:DATA.cny_usd,TWD:DATA.twd_usd}};}
+  function adopt(value){
+    const material=Object.keys(types).find(key=>types[key][1].includes(value.basis));
+    if(material){state.material=material;state.basis=value.basis;explicitBasis=true;}
+    if(countries.includes(value.country))state.country=value.country;
+    if(symbols.includes(value.pair))state.pair=value.pair;
+    if(QuickMath.validDay(value.from)&&QuickMath.validDay(value.to)){state.range="CUSTOM";state.from=value.from;state.to=value.to;}
+    Offer.adopt();save();
+  }
   function bind(){
     restore();
     Offer.bind(state,render);
@@ -193,8 +201,7 @@ const Quick=(()=>{
       };
     }
     byId("compare","home").onclick=()=>{
-      if(!Offer.on()&&Home.valid()){Object.assign(state,Home.selection());save();}
-      location.hash="supplier";
+      Claim.useQuick();location.hash="supplier";
     };
     byId("basis").onchange=e=>pick(e.target.value,"qc");
     for(const k of ["from","to"])byId(k).oninput=e=>{
@@ -300,19 +307,19 @@ const Quick=(()=>{
     if(id==="comex_hg_t")detail("מחיר חוזה COMEX הרציף הומר מדולר לליברה לדולר לטון לפי מקדם 2,204.62. מחירי LME זמינים בקישור האישי.");
     draw(model,items);
   }
-  function draw({points,start},items,container=byId("chart")){
+  function draw({points,start},items,container=byId("chart"),isLabor=Offer.on()){
     const graph=chart(container),opt=baseOpt();
     graph.resize();
     opt.grid={top:14,left:10,right:20,bottom:12,containLabel:true};
     opt.dataZoom=[];
     opt.xAxis={type:"category",data:points.map(r=>r.date),boundaryGap:false,
-      axisLabel:{hideOverlap:true,color:"#52617c",formatter:d=>Offer.on()?Offer.changeDate(d):points.length>260?d.slice(5,7)+"/"+d.slice(2,4):dmy(d).slice(0,5)}};
+      axisLabel:{hideOverlap:true,color:"#52617c",formatter:d=>isLabor?Offer.changeDate(d):points.length>260?d.slice(5,7)+"/"+d.slice(2,4):dmy(d).slice(0,5)}};
     opt.yAxis={...opt.yAxis,type:"value",scale:true,splitNumber:4,axisLabel:{color:"#52617c",hideOverlap:true}};
     opt.tooltip={trigger:"axis",confine:true,renderMode:"richText",textStyle:{fontFamily:"Tahoma,Arial",fontSize:12},
       formatter:args=>{
         const row=points[args[0]?.dataIndex];
         if(!row||row.gap)return "אין נתון";
-        const lines=[Offer.on()?Offer.changeDate(row.date):dmy(row.date),...items.map(([_,key,label,,dec])=>label+"   "+(key==="labor"?"":num(row[key],dec)+"   ")+pct(row[key]/start[key]-1))];
+        const lines=[isLabor?Offer.changeDate(row.date):dmy(row.date),...items.map(([_,key,label,,dec])=>label+"   "+(key==="labor"?"":num(row[key],dec)+"   ")+pct(row[key]/start[key]-1))];
         for(const [key,item] of Object.entries(row.used||{}))if(item.day!==row.date)
           lines.push((key==="material"?"חומר גלם":key)+" · נתון אחרון מ־"+dmy(item.day));
         return lines.join("\n");
@@ -324,5 +331,6 @@ const Quick=(()=>{
     }));
     graph.setOption(opt,true);
   }
-  return {bind,render,home,preview,load,setRates,example,option};
+  return {bind,render,home,preview,load,setRates,example,option,context,adopt};
 })();
+

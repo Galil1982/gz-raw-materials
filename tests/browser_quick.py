@@ -98,15 +98,18 @@ def exercise(context, base):
     assert home("material").input_value() == "copper"
     assert home("country").input_value() == "cn"
     pair(home("pair"), "CNY")
-    home("material").select_option("pp")
+    loc("#home-instruments-search").fill("PP")
+    loc('#home-instruments [data-instrument="dce_pp"]').click()
     home("country").select_option("gr")
     pair(home("pair"), "EUR")
-    home("material").select_option("copper")
+    loc("#home-instruments-search").fill("COMEX")
+    loc('#home-instruments [data-instrument="comex_hg_t"]').click()
     home("country").select_option("cn")
     pair(home("pair"), "CNY")
     layout()
     home("compare").click()
     page.wait_for_url(base + "#supplier")
+    page.goto(base+"#supplier-details", wait_until="networkidle")
     quick("country").wait_for()
     assert quick("country").input_value() == "cn"
     assert quick("material").input_value() == "copper"
@@ -167,6 +170,7 @@ def exercise(context, base):
     quick("country").select_option("il")
     page.goto(base+"#copper-china")
     page.wait_for_url(base+"#supplier")
+    page.goto(base+"#supplier-details", wait_until="networkidle")
     assert quick("country").input_value()=="cn" and quick("material").input_value()=="copper"
     assert loc('#qc-ranges [data-r="3M"]').get_attribute("aria-pressed")=="true"
     pair(quick("pair"),"CNY")
@@ -208,3 +212,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

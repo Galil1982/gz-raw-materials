@@ -111,7 +111,7 @@ def exercise(context, base):
         layout()
         return a, b
 
-    page.goto(base + "#supplier", wait_until="networkidle")
+    page.goto(base + "#supplier-details", wait_until="networkidle")
     demand.wait_for()
     copper = load("comex_hg_t")["rows"]
     cny = load("cny_usd")["rows"]
@@ -227,3 +227,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

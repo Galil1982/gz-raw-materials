@@ -526,6 +526,9 @@ function bindSupplier() {
 }
 
 Object.assign(INFO,{
+  repeat:["בדיקת התייקרות נוספת","מתחילים במחיר האחרון שסוכם ובבקשה החדשה. את השינוי בשוק בודקים מתאריך ההעלאה הקודמת. כדי לקבוע השפעה על המוצר כולו דרושים גם משקל החומר והבסיס שעליו הוסכם."],
+  compound:["איך מצטברים אחוזים?","כל תוספת מחושבת על המחיר המעודכן. לדוגמה, 4% ואחריהם 6% הופכים מחיר של 100 ל־104 ואז ל־110.24. זו המחשה בלבד. השינוי המצטבר הוא 10.24%."],
+  resetbase:["מאיזה מחיר בודקים?","אם המחיר האחרון כבר סגר את הפער בעלויות עד אותו מועד, בודקים את השינוי שקרה אחריו. כשבודקים מבסיס מוקדם יותר, מביאים בחשבון גם את ההתייקרות שכבר אושרה. חלק החומר צריך להתייחס לבסיס שנבחר."],
   pair:["חומר גלם ומטבע","בחר את המדינה שבה מיוצר המוצר. אם בחרת בסין, CNY/USD מציג כמה דולרים שווה יואן אחד. מחיר נחושת ביואן מתקבל מחלוקת המחיר בדולר בשער הזה."],
   claim:["בדיקת דרישת ספק","בחר את החומר, מדינת הייצור ומטבע העסקה. הזן את אחוז ההעלאה ואת חלקו של החומר בעלות המוצר. השינוי המחושב הוא אומדן, והוא אינו מוכיח שהספק מרוויח או מפסיד."],
   offer:["מה משמעות הפער?","הפער הוא הדרישה פחות השינוי שחושב. אם הספק מבקש 6% והעלות עלתה לפי החישוב ב־4%, הפער הוא 2 נקודות אחוז. שדה ריק משאיר את ההשוואה ללא דרישה."],
@@ -577,18 +580,18 @@ window.addEventListener("keydown",e=>{if(e.key==="Escape")closeHelp(true);});
 window.addEventListener("resize",()=>closeHelp());
 
 /* ---------- navigation & init ---------- */
-const VIEWS = ["home", "prices", "compare", "supplier", "calculator"];
+const VIEWS = ["home", "prices", "compare", "supplier", "supplier-details", "calculator"];
 function show(v) {
-  if(v==="copper-china"){Quick.example();v="supplier";history.replaceState(null,"",location.pathname+location.search+"#supplier");}
+  if(v==="copper-china"){Quick.example();Claim.useQuick();v="supplier";history.replaceState(null,"",location.pathname+location.search+"#supplier");}
   closeHelp();
   const market=v==="home-market";
   if (!VIEWS.includes(v)) v = "home";
-  const tab=v==="calculator"?"supplier":v==="prices"?"home":v;
-  $(".app").classList.toggle("quick-first",v==="supplier"||v==="home");
+  const tab=(v==="calculator"||v==="supplier-details")?"supplier":v==="prices"?"home":v;
+  $(".app").classList.toggle("quick-first",v==="supplier"||v==="supplier-details"||v==="home");
   document.querySelectorAll("section[data-view]").forEach(x => { x.hidden = x.dataset.view !== (v==="prices"?"home":v); });
   document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.view === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("#prices").hidden=true;
-  ({ home: renderHome, prices: ()=>{renderHome();$("#prices").hidden=false;renderPrices();}, compare: renderCompare, supplier: Quick.render, calculator: renderSupplier })[v]();
+  ({ home: renderHome, prices: ()=>{renderHome();$("#prices").hidden=false;renderPrices();}, compare: renderCompare, supplier: Claim.render, "supplier-details": Quick.render, calculator: renderSupplier })[v]();
   Object.values(charts).forEach(c => c.resize());
   labelHelp();
   if(v==="prices")$("#prices").scrollIntoView({block:"start"});
@@ -628,8 +631,10 @@ async function init() {
   $("#q-go").onclick = () => { if(sp.labor)sp.labor.on=false; sp.monthly=false; sp.demand = $("#q-demand").value; if ($("#q-base").value) sp.base = $("#q-base").value; sp.now = lastDateAll(); store.set("sp", sp); location.hash = "calculator"; };
   bindSupplier();
   Quick.bind();
+  Claim.bind();
   window.addEventListener("hashchange", route);
   route();
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(() => {});
 init();
+

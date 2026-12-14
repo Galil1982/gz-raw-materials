@@ -121,7 +121,7 @@ def exercise(context, base):
     loc('#home-tiles [data-id="cny_usd"]').wait_for()
     assert not loc('#home-tiles [data-id="lme_cu_3m"]').count()
     loc('#tabs [data-view="supplier"]').click()
-    loc("#qc-advanced").click()
+    page.goto(base+"#calculator", wait_until="networkidle")
     toggle.wait_for()
     assert panel.is_hidden()
     remove.first.wait_for()
@@ -272,3 +272,4 @@ if __name__ == "__main__":
         while tb.tb_next and tb.tb_next.tb_frame.f_code.co_filename == __file__:
             tb = tb.tb_next
         raise SystemExit(f"Labor browser check failed: {type(exc).__name__}, line {tb.tb_lineno}") from None
+

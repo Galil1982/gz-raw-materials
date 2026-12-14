@@ -1,0 +1,252 @@
+"""Exercise the simple repeat-increase screen with disposable supplier examples.
+
+The market oracle uses actual public observations, independently of page helpers.
+All price percentages and product prices below are synthetic test inputs.
+Run python tests/browser_claim.py [--live] [--webkit].
+"""
+import argparse
+from datetime import date, timedelta
+from decimal import Decimal as D, ROUND_HALF_UP
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+from browser_labor import normalized, site
+
+
+def number(field, expected, label, percent=True):
+    field.wait_for()
+    text = normalized(field).replace(",", "")
+    values = re.findall(r"[+-]?\d+(?:\.\d+)?", text)
+    rounded = (expected * (D(100) if percent else D(1))).quantize(D(".01"), rounding=ROUND_HALF_UP)
+    assert values and D(values[0]) == rounded, (label, str(rounded), text)
+
+
+def exercise(context, base, label):
+    issues, replies = [], {}
+    locked = False
+    wanted = {urlsplit(base).path + f"data/{key}.json": key for key in ("latest", "comex_hg_t", "jtgroup")}
+
+    def restrict(route):
+        request = route.request
+        static_icon = request.url == base + "app/icon-192.png"
+        # Chromium may re-request its unchanged favicon after a hash navigation.
+        # Only this exact static URL is permitted while the input form is locked.
+        if (locked and not static_icon) or request.method != "GET" or request.post_data is not None or not request.url.startswith(base):
+            issues.append("unexpected network request: " + request.method + " " + urlsplit(request.url).path + " (" + request.resource_type + ")")
+            return route.abort()
+        return route.continue_()
+
+    def record(response):
+        key = wanted.get(urlsplit(response.url).path)
+        if key:
+            replies[key] = response
+
+    context.route("**/*", restrict)
+    context.set_default_timeout(15000)
+    page = context.new_page()
+    page.on("response", record)
+    page.on("pageerror", lambda _: issues.append("script"))
+    page.on("websocket", lambda _: issues.append("socket"))
+    page.goto(base + "#home", wait_until="networkidle")
+    loc = page.locator
+    c = lambda key: loc("#claim-" + key)
+
+    def payload(key):
+        response = replies[key]
+        assert response.ok
+        return json.loads(response.body(), parse_float=D, parse_int=D)
+
+    copper = payload("comex_hg_t")["rows"]
+    end = max(row["last"] for row in payload("latest")["series"].values() if not row.get("internal"))
+    earlier, previous = copper[-180]["date"], copper[-120]["date"]
+
+    def last_value(day):
+        return next(row["value"] for row in reversed(copper) if row["date"] <= day)
+
+    def change(start):
+        return last_value(end) / last_value(start) - 1
+
+    def layout():
+        assert not issues, issues
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "horizontal overflow"
+
+    def choose(instrument, query):
+        c("instrument-search").fill(query)
+        row = loc(f'#claim-instrument [data-instrument="{instrument}"]')
+        assert row.is_visible() and row.is_enabled(), instrument
+        row.click()
+        assert not c("instrument-search-results").is_visible()
+
+    # The public home search exposes the full stock name and its actual share quote.
+    home_search = loc("#home-instruments-search")
+    home_search.fill("601609")
+    home_stock = loc('#home-instruments [data-instrument="jtgroup"]')
+    assert home_stock.is_visible() and home_stock.is_enabled()
+    quote = payload("jtgroup")["rows"][-1]
+    assert "Ningbo Jintian Copper" in home_stock.inner_text()
+    assert "601609.SS" in home_stock.inner_text()
+    assert "יואן למניה" in home_stock.inner_text()
+    assert date.fromisoformat(quote["date"]).strftime("%d.%m.%Y") in home_stock.inner_text()
+    number(home_stock.locator(".instrument-value strong"), quote["value"], "public stock quote", percent=False)
+    layout()
+    home_stock.click()
+    page.wait_for_url(base + "#prices")
+
+    # MCU deliberately exposes both price definitions, including a locked source.
+    page.goto(base + "#home", wait_until="networkidle")
+    home_search.fill("MCU")
+    close = loc('#home-instruments [data-instrument="lme_cu_close"]')
+    reference = loc('#home-instruments [data-instrument="lme_cu_3m"]')
+    assert close.is_visible() and reference.is_visible()
+    assert "מחיר סגירת יום" in close.inner_text()
+    assert "מחיר ייחוס בצהריים" in reference.inner_text()
+    for row in (close, reference):
+        assert "נחושת LME לשלושה חודשים" in row.inner_text()
+        assert "LME Copper 3 Month" in row.inner_text()
+        if not row.is_enabled():
+            assert "המחיר אינו פתוח בדפדפן הזה" in row.inner_text()
+    layout()
+    page.goto(base + "#supplier", wait_until="networkidle")
+    c("previous-date").wait_for()
+    assert not c("previous-date").input_value()
+    assert not c("previous-percent").input_value()
+    assert not c("requested-percent").input_value()
+    assert not c("weighted-result").is_visible()
+
+    # A stock stays searchable, with its own share price and a cost-model boundary.
+    c("instrument-search").fill("601609")
+    stock = loc('#claim-instrument [data-instrument="jtgroup"]')
+    assert stock.is_visible() and not stock.is_enabled()
+    assert "למניה" in stock.inner_text()
+    choose("comex_hg_t", "COMEX")
+    c("country").select_option("cn")
+    c("currency").select_option("USD")
+    locked = True
+    c("previous-date").fill(previous)
+    c("previous-percent").fill("3")
+    c("requested-percent").fill("5")
+    number(c("total"), D(".0815"), "successive price changes")
+    number(c("market"), change(previous), "material change since previous rise")
+    assert "108.15" in normalized(c("price-path"))
+    assert not c("weighted-result").is_visible()
+    assert c("previous-date").input_value() == previous
+    layout()
+
+    loc("#claim-cost-detail > summary").click()
+    c("weight").fill("60")
+    assert not c("weighted-result").is_visible(), "a previous price reset was assumed"
+    c("settled").check()
+    incremental = D(".6") * change(previous)
+    number(c("expected"), incremental, "new base does not subtract the prior grant")
+    number(c("gap"), D(".05") - incremental, "gap in percentage points")
+    number(c("total"), D(".0815"), "sum is independent of cost model")
+    loc(".claim-small-detail > summary").click()
+    c("current-price").fill("206")
+    assert "200.00" in normalized(c("price-path")) and "216.30" in normalized(c("price-path"))
+    layout()
+    if label.startswith("Chrome "):
+        directory = Path("/tmp/claim-screenshots")
+        directory.mkdir(parents=True, exist_ok=True)
+        suffix = label.removeprefix("Chrome ")
+        page.screenshot(path=str(directory / f"claim-chrome-{suffix}.png"), full_page=True)
+        c("answer").screenshot(path=str(directory / f"claim-result-chrome-{suffix}.png"))
+
+    # The original-cost comparison divides by the already accepted price factor.
+    c("basis").select_option("original")
+    assert not c("weighted-result").is_visible()
+    c("original-date").fill(earlier)
+    original = (1 + D(".6") * change(earlier)) / D("1.03") - 1
+    number(c("expected"), original, "original baseline accounts for prior grant once")
+    number(c("gap"), D(".05") - original, "original baseline gap")
+    assert c("previous-date").input_value() == previous
+    assert c("original-date").input_value() == earlier
+
+    # Price arithmetic stays available when a market comparison cannot be made.
+    c("previous-date").fill((date.fromisoformat(end) + timedelta(days=1)).isoformat())
+    assert not c("weighted-result").is_visible()
+    assert c("market-error").is_visible()
+    number(c("total"), D(".0815"), "cumulative prices survive an invalid market period")
+    c("previous-date").fill(previous)
+    c("basis").select_option("last_agreed")
+    assert not c("settled").is_checked()
+    c("settled").check()
+    number(c("expected"), incremental, "restored valid period")
+    c("weight").fill("101")
+    assert not c("weighted-result").is_visible()
+    c("weight").fill("60")
+    number(c("expected"), incremental, "valid weight restored")
+    assert "200.00" in normalized(c("price-path")) and "216.30" in normalized(c("price-path"))
+    layout()
+
+    # Browser-local state survives reopening. Neither dates nor a settled basis reset.
+    locked = False
+    page.reload(wait_until="networkidle")
+    c("previous-date").wait_for()
+    assert c("previous-date").input_value() == previous
+    assert c("previous-percent").input_value() == "3"
+    assert c("requested-percent").input_value() == "5"
+    assert c("settled").is_checked()
+    loc("#claim-cost-detail > summary").click()
+    number(c("expected"), incremental, "preserved browser-local scenario")
+    number(c("total"), D(".0815"), "preserved cumulative request")
+    locked = True
+
+    # Changing the material preserves the entered dates and requests.
+    choose("dce_pp", "PP0")
+    assert c("previous-date").input_value() == previous
+    assert c("previous-percent").input_value() == "3"
+    assert c("requested-percent").input_value() == "5"
+    assert not c("weight").input_value()
+    assert not c("settled").is_checked()
+    number(c("total"), D(".0815"), "new material preserves price history")
+    choose("comex_hg_t", "COMEX")
+    number(c("market"), change(previous), "returning to the exact source")
+
+    # Detailed analysis starts with the same source and dates, without an annual jump.
+    c("details-link").click()
+    page.wait_for_url(base + "#supplier-details")
+    loc("#qc-basis").wait_for()
+    assert loc("#qc-basis").input_value() == "comex_hg_t"
+    assert loc("#qc-from").input_value() == previous
+    assert loc("#qc-to").input_value() == end
+    assert not loc("#qc-lci").is_checked()
+    assert loc("#qc-demand").input_value() == ""
+    assert loc("#qc-mw").input_value() == ""
+    assert not loc("#qc-total").is_visible()
+    layout()
+    page.close()
+
+
+def run(browser, base, label, options):
+    context = browser.new_context(service_workers="block", **options)
+    try:
+        exercise(context, base, label)
+    finally:
+        context.close()
+    print("PASS repeat claim", label, "exact instruments, compound prices, both cost bases, missing data, local privacy and persistence")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--live", action="store_true")
+    parser.add_argument("--webkit", action="store_true")
+    args = parser.parse_args()
+    if not __debug__:
+        raise SystemExit("Assertions required")
+    with site(args.live) as base, sync_playwright() as pw:
+        chrome = pw.chromium.launch(channel="chrome", headless=True)
+        for width, height in ((390, 844), (1440, 960)):
+            run(chrome, base, f"Chrome {width}x{height}", {"viewport": dict(width=width, height=height)})
+        chrome.close()
+        if args.webkit:
+            webkit = pw.webkit.launch(headless=True)
+            run(webkit, base, "WebKit iPhone 13 viewport", pw.devices["iPhone 13"])
+            webkit.close()
+
+
+if __name__ == "__main__":
+    main()
