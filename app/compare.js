@@ -1,10 +1,11 @@
-// Pick one physical copper source for an entire comparison. Never concatenate prices.
+// Copper (MCU) always uses its closing series for the entire comparison.
 "use strict";
 const SimpleCompare=(()=>{
-  const CU="lme_cu_3m",OTHER="lme_cu_close",TON="comex_hg_t";
-  const canonical=id=>id===OTHER?CU:id==="comex_hg"?TON:id;
+  // Retain the saved selection key. Its displayed data always comes from CLOSE.
+  const CU="lme_cu_3m",CLOSE="lme_cu_close",TON="comex_hg_t";
+  const canonical=id=>id===CLOSE?CU:id==="comex_hg"?TON:id;
   const titles={
-    lme_cu_3m:"נחושת LME ל־3 חודשים",lme_cu_cash:"נחושת LME במזומן",
+    lme_cu_3m:"נחושת · Copper (MCU)",lme_cu_cash:"נחושת LME במזומן",
     lme_zn_3m:"אבץ LME ל־3 חודשים",lme_zn_cash:"אבץ LME במזומן",
     comex_hg_t:"נחושת COMEX לטון",brass_idx:"פליז 60/40 · הערכה",
     dce_pp:"פוליפרופילן DCE",jtgroup:"מניית Jintian",
@@ -12,7 +13,7 @@ const SimpleCompare=(()=>{
   };
   function normalize(ids,data=DATA){
     return [...new Set((Array.isArray(ids)?ids:[]).map(canonical))].filter(id=>
-      Object.hasOwn(titles,id)&&(data[id]||(id===CU&&data[OTHER])));
+      Object.hasOwn(titles,id)&&(id===CU?data[CLOSE]?.d?.length:data[id]));
   }
   function last(s,day){
     let a=0,b=s.d.length;
@@ -35,22 +36,11 @@ const SimpleCompare=(()=>{
     return {a,b,first:from,latest:s.d[b]};
   }
   function preferred(from,to,data=DATA){
-    const a=span(data[CU],from,to),b=span(data[OTHER],from,to);
-    if(!a)return b?OTHER:null;
-    if(!b||a.latest>b.latest)return CU;
-    // A missing interior copper market day disqualifies that shorter history.
-    const coverage=new Set(data[OTHER].d.slice(b.a,b.b+1));
-    for(let i=a.a;i<=a.b;i++)if(data[CU].d[i]>=from&&!coverage.has(data[CU].d[i]))return CU;
-    return OTHER;
+    return span(data[CLOSE],from,to)?CLOSE:null;
   }
   function preferredMonth(keys,monthlyData=monthly){
-    const options=[OTHER,CU].map(id=>{
-      const buckets=monthlyData.buckets(id);
-      const rows=keys.map(key=>buckets.get(key));
-      return rows.length&&rows.every(r=>r?.ok)?{id,latest:rows.at(-1).last}:null;
-    }).filter(Boolean);
-    options.sort((a,b)=>b.latest.localeCompare(a.latest));
-    return options[0]?.id||null;
+    const buckets=monthlyData.buckets(CLOSE),rows=keys.map(key=>buckets?.get(key));
+    return rows.length&&rows.every(r=>r?.ok)?CLOSE:null;
   }
   function daily(ids,from,to,data=DATA){
     const rows=[],excluded=[],days=new Set([to]);
@@ -59,7 +49,7 @@ const SimpleCompare=(()=>{
       const id=key===CU?preferred(from,to,data):key,s=data[id];
       const covered=span(s,from,to);
       if(!covered){
-        excluded.push({key,id:id||(data[CU]?CU:OTHER),reason:"אין שתי תצפיות מתאימות לאורך התקופה."});
+        excluded.push({key,id:id||(key===CU?CLOSE:key),reason:"אין שתי תצפיות מתאימות לאורך התקופה."});
         continue;
       }
       if(covered.first>start)start=covered.first;
@@ -88,7 +78,7 @@ const SimpleCompare=(()=>{
     const ranked=[],excluded=[];
     for(const key of ids){
       const id=key===CU?preferredMonth(keys,source):key;
-      const use=id||(data[CU]?CU:OTHER);
+      const use=id||(key===CU?CLOSE:key);
       const buckets=source.buckets(use),rows=keys.map(day=>buckets.get(day));
       const gap=rows.findIndex(r=>!r?.ok);
       if(!id||gap!==-1){
@@ -227,3 +217,4 @@ const SimpleCompare=(()=>{
   return {render,preferred,preferredMonth,normalize,daily,rank};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=SimpleCompare;
+

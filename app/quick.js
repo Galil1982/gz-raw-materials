@@ -2,20 +2,20 @@
 // Quick comparisons are independent of the user's saved supplier worksheets.
 const Quick=(()=>{
   const types={
-    copper:["נחושת",["lme_cu_3m","lme_cu_close","lme_cu_cash","comex_hg_t","comex_hg"]],
+    copper:["נחושת",["lme_cu_close","lme_cu_3m","lme_cu_cash","comex_hg_t","comex_hg"]],
     zinc:["אבץ",["lme_zn_3m","lme_zn_cash"]],
     brass:["פליז",["brass_idx"]],
     pp:["פוליפרופילן",["dce_pp"]]
   };
   const labels={
-    lme_cu_3m:"LME · ייחוס ל־3 חודשים",lme_cu_close:"LME · סגירה ל־3 חודשים",lme_cu_cash:"LME · מזומן",
+    lme_cu_3m:"LME · ייחוס ל־3 חודשים",lme_cu_close:"MCU · מחיר אחרון",lme_cu_cash:"LME · מזומן",
     lme_zn_3m:"LME · ייחוס ל־3 חודשים",lme_zn_cash:"LME · מזומן",brass_idx:"פליז · הערכת 60/40",
     comex_hg:"COMEX · מחיר לליברה",comex_hg_t:"COMEX · מחיר לטון",dce_pp:"DCE · פוליפרופילן PP0"
   };
   const english={copper:"Copper",zinc:"Zinc",brass:"Brass",pp:"Polypropylene"};
   const fullNames={
     lme_cu_3m:"נחושת · LME Copper 3 Month (MCU3) · מחיר ייחוס",
-    lme_cu_close:"נחושת · LME Copper 3 Month · מחיר סגירה",
+    lme_cu_close:"נחושת · Copper (MCU) · מחיר אחרון",
     lme_cu_cash:"נחושת · LME Copper Cash · מחיר מזומן",
     lme_zn_3m:"אבץ · LME Zinc 3 Month · מחיר ייחוס",
     lme_zn_cash:"אבץ · LME Zinc Cash · מחיר מזומן",
@@ -65,7 +65,7 @@ const Quick=(()=>{
     if(!k)return;
     if(k!==state.material){state.material=k;Offer.changed("material");}
     state.basis=id;explicitBasis=true;
-    if(id==="lme_cu_close"&&state.range!=="CUSTOM"&&state.range!=="1W"&&!Offer.on())state.range="1M";
+    
     byId("catalog",prefix).open=false;
     if(prefix==="home")home();else render();
     save();
@@ -169,6 +169,7 @@ const Quick=(()=>{
     plot.hidden=false;draw(model,items,plot,false);
   }
   function home(){
+    if(state.basis==="lme_cu_3m"){state.basis="lme_cu_close";explicitBasis=true;save();}
     fields("home");Offer.home();preview();
     Instruments.mount($("#home-instruments"),{selected:state.basis,onChoose:id=>{
       if(Instruments.isMaterial(id))pick(id,"home");else Home.open(id);
@@ -292,7 +293,7 @@ const Quick=(()=>{
     if(model.coverage)extra.push("ההשוואה מתחילה בתחילת הכיסוי המשותף.");
     if(carries)extra.push("ב־"+carries+" נקודות נעשה שימוש בנתון אחרון ידוע. התאריך המקורי מופיע בגרף.");
     if(gaps)extra.push("ימים עם פער של יותר משבוע הושארו ריקים.");
-    if(id==="lme_cu_close")extra.push("מחירי הסגירה זמינים מ־"+dmy(m.d[0])+". להיסטוריה ארוכה יותר אפשר לבחור במחיר הייחוס.");
+    if(id==="lme_cu_close")extra.push("היסטוריה מאותו מקור מ־"+dmy(m.d[0])+".");
     if(id==="brass_idx")extra.push("הערכה, ללא פרמיה ועיבוד.");
     if(country==="hr"||country==="bg")extra.push("לפני המעבר לאירו השער המקומי מוצג בשווה ערך לאירו לפי מקדם ההמרה הקבוע.");
     byId("status").textContent=unit(id)+" · "+notes.join("   |   ")+(extra.length?" · "+extra.join(" · "):"");

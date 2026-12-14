@@ -19,8 +19,8 @@ const Claim=(()=>{
   const day=()=>lastDateAll();
 
   function initial(){
-    const q=Quick.context();
-    return {id:Instruments.isMaterial(q.basis)?q.basis:"",country:q.country||"cn",pair:q.pair||"USD",
+    const q=Quick.context(),id=Instruments.canonicalId(q.basis);
+    return {id:Instruments.isMaterial(id)?id:"",country:q.country||"cn",pair:q.pair||"USD",
       previousDate:"",previousPercent:"",requestedPercent:"",currentPrice:"",weight:"",
       basis:"last_agreed",originalDate:"",settled:false};
   }
@@ -28,12 +28,15 @@ const Claim=(()=>{
     state=initial();
     const prior=store.get("claim",null);
     if(!prior||typeof prior!=="object")return;
-    if(Instruments.isMaterial(prior.id))state.id=prior.id;
+    const id=Instruments.canonicalId(prior.id),migrated=Instruments.isMaterial(id)&&id!==prior.id;
+    if(Instruments.isMaterial(id))state.id=id;
     if(Object.hasOwn(Labor.countries,prior.country)&&!["eu","ea20"].includes(prior.country))state.country=prior.country;
     if(Object.hasOwn(money,prior.pair)&&["USD","EUR","ILS"].includes(prior.pair))state.pair=prior.pair;
     for(const key of Object.values(fieldMap))if(typeof prior[key]==="string")state[key]=prior[key].slice(0,80);
     if(prior.basis==="original")state.basis="original";
     state.settled=prior.settled===true;
+    // A different source needs a fresh cost assumption, but keeps the user's price history.
+    if(migrated){state.weight="";state.settled=false;save();}
   }
   function bind(){
     if(bound)return;
@@ -64,6 +67,7 @@ const Claim=(()=>{
     update();
   }
   function select(id){
+    id=Instruments.canonicalId(id);
     if(!Instruments.isMaterial(id))return false;
     if(!state)restore();
     if(id!==state.id){state.weight="";state.settled=false;}
@@ -71,14 +75,14 @@ const Claim=(()=>{
   }
   function useQuick(){
     if(!state)restore();
-    const q=Quick.context();
-    const idChanged=Instruments.isMaterial(q.basis)&&q.basis!==state.id;
+    const q=Quick.context(),id=Instruments.canonicalId(q.basis);
+    const idChanged=Instruments.isMaterial(id)&&id!==state.id;
     const countryChanged=!!q.country&&q.country!==state.country;
     const currencyChanged=["USD","EUR","ILS"].includes(q.pair)&&q.pair!==state.pair;
     if(idChanged)state.weight="";
     if(currencyChanged)state.currentPrice="";
     if(idChanged||countryChanged||currencyChanged)state.settled=false;
-    if(Instruments.isMaterial(q.basis))state.id=q.basis;
+    if(Instruments.isMaterial(id))state.id=id;
     if(q.country)state.country=q.country;
     if(["USD","EUR","ILS"].includes(q.pair))state.pair=q.pair;
     save();render();

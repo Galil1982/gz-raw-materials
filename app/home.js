@@ -46,7 +46,7 @@ const Home=(()=>{
     const [from,to]=windowDates(),ok=valid();
     $("#home-asof").textContent=ok?dmy(from)+" עד "+dmy(to)+" · לחיצה על מדד תפתח את הגרף המלא":"בחר תאריכים תקינים, מהמוקדם למאוחר.";
     for(const k of Object.keys(charts).filter(id=>id.startsWith("hd_"))){charts[k].dispose();delete charts[k];}
-    $("#home-tiles").innerHTML=ok?SERIES.map(s=>{
+    $("#home-tiles").innerHTML=ok?SERIES.filter(s=>s.id!=="lme_cu_3m").map(s=>{
       const d=DATA[s.id],c=change(d,from,to),n=idxLE(d,to);
       const clipped=c&&Date.parse(c.d0)-Date.parse(from)>3*864e5;
       return tileHtml(s,d,!c?"אין השוואה":clipped?"מ־"+dmy(c.d0):"שינוי בתקופה",c?.r,"hd",null,n>=0&&d.d[n]>=from?n:-1);
@@ -89,10 +89,10 @@ const Home=(()=>{
   }
   function render(){
     const end=lastDateAll();
-    $("#home-facts").innerHTML=[[SERIES.length,"מדדים במעקב"],["2019","תחילת המעקב"],["×2","בדיקות ביום"],[dmy(end),"נתון אחרון"]]
+    $("#home-facts").innerHTML=[[SERIES.filter(s=>s.id!=="lme_cu_3m").length,"מדדים במעקב"],["2019","תחילת המעקב"],["×2","בדיקות ביום"],[dmy(end),"נתון אחרון"]]
       .map(([n,label])=>'<li><b class="ltr">'+n+'</b><span>'+label+'</span></li>').join("");
     if(!$("#q-base").value)$("#q-base").value=addPeriod(end,"1Y");
-    Quick.home();monthlyHome();tiles();movers();
+    Quick.home();$("#monthly-link").hidden=true;tiles();movers();
   }
   return {render,open,bind,sync,valid,windowDates,selection:()=>({range:period,...dates})};
 })();

@@ -13,9 +13,9 @@
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" href="app/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app/style.css?v=5.5">
-<link rel="stylesheet" href="app/instruments.css?v=5.5">
-<link rel="stylesheet" href="app/claim.css?v=5.5">
+<link rel="stylesheet" href="app/style.css?v=5.6">
+<link rel="stylesheet" href="app/instruments.css?v=5.6">
+<link rel="stylesheet" href="app/claim.css?v=5.6">
 </head>
 <body>
 <header class="banner">
@@ -106,7 +106,7 @@
       <select id="pr-index" aria-label="בחירת מדד"></select>
     </div>
     <div class="card" id="pr-detail">
-      <div class="price-tools">
+      <details class="price-tools" id="pr-more"><summary>פרטים נוספים לגרף</summary>
         <div id="pr-modes" class="mode" role="group" aria-label="סוג מחיר">
           <button data-mode="close">סגירה</button>
           <button data-mode="reference">ייחוס</button>
@@ -120,7 +120,7 @@
             <option value="lme_cu_close">מחירי סגירה</option>
           </select>
         </div>
-      </div>
+      </details>
       <div id="pr-daily">
         <div class="seg" id="pr-ranges"></div>
         <div class="filters custom hidden" id="pr-custom">
@@ -283,7 +283,7 @@
           <div id="claim-fx" class="claim-fx" hidden></div>
         </div>
         <details class="card claim-card claim-cost" id="claim-cost-detail">
-          <summary>חישוב ההשפעה על מחיר המוצר</summary>
+          <summary>פרטים נוספים · השפעה על מחיר המוצר</summary>
           <button class="ib" data-ib="resetbase" aria-label="הסבר על בחירת בסיס המחיר">?</button>
           <p class="claim-note">כדי לחשב את השפעת החומר על המוצר כולו, צריך לדעת איזה חלק מהעלות שלו הוא חומר הגלם.</p>
           <div class="field">
@@ -494,21 +494,21 @@
 
 <div class="ib-pop" id="ib-pop" role="dialog" aria-labelledby="help-name" hidden></div>
 <script src="app/vendor/echarts.min.js"></script>
-<script src="app/market.js?v=5.5"></script>
-<script src="app/months.js?v=5.5"></script>
-<script src="app/labor.js?v=5.5"></script>
-<script src="app/labor-form.js?v=5.5"></script>
-<script src="app/quick-math.js?v=5.5"></script>
-<script src="app/supplier-math.js?v=5.5"></script>
-<script src="app/offer.js?v=5.5"></script>
-<script src="app/quick.js?v=5.5"></script>
-<script src="app/compare.js?v=5.5"></script>
-<script src="app/home.js?v=5.5"></script>
-<script src="app/refresh.js?v=5.5"></script>
-<script src="app/instruments.js?v=5.5"></script>
-<script src="app/repeat-math.js?v=5.5"></script>
-<script src="app/claim.js?v=5.5"></script>
-<script src="app/app.js?v=5.5"></script>
+<script src="app/market.js?v=5.6"></script>
+<script src="app/months.js?v=5.6"></script>
+<script src="app/labor.js?v=5.6"></script>
+<script src="app/labor-form.js?v=5.6"></script>
+<script src="app/quick-math.js?v=5.6"></script>
+<script src="app/supplier-math.js?v=5.6"></script>
+<script src="app/offer.js?v=5.6"></script>
+<script src="app/quick.js?v=5.6"></script>
+<script src="app/compare.js?v=5.6"></script>
+<script src="app/home.js?v=5.6"></script>
+<script src="app/refresh.js?v=5.6"></script>
+<script src="app/instruments.js?v=5.6"></script>
+<script src="app/repeat-math.js?v=5.6"></script>
+<script src="app/claim.js?v=5.6"></script>
+<script src="app/app.js?v=5.6"></script>
 </body>
 </html>
 

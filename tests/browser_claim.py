@@ -96,19 +96,19 @@ def exercise(context, base, label):
     home_stock.click()
     page.wait_for_url(base + "#prices")
 
-    # MCU deliberately exposes both price definitions, including a locked source.
+    # MCU has one latest-price choice. A locked source never switches to another one.
     page.goto(base + "#home", wait_until="networkidle")
-    home_search.fill("MCU")
-    close = loc('#home-instruments [data-instrument="lme_cu_close"]')
-    reference = loc('#home-instruments [data-instrument="lme_cu_3m"]')
-    assert close.is_visible() and reference.is_visible()
-    assert "מחיר סגירת יום" in close.inner_text()
-    assert "מחיר ייחוס בצהריים" in reference.inner_text()
-    for row in (close, reference):
-        assert "נחושת LME לשלושה חודשים" in row.inner_text()
-        assert "LME Copper 3 Month" in row.inner_text()
-        if not row.is_enabled():
-            assert "המחיר אינו פתוח בדפדפן הזה" in row.inner_text()
+    for query in ("MCU", "COOPER MCU", "Copper MCU3"):
+        home_search.fill(query)
+        assert loc("#home-instruments-search-results [data-instrument]").count() == 1
+        close = loc('#home-instruments [data-instrument="lme_cu_close"]')
+        assert close.is_visible()
+        assert "נחושת · Copper (MCU)" in close.inner_text()
+        assert "מחיר אחרון" in close.inner_text()
+        assert "סגירה" not in close.inner_text() and "ייחוס" not in close.inner_text()
+        mcu_available = close.is_enabled()
+        if not mcu_available:
+            assert "המחיר אינו פתוח בדפדפן הזה" in close.inner_text()
     layout()
     page.goto(base + "#supplier", wait_until="networkidle")
     c("previous-date").wait_for()
@@ -217,6 +217,31 @@ def exercise(context, base, label):
     assert loc("#qc-demand").input_value() == ""
     assert loc("#qc-mw").input_value() == ""
     assert not loc("#qc-total").is_visible()
+    layout()
+
+    # Simulate a saved scenario from the older reference-price picker. Migration
+    # must preserve dates/raises and clear assumptions tied to the previous source.
+    page.evaluate("""() => {
+        const previous = JSON.parse(localStorage.getItem('gz_claim'));
+        localStorage.setItem('gz_claim', JSON.stringify({
+            ...previous, id: 'lme_cu_3m', weight: '60', settled: true
+        }));
+    }""")
+    locked = False
+    page.goto(base + "#supplier", wait_until="networkidle")
+    page.reload(wait_until="networkidle")
+    c("previous-date").wait_for()
+    assert c("previous-date").input_value() == previous
+    assert c("previous-percent").input_value() == "3"
+    assert c("requested-percent").input_value() == "5"
+    assert c("original-date").input_value() == earlier
+    assert not c("weight").input_value() and not c("settled").is_checked()
+    assert page.evaluate("JSON.parse(localStorage.getItem('gz_claim')).id") == "lme_cu_close"
+    assert "נחושת · Copper (MCU)" in loc("#claim-instrument .instrument-selected").inner_text()
+    number(c("total"), D(".0815"), "source migration preserves the user's price history")
+    if not mcu_available:
+        assert c("market-error").is_visible()
+        assert not c("weighted-result").is_visible()
     layout()
     page.close()
 

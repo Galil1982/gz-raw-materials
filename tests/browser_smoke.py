@@ -15,19 +15,20 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(os.environ.get("GZ_TEST_ROOT", Path(__file__).resolve().parents[1]))
 PRIVATE = "lme_cu_close lme_cu_3m lme_cu_cash lme_zn_cash lme_zn_3m brass_idx".split()
+VISIBLE_PRIVATE = [name for name in PRIVATE if name != "lme_cu_3m"]
 PUBLIC = "cny_usd twd_usd dce_pp jtgroup comex_hg".split()
 
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-def reference_months(fixture):
-    """Independent oracle from daily reference prices, never the closing quote."""
+def source_months(fixture, series_id):
+    """Independent Decimal means from the requested daily source only."""
     meta = json.loads((ROOT / "data/latest.json").read_text(encoding="utf8"))
     current = meta["updated_at"][:7]
-    ref = json.loads(fixture.with_name("lme_cu_3m.json").read_text(encoding="utf8"),
-                     parse_float=Decimal, parse_int=Decimal)
-    assert ref["id"] == "lme_cu_3m"
+    source = fixture if series_id == "lme_cu_close" else fixture.with_name(series_id + ".json")
+    ref = json.loads(source.read_text(encoding="utf8"), parse_float=Decimal, parse_int=Decimal)
+    assert ref["id"] == series_id
     groups = defaultdict(list)
     for sample in ref["rows"]:
         groups[sample["date"][:7]].append(sample["value"])
@@ -40,7 +41,11 @@ def price_text(value):
     return f"{value.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):,.2f}"
 
 
-def check_supplier_months(page, months):
+def percent_text(ratio):
+    return ("+" if ratio > 0 else "") + price_text(ratio * 100) + "%"
+
+
+def check_supplier_months(page, months, closing_months):
     current, prior, latest, means = months
     loc = page.locator
     loc('#sp-modes button[data-mode="monthly"]').click()
@@ -65,17 +70,24 @@ def check_supplier_months(page, months):
     assert not result.count() and "לא ניתן לחשב" in loc("#sp-result").inner_text()
     start.select_option(prior)
     assert result.inner_text().strip() == expected
-    # A missing closing month must never be filled with reference prices.
+    # Historical closing means use the closing observations, never reference values.
+    _, _, close_latest, close_means = closing_months
     loc("#sp-rows select").first.select_option("lme_cu_close")
+    end.select_option(close_latest)
     start.select_option("2019-01")
-    assert not result.count() and "אין מסקנה" in loc("#sp-result").inner_text()
+    close_expected = percent_text(close_means[close_latest] / close_means["2019-01"] - 1)
+    result.wait_for()
+    assert result.inner_text().strip() == close_expected
+    assert price_text(close_means["2019-01"]) in loc("#sp-result").inner_text()
     loc("#sp-rows select").first.select_option("lme_cu_3m")
+    end.select_option(latest)
     start.select_option(prior)
     assert result.inner_text().strip() == expected
-    print(f"PASS supplier {prior} vs {latest}, Decimal reference, no conclusion without coverage")
+    print(f"PASS supplier {prior} vs {latest}, independent Decimal means, closing history from January 2019")
 
 
-def check(browser, base, width, height, key, row, months):
+def check(browser, base, width, height, key, closing_rows, months, closing_months):
+    row = closing_rows[-1]
     issues = []
     context = browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
     context.set_default_timeout(8000)
@@ -91,7 +103,7 @@ def check(browser, base, width, height, key, row, months):
         loc = page.locator
         tile = lambda name: loc(f'#home-tiles .tile[data-id="{name}"]')
         page.goto(base + ("#view=" + key if unlocked else ""), wait_until="networkidle")
-        for name in PUBLIC + (PRIVATE if unlocked else []):
+        for name in PUBLIC + (VISIBLE_PRIVATE if unlocked else []):
             tile(name).locator(".v").wait_for()
         assert not loc('[data-id*="2424"]').count() and not issues
         for fx in ["cny_usd","twd_usd"]:
@@ -107,37 +119,38 @@ def check(browser, base, width, height, key, row, months):
         expected = f"{row['value']:,.2f}"
         day = date.fromisoformat(row["date"]).strftime("%d.%m.%Y")
         assert expected in close.locator(".v").inner_text() and day in close.inner_text()
-        assert "ייחוס" in tile("lme_cu_3m").inner_text()
+        assert not tile("lme_cu_3m").count()
+        assert "MCU" in close.inner_text() and "מחיר אחרון" in close.inner_text()
         assert "ללא פרמיה" in tile("brass_idx").inner_text()
         assert loc("#market-note").is_hidden()
 
-        # The user's familiar alias must expose both distinct LME price types.
+        # The simple search exposes one latest MCU choice with the real source quote.
         # Prices come from this run's existing disposable fixture.
         home_search = loc("#home-instruments-search")
         home_search.fill("MCU")
         found_close = loc('#home-instruments [data-instrument="lme_cu_close"]')
-        found_reference = loc('#home-instruments [data-instrument="lme_cu_3m"]')
         assert found_close.is_visible() and found_close.is_enabled()
-        assert found_reference.is_visible() and found_reference.is_enabled()
-        assert "סגירת יום" in found_close.inner_text()
-        assert "ייחוס" in found_reference.inner_text()
+        assert loc("#home-instruments-search-results [data-instrument]").count() == 1
+        assert not loc('#home-instruments [data-instrument="lme_cu_3m"]').count()
+        assert "מחיר אחרון" in found_close.inner_text()
         assert found_close.locator(".instrument-value strong").inner_text() == expected + " $ לטון"
         assert day in found_close.locator(".instrument-value small").inner_text()
         home_search.press("Escape")
 
-        # Synthetic price increases remain calculable even when the selected
-        # closing series cannot cover the requested historical baseline.
+        # The first calendar day is outside the genuine history; do not move it.
         loc('#tabs [data-view="supplier"]').click()
         loc("#claim-instrument-search").fill("MCU")
         loc('#claim-instrument [data-instrument="lme_cu_close"]').click()
-        loc("#claim-previous-date").fill("2019-02-14")
+        loc("#claim-country").select_option("cn")
+        loc("#claim-currency").select_option("USD")
+        loc("#claim-previous-date").fill("2019-01-01")
         loc("#claim-previous-percent").fill("3")
         loc("#claim-requested-percent").fill("5")
         loc("#claim-cost-detail > summary").click()
         loc("#claim-weight").fill("60")
         loc("#claim-settled").check()
-        assert loc("#claim-previous-date").input_value() == "2019-02-14"
-        assert "סגירת יום" in loc("#claim-instrument .instrument-selected").inner_text()
+        assert loc("#claim-previous-date").input_value() == "2019-01-01"
+        assert "מחיר אחרון" in loc("#claim-instrument .instrument-selected").inner_text()
         assert loc("#claim-total").inner_text().strip() == "+8.15%"
         assert loc("#claim-market").inner_text().strip() == "—"
         assert loc("#claim-market-error").is_visible()
@@ -147,13 +160,30 @@ def check(browser, base, width, height, key, row, months):
         assert not loc("#claim-gap").inner_text().strip()
         assert "אין מסקנה" in loc("#claim-result-note").inner_text()
         assert not issues
-        print("PASS private MCU search and insufficient closing history preserve the baseline and cumulative increase")
+        # A real historical baseline is checked against the same source in Decimal.
+        # The date is derived from this disposable fixture, not from a user's case.
+        historical = closing_rows[-120]
+        loc("#claim-previous-date").fill(historical["date"])
+        assert not loc("#claim-settled").is_checked()
+        loc("#claim-settled").check()
+        market_change = row["value"] / historical["value"] - 1
+        weighted_change = Decimal(".6") * market_change
+        assert loc("#claim-previous-date").input_value() == historical["date"]
+        assert loc("#claim-market").inner_text().strip() == percent_text(market_change)
+        assert loc("#claim-market-error").is_hidden()
+        loc("#claim-weighted-result").wait_for()
+        assert loc("#claim-expected").inner_text().strip() == percent_text(weighted_change)
+        assert loc("#claim-total").inner_text().strip() == "+8.15%"
+        assert not issues
+        print("PASS private MCU: single latest source, missing first-day boundary, historical and weighted Decimal comparisons")
         loc('#tabs [data-view="home"]').click()
         close.click()
         page.wait_for_url(base + "#prices")
         loc("#pr-sub").wait_for()
-        assert day in loc("#pr-sub").inner_text() and "סגירה" in loc("#pr-sub").inner_text()
+        assert day in loc("#pr-sub").inner_text() and "מחיר אחרון" in loc("#pr-sub").inner_text()
         current, _, latest, means = months
+        assert loc("#pr-more").get_attribute("open") is None
+        loc("#pr-more > summary").click()
         loc('#pr-modes button[data-mode="monthly"]').click()
         loc("#pr-monthly").wait_for()
         assert "ייחוס" in loc("#pr-title").inner_text()
@@ -163,7 +193,9 @@ def check(browser, base, width, height, key, row, months):
         loc("#pr-month-ranges [data-n='0']").click()
         assert "2019" in loc("#pr-kpis").inner_text()
         loc("#pr-month-source").select_option("lme_cu_close")
-        assert "סגירה" in loc("#pr-title").inner_text() and "%" not in loc("#pr-pill").inner_text()
+        assert "MCU" in loc("#pr-title").inner_text()
+        assert price_text(closing_months[3]["2019-01"]) in loc("#pr-kpis").inner_text()
+        # A long graph may contain source gaps. Do not assume every month is complete.
         loc("#pr-month-source").select_option("lme_cu_3m")
         assert price_text(means[latest]) in loc("#pr-kpis").inner_text()
         if current in means:
@@ -172,7 +204,7 @@ def check(browser, base, width, height, key, row, months):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         loc('#pr-modes button[data-mode="close"]').click()
         assert loc("#pr-monthly").is_hidden()
-        assert day in loc("#pr-sub").inner_text() and "סגירה" in loc("#pr-sub").inner_text()
+        assert day in loc("#pr-sub").inner_text() and "מחיר אחרון" in loc("#pr-sub").inner_text()
         codes = loc("#pr-ranges button[data-r]").evaluate_all("buttons => buttons.map(b => b.dataset.r)")
         assert set("1W 1M 3M 1Y 3Y 5Y ALL CUSTOM".split()) <= set(codes)
         for code in codes:
@@ -181,9 +213,13 @@ def check(browser, base, width, height, key, row, months):
             assert button.get_attribute("aria-pressed") == "true" and not issues
         loc("#pr-from").fill("2019-01-01")
         loc("#pr-to").fill("2019-01-31")
-        assert "31.01.2019" in loc('#pr-tiles .tile[data-id="lme_cu_3m"]').inner_text()
-        assert "אין נתון" in loc('#pr-tiles .tile[data-id="lme_cu_close"]').inner_text()
-        loc('#pr-tiles .tile[data-id="lme_cu_3m"]').click()
+        january = [observation for observation in closing_rows if observation["date"][:7] == "2019-01"]
+        assert len(january) > 1
+        jan_close = loc('#pr-tiles .tile[data-id="lme_cu_close"]')
+        assert date.fromisoformat(january[-1]["date"]).strftime("%d.%m.%Y") in jan_close.inner_text()
+        assert price_text(january[-1]["value"]) in jan_close.locator(".v").inner_text()
+        assert not loc('#pr-tiles .tile[data-id="lme_cu_3m"]').count()
+        jan_close.click()
         loc('#pr-ranges button[data-r="ALL"]').click()
         loc("#pr-chart canvas").first.wait_for()
         assert "2019" in loc("#pr-kpis").inner_text()
@@ -192,7 +228,7 @@ def check(browser, base, width, height, key, row, months):
             if view=="supplier":
                 page.goto(base+"#supplier-details", wait_until="networkidle")
                 loc("#qc-local").wait_for()
-                assert loc("#qc-basis").input_value()=="lme_cu_3m"
+                assert loc("#qc-basis").input_value()=="lme_cu_close"
                 assert loc("#qc-country").input_value()=="cn"
                 assert loc("#qc-pair").input_value()=="USD"
                 for source in ["lme_cu_close","lme_cu_cash","comex_hg_t","lme_cu_3m"]:
@@ -212,7 +248,7 @@ def check(browser, base, width, height, key, row, months):
                 assert page.evaluate("""echarts.getInstanceByDom(document.querySelector('#cmp-chart'))
                     .getOption().series.every(s=>s.data[0]===100)""")
             elif view == "supplier":
-                check_supplier_months(page, months)
+                check_supplier_months(page, months, closing_months)
             assert not issues
         loc("#refresh").click()
         loc("#refresh:enabled").wait_for()
@@ -230,8 +266,10 @@ if __name__ == "__main__":
         key = os.environ.pop("GZ_TEST_KEY")
         assert re.fullmatch(r"[A-Za-z0-9_-]{43}", key)
         fixture = Path(os.environ["GZ_TEST_FIXTURE"])
-        row = json.loads(fixture.read_text(encoding="utf8"))["rows"][-1]
-        months = reference_months(fixture)
+        closing_rows = json.loads(fixture.read_text(encoding="utf8"), parse_float=Decimal, parse_int=Decimal)["rows"]
+        assert closing_rows[0]["date"] == "2019-01-02" and len(closing_rows) > 120
+        months = source_months(fixture, "lme_cu_3m")
+        closing_months = source_months(fixture, "lme_cu_close")
         with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
             for name in ("index.html", "manifest.webmanifest", "sw.js"):
                 shutil.copy(ROOT / name, folder)
@@ -241,7 +279,7 @@ if __name__ == "__main__":
                 threading.Thread(target=server.serve_forever, daemon=True).start()
                 browser = pw.chromium.launch(channel="chrome", headless=True)
                 for width, height in ((390, 844), (1440, 960)):
-                    check(browser, f"http://127.0.0.1:{server.server_port}/", width, height, key, row, months)
+                    check(browser, f"http://127.0.0.1:{server.server_port}/", width, height, key, closing_rows, months, closing_months)
                 browser.close()
                 server.shutdown()
     except Exception as exc:

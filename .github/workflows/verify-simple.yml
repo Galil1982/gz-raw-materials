@@ -1,0 +1,88 @@
+name: Verify simple supplier and instrument search
+on:
+  push:
+    branches: [verify-latest-simple-20261214]
+permissions:
+  contents: write
+concurrency:
+  group: simple-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [simple, existing, private]
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install test dependencies
+        run: python -m pip install -q -r requirements.txt playwright
+      - name: Install mobile browser engine
+        if: matrix.suite == 'simple'
+        run: python -m playwright install --with-deps webkit
+      - name: Verify calculations and repeat increase flow
+        if: matrix.suite == 'simple'
+        run: |
+          node --test tests/*.test.cjs
+          python -m unittest discover -s tests -v
+          python tests/browser_claim.py --webkit
+      - name: Verify existing flows and safe refresh
+        if: matrix.suite == 'existing'
+        run: |
+          python tests/browser_quick.py
+          python tests/browser_three.py
+          python tests/browser_offer.py
+          python tests/browser_labor.py
+          python tests/browser_refresh.py
+      - name: Verify real protected observations in disposable browser
+        if: matrix.suite == 'private'
+        run: python -u publish_data.py --browser
+      - name: Save validated market files
+        if: matrix.suite == 'private'
+        uses: actions/upload-artifact@v4
+        with:
+          name: validated-market-snapshot
+          path: |
+            data/
+            data_report.md
+          if-no-files-found: error
+      - name: Save screenshots from synthetic supplier scenarios
+        if: always() && matrix.suite == 'simple'
+        uses: actions/upload-artifact@v4
+        with:
+          name: simple-supplier-screenshots
+          path: /tmp/claim-screenshots
+          if-no-files-found: warn
+
+  snapshot:
+    name: Commit the verified snapshot
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-market-snapshot
+          path: verified-snapshot
+      - name: Keep the verified market export on the staging branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp -a verified-snapshot/data/. data/
+          cp verified-snapshot/data_report.md data_report.md
+          gh auth setup-git
+          git config user.name 'gz-data-bot'
+          git config user.email 'gz-data-bot@users.noreply.github.com'
+          git add data data_report.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Verified full MCU history from run $GITHUB_RUN_ID"
+          git push origin "HEAD:$GITHUB_REF"

@@ -1,8 +1,9 @@
 "use strict";
-// Instrument search covers the whole watchlist. Only commodities enter a cost model.
+// Simple search uses one latest MCU series. Its other price definition stays in the data.
+// Only commodities enter a cost model.
 const Instruments=(()=>{
   const descriptions={
-    lme_cu_close:{name:"נחושת LME לשלושה חודשים",english:"LME Copper 3 Month",kind:"מחיר סגירת יום",symbol:"LME 3M",aliases:"MCU MCU3 Copper",material:true},
+    lme_cu_close:{name:"נחושת · Copper (MCU)",english:"LME Copper 3 Month",kind:"מחיר אחרון",symbol:"MCU",aliases:"MCU MCU3 COPPER COOPER LME",material:true},
     lme_cu_3m:{name:"נחושת LME לשלושה חודשים",english:"LME Copper 3 Month",kind:"מחיר ייחוס בצהריים",symbol:"LME 3M",aliases:"MCU MCU3 Copper",material:true},
     lme_cu_cash:{name:"נחושת LME במזומן",english:"LME Copper Cash",kind:"מחיר מזומן",symbol:"LME Cash",aliases:"Copper Cu",material:true},
     lme_zn_3m:{name:"אבץ LME לשלושה חודשים",english:"LME Zinc 3 Month",kind:"מחיר ייחוס",symbol:"LME 3M",aliases:"Zinc Zn",material:true},
@@ -15,6 +16,7 @@ const Instruments=(()=>{
     cny_usd:{name:"יואן סיני מול דולר",english:"Chinese Yuan / US Dollar",kind:"שער מטבע",symbol:"CNY/USD",aliases:"CNY RMB יואן דולר",material:false},
     twd_usd:{name:"דולר טייוואני מול דולר",english:"Taiwan Dollar / US Dollar",kind:"שער מטבע",symbol:"TWD/USD",aliases:"TWD NTD טאיוואן טייוואן",material:false}
   };
+  const canonicalId=id=>id==="lme_cu_3m"?"lme_cu_close":id;
   const clean=s=>String(s||"").toLocaleLowerCase().replace(/[\u0591-\u05c7]/g,"").replace(/[^a-z0-9\u05d0-\u05ea]+/g," ").trim();
   function describe(id){
     const p=descriptions[id],s=BYID[id];
@@ -27,8 +29,7 @@ const Instruments=(()=>{
       lock:!available&&META?.series[id]?.private?"נדרשת פתיחת הקישור האישי בדפדפן הזה":"הנתון אינו זמין כעת",
       note:id==="brass_idx"?"הערכה, ללא פרמיה ועיבוד":id==="comex_hg_t"?"מחיר לליברה כפול 2,204.62":
         id==="dce_pp"?"חוזה PP0 הראשי הרציף. סימול DCCPc1 מסייע בחיפוש, אך עשוי להתייחס לחוזה אחר ובמחיר שונה.":
-        id==="jtgroup"?"מחיר מניה. אינו מייצג את מחיר הנחושת או את עלות המוצר.":
-        id==="lme_cu_close"||id==="lme_cu_3m"?"בחיפוש MCU או MCU3 מוצגים שני סוגי מחיר. יש לבחור לפי המחיר שבהסכם עם הספק.":""};
+        id==="jtgroup"?"מחיר מניה. אינו מייצג את מחיר הנחושת או את עלות המוצר.":""};
   }
   function matches(id,query){
     const p=descriptions[id],s=BYID[id];
@@ -40,6 +41,7 @@ const Instruments=(()=>{
   }
   function mount(container,{selected="",onChoose=()=>{},supplierOnly=false}={}){
     if(typeof container==="string")container=document.querySelector(container);
+    selected=canonicalId(selected);
     const old=container._instrumentPicker;
     if(old){old.callback=onChoose;old.setSelected(selected);return old;}
     container.classList.add("instrument-picker");
@@ -53,7 +55,7 @@ const Instruments=(()=>{
     const status=node("p","","instrument-status");status.setAttribute("role","status");status.hidden=true;
     const state={callback:onChoose,selected,open:false};
     const close=()=>{state.open=false;results.hidden=true;status.hidden=true;input.setAttribute("aria-expanded","false");};
-    const choose=id=>{if(!DATA[id])return;state.selected=id;input.value="";close();selection();state.callback(id);};
+    const choose=id=>{id=canonicalId(id);if(!DATA[id])return;state.selected=id;input.value="";close();selection();state.callback(id);};
     function selection(){
       selectedCard.replaceChildren();
       const p=describe(state.selected);
@@ -69,7 +71,7 @@ const Instruments=(()=>{
       if(p.note)selectedCard.append(node("small",p.note,"instrument-note"));
     }
     function renderResults(){
-      const ids=CATALOG.map(s=>s.id).filter(id=>descriptions[id]&&matches(id,input.value));
+      const ids=CATALOG.map(s=>s.id).filter(id=>id!=="lme_cu_3m"&&descriptions[id]&&matches(id,input.value));
       results.replaceChildren();
       const suitable=ids.filter(id=>!supplierOnly||descriptions[id].material);
       for(const id of ids){
@@ -88,7 +90,7 @@ const Instruments=(()=>{
       status.hidden=false;
       status.textContent=!ids.length?"לא נמצא מדד בשם הזה ברשימה. אפשר לחפש בעברית, באנגלית או לפי סימול.":
         supplierOnly&&!suitable.length?"המדד נמצא למעקב. בדיקת עלות מוצר דורשת בחירת חומר גלם.":
-        ids.length+" מדדים נמצאו. לכל מחיר מוצגים סוג המדד, המקור ותאריך הנתון.";
+        ids.length===1?"נמצא מדד אחד.":ids.length+" מדדים נמצאו.";
     }
     function open(){state.open=true;results.hidden=false;input.setAttribute("aria-expanded","true");renderResults();}
     input.onfocus=open;input.oninput=open;
@@ -100,8 +102,8 @@ const Instruments=(()=>{
     container.addEventListener("focusout",()=>{setTimeout(()=>{if(!container.contains(document.activeElement))close();},0);});
     document.addEventListener("click",e=>{if(!container.contains(e.target))close();});
     container.replaceChildren(label,input,status,results,selectedCard);selection();
-    state.setSelected=id=>{state.selected=id;selection();if(state.open)renderResults();};
+    state.setSelected=id=>{state.selected=canonicalId(id);selection();if(state.open)renderResults();};
     container._instrumentPicker=state;return state;
   }
-  return {mount,describe,isMaterial:id=>!!descriptions[id]?.material};
+  return {mount,describe,canonicalId,isMaterial:id=>!!descriptions[id]?.material};
 })();

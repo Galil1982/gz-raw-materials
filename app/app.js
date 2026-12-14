@@ -2,7 +2,7 @@
 "use strict";
 
 const CATALOG = [
-  {id:"lme_cu_close", name:"נחושת · סגירה", sym:"LME 3M", unit:"$ לטון", ccy:"USD",dec:2,color:"#BD6A28",label:"מחיר סגירה", source:"Stock Market Data",short:true},
+  {id:"lme_cu_close", name:"נחושת · Copper", sym:"MCU", unit:"$ לטון", ccy:"USD",dec:2,color:"#BD6A28",label:"מחיר אחרון", source:"Stock Market Data"},
   {id:"lme_cu_3m", name:"נחושת · ייחוס", sym:"LME 3M",unit:"$ לטון",ccy:"USD",dec:2,color:"#C98A1E",label:"מחיר ייחוס בצהריים",source:"Westmetall"},
   {id:"cny_usd", name:"יואן סיני",sym:"CNY/USD",unit:"$ ליואן",ccy:"FX",dec:8,color:"#D5566B"},
   {id:"twd_usd", name:"דולר טאיוואני",sym:"TWD/USD",unit:"$ לדולר טאיוואני",ccy:"FX",dec:8,color:"#2F6BE0"},
@@ -324,7 +324,7 @@ function renderPrices() {
   if(prMonthly) return priceMonths(...monthBounds("pr"));
   const [from, to] = rangeDates(prRange, prCustom);
   $("#pr-custom").classList.toggle("hidden", prRange !== "CUSTOM");
-  $("#pr-tiles").innerHTML = SERIES.map(s=>{
+  $("#pr-tiles").innerHTML = SERIES.filter(s=>s.id!==CU_REF).map(s=>{
     const d=DATA[s.id], c=change(d,from,to);
     const label=!c?"אין השוואה":Date.parse(c.d0)-Date.parse(from)>3*864e5?"מ־"+dmy(c.d0):"בתקופה";
     const i=idxLE(d,to);
@@ -339,7 +339,7 @@ function renderDetail(from, to) {
   $("#pr-title").innerHTML = `${s.name} <span class="muted ltr" style="font-size:15px">${s.sym}</span>` + ((s.id==="lme_cu_3m" || s.id==="lme_cu_close") ? '<button class="ib" data-ib="mcu">?</button>' : "");
   const tail=d.d.length-1;
   const details=[s.unit, sideLabel(s,d,tail),sourceAt(s,d,tail),"נתון אחרון "+dmy(d.d[tail])];
-  if(s.short) details.push("סגירות זמינות מ־"+dmy(d.d[0])+". להיסטוריה משנת 2019 בחרו נחושת · ייחוס.");
+  if(s.id==="lme_cu_close") details.push("היסטוריה מאותו מקור מ־"+dmy(d.d[0]));
   if(s.ccy==="FX") details.push("היסטוריה מ־FRED וציטוט אחרון מ־Yahoo לפי מועד הפרסום.");
   if(s.id==="lme_cu_3m") details.push("מחיר ייחוס לשלושה חודשים, נפרד ממחיר הסגירה.");
   if(s.id==="brass_idx") details.push("60% נחושת ו־40% אבץ לפי מחירי מזומן.");

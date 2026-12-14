@@ -120,13 +120,13 @@ def run():
             shutil.copyfile(work / "data_report.md", ROOT / "data_report.md")
             raise SystemExit(1)
         audit(raw)
-        note = ["", "## נחושת לשלושה חודשים · מחיר סגירה", ""]
+        note = ["", "## נחושת Copper MCU · היסטוריה ומחיר אחרון", ""]
         try:
             close = closing.copper_close()
             summary = close_files(raw, close)
             info = fetch.inspect(close, min(close))
-            note += [f"הצלחה · {summary['source']} · הצלבה מול Cnyes · {len(close)} תצפיות מ־{min(close)} עד {max(close)}.",
-                     "חלון הסגירות נבדק בנפרד ממחירי הייחוס של Westmetall. אין צירוף של שני סוגי המחירים.",
+            note += [f"הצלחה · {summary['source']} · הצלבת המחיר האחרון מול Cnyes · {len(close)} תצפיות מ־{min(close)} עד {max(close)}.",
+                     "ההיסטוריה היומית פוענחה מהגרף המקושר של Stock Market Data ונבדקה מול כל התצפיות בטבלה האחרונה. הסדרה אינה מצורפת למחירי Westmetall. מחירי העבר אינם מאומתים בנפרד מול ספק שני.",
                      "ימי חול ללא תצפית בחלון · " + (", ".join(info["missing"]) or "אין"),
                      f'קפיצות מעל 15% · {len(info["jumps"])}']
         except Exception as err:
@@ -148,3 +148,4 @@ def run():
 
 if __name__ == "__main__":
     run()
+
