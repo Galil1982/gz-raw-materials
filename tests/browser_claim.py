@@ -33,7 +33,7 @@ def exercise(context, base, label):
     def restrict(route):
         request = route.request
         if locked or request.method != "GET" or request.post_data is not None or not request.url.startswith(base):
-            issues.append("unexpected network request")
+            issues.append("unexpected network request: " + request.method + " " + urlsplit(request.url).path + " (" + request.resource_type + ")")
             return route.abort()
         return route.continue_()
 

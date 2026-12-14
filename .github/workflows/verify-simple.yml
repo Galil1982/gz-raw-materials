@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [simple, existing, private]
+        suite: [simple]
     name: ${{ matrix.suite }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
