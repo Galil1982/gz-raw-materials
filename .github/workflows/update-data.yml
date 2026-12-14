@@ -40,6 +40,9 @@ jobs:
           node --check app/refresh.js
           node --check app/quick.js
           node --check app/quick-math.js
+          node --check app/instruments.js
+          node --check app/repeat-math.js
+          node --check app/claim.js
           node --test tests/*.test.cjs
           node --check sw.js
       - name: Validate history, daily closes, FX rates and browser display
@@ -79,3 +82,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+

@@ -32,7 +32,7 @@ const Home=(()=>{
   }
   function sync(){
     for(const k of ["home","preview"]){
-      const linked=k==="preview"&&Offer.on();
+      const linked=false;
       $("#"+k+"-ranges").hidden=linked;
       $("#"+k+"-custom").hidden=period!=="CUSTOM"||linked;
       $("#"+k+"-ranges").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(period===b.dataset.r)));
@@ -96,3 +96,4 @@ const Home=(()=>{
   }
   return {render,open,bind,sync,valid,windowDates,selection:()=>({range:period,...dates})};
 })();
+

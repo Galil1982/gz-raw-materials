@@ -10,11 +10,12 @@ test("bootstrap scripts load in the actual HTML order before init",()=>{
     const file=path.split("?")[0];
     vm.runInContext(fs.readFileSync(file,"utf8").replace(/\ninit\(\);\s*$/, ""),ctx,{filename:file});
   }
-  assert.equal(vm.runInContext("typeof Home.bind + typeof Quick.bind + typeof Refresh.bind + typeof init",ctx),"function".repeat(4));
+  assert.equal(vm.runInContext("typeof Home.bind + typeof Quick.bind + typeof Refresh.bind + typeof Claim.bind + typeof Instruments.mount + typeof init",ctx),"function".repeat(6));
 });
 test("all application scripts and style are included in the offline shell with the same version",()=>{
   const source=fs.readFileSync("sw.js","utf8");
   const paths=JSON.parse(source.match(/const SHELL=(\[[^;]+\]);/)[1]);
-  const style=html.match(/href="(app\/style\.css[^"]*)"/)[1];
-  for(const file of [...scripts,style]) assert.ok(paths.includes(file),file);
+  const styles=Array.from(html.matchAll(/href="(app\/[^"?]+\.css[^"]*)"/g),m=>m[1]);
+  for(const file of [...scripts,...styles]) assert.ok(paths.includes(file),file);
 });
+

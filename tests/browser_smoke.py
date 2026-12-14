@@ -110,6 +110,45 @@ def check(browser, base, width, height, key, row, months):
         assert "ייחוס" in tile("lme_cu_3m").inner_text()
         assert "ללא פרמיה" in tile("brass_idx").inner_text()
         assert loc("#market-note").is_hidden()
+
+        # The user's familiar alias must expose both distinct LME price types.
+        # Prices come from this run's existing disposable fixture.
+        home_search = loc("#home-instruments-search")
+        home_search.fill("MCU")
+        found_close = loc('#home-instruments [data-instrument="lme_cu_close"]')
+        found_reference = loc('#home-instruments [data-instrument="lme_cu_3m"]')
+        assert found_close.is_visible() and found_close.is_enabled()
+        assert found_reference.is_visible() and found_reference.is_enabled()
+        assert "סגירת יום" in found_close.inner_text()
+        assert "ייחוס" in found_reference.inner_text()
+        assert found_close.locator(".instrument-value strong").inner_text() == expected + " $ לטון"
+        assert day in found_close.locator(".instrument-value small").inner_text()
+        home_search.press("Escape")
+
+        # Synthetic price increases remain calculable even when the selected
+        # closing series cannot cover the requested historical baseline.
+        loc('#tabs [data-view="supplier"]').click()
+        loc("#claim-instrument-search").fill("MCU")
+        loc('#claim-instrument [data-instrument="lme_cu_close"]').click()
+        loc("#claim-previous-date").fill("2019-02-14")
+        loc("#claim-previous-percent").fill("3")
+        loc("#claim-requested-percent").fill("5")
+        loc("#claim-cost-detail > summary").click()
+        loc("#claim-weight").fill("60")
+        loc("#claim-settled").check()
+        assert loc("#claim-previous-date").input_value() == "2019-02-14"
+        assert "סגירת יום" in loc("#claim-instrument .instrument-selected").inner_text()
+        assert loc("#claim-total").inner_text().strip() == "+8.15%"
+        assert loc("#claim-market").inner_text().strip() == "—"
+        assert loc("#claim-market-error").is_visible()
+        assert "נתונים רק" in loc("#claim-market-error").inner_text()
+        assert loc("#claim-weighted-result").is_hidden()
+        assert not loc("#claim-expected").inner_text().strip()
+        assert not loc("#claim-gap").inner_text().strip()
+        assert "אין מסקנה" in loc("#claim-result-note").inner_text()
+        assert not issues
+        print("PASS private MCU search and insufficient closing history preserve the baseline and cumulative increase")
+        loc('#tabs [data-view="home"]').click()
         close.click()
         page.wait_for_url(base + "#prices")
         loc("#pr-sub").wait_for()
@@ -151,6 +190,7 @@ def check(browser, base, width, height, key, row, months):
         for view, selector in [("compare", "#cmp-table tbody tr"), ("supplier", "#sp-rows select"), ("home", "#home-tiles")]:
             loc(f'#tabs [data-view="{view}"]').click()
             if view=="supplier":
+                page.goto(base+"#supplier-details", wait_until="networkidle")
                 loc("#qc-local").wait_for()
                 assert loc("#qc-basis").input_value()=="lme_cu_3m"
                 assert loc("#qc-country").input_value()=="cn"
@@ -209,3 +249,4 @@ if __name__ == "__main__":
         while tb.tb_next and tb.tb_next.tb_frame.f_code.co_filename == __file__:
             tb = tb.tb_next
         raise SystemExit(f"Browser smoke failed, {type(exc).__name__}, line {tb.tb_lineno}") from None
+

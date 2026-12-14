@@ -48,14 +48,14 @@ def exercise(ctx, base, fixture):
     ctx.on("request", lambda r: issues.append("network") if (
         not r.url.startswith(base) or r.method != "GET" or r.post_data is not None or
         "qa-local-only" in r.url or "view=" in r.url) else None)
-    page.goto(base + "#supplier", wait_until="networkidle")
+    page.goto(base + "#supplier-details", wait_until="networkidle")
     page.wait_for_function('() => navigator.serviceWorker.controller !== null')
     p = page.locator
     p("#qc-demand").fill("6.5")
     p("#qc-mw").fill("60")
     p("#qc-total").wait_for()
     url = page.url
-    assert urlsplit(url).fragment == "supplier"
+    assert urlsplit(url).fragment == "supplier-details"
     page.evaluate("""async () => {
       localStorage.setItem('gz_refreshSentinel','qa-local-only');
       await (await caches.open('unrelated')).put('/other-site',new Response('keep'));
@@ -138,3 +138,4 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(channel="chrome", headless=True)
         exercise(browser.new_context(viewport=dict(width=390, height=844)), base, fixture)
         browser.close()
+

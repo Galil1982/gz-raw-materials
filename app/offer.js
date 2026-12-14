@@ -13,6 +13,7 @@ const Offer=(()=>{
     tw:["עלות עבודה ליחידת תפוקה","NDC","מדד חודשי בתעשייה הכולל את השינוי בפריון."],
     il:["שכר חודשי בתעשייה","למ״ס","שכר ברוטו למשרת שכיר ישראלי. אומדן חלקי לעלות המעסיק, בהנחת תפוקה קבועה."]
   })[country]||["מדד עלות העבודה לשעה (LCI)","Eurostat","עלות המעסיק לשעת עבודה בתעשייה, כולל עלויות נלוות. התפוקה לשעה נחשבת קבועה."];
+  function adopt(){val=blank();current=null;save();}
   function reset(){val=blank();current=null;}
   function changed(key){
     current=null;
@@ -120,5 +121,6 @@ const Offer=(()=>{
     const certainty=on()&&(["cn","il"].includes(state.country)||current.warnings?.some(t=>/זמניים|אומדן|עונתיות/.test(t)))?"נמוכה":"בינונית";
     el("parts").textContent="תרומה בנקודות אחוז ב־"+state.pair+" · "+contribution+" · יתרה קבועה "+pctT(fixed)+" · ודאות "+certainty+" בכפוף למשקלות שהוזנו.";
   }
-  return {data,on,reset,changed,bind,home,setup,compute,result,invalidate,changeDate};
+  return {data,on,reset,changed,bind,home,setup,compute,result,invalidate,changeDate,adopt};
 })();
+

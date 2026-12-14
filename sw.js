@@ -3,10 +3,11 @@
 const ROOT=self.registration.scope;
 const PREFIX="gz-materials:"+ROOT+":";
 const POINTER=PREFIX+"current";
-const SHELL=["./","index.html","app/style.css?v=5.4","app/months.js?v=5.4","app/labor.js?v=5.4",
-  "app/labor-form.js?v=5.4","app/quick-math.js?v=5.4","app/supplier-math.js?v=5.4",
-  "app/offer.js?v=5.4","app/quick.js?v=5.4","app/home.js?v=5.4","app/compare.js?v=5.4",
-  "app/refresh.js?v=5.4","app/app.js?v=5.4","app/market.js?v=5.4",
+const SHELL=["./","index.html","app/style.css?v=5.5","app/months.js?v=5.5","app/labor.js?v=5.5",
+  "app/labor-form.js?v=5.5","app/quick-math.js?v=5.5","app/supplier-math.js?v=5.5",
+  "app/offer.js?v=5.5","app/quick.js?v=5.5","app/home.js?v=5.5","app/compare.js?v=5.5",
+  "app/refresh.js?v=5.5","app/app.js?v=5.5","app/market.js?v=5.5",
+  "app/instruments.js?v=5.5","app/instruments.css?v=5.5","app/repeat-math.js?v=5.5","app/claim.js?v=5.5","app/claim.css?v=5.5",
   "app/vendor/echarts.min.js","manifest.webmanifest","app/icon-192.png","app/apple-touch-icon.png"];
 const url=path=>new URL(path,ROOT).href;
 let refreshing=null,pinnedUntil=0;
@@ -129,3 +130,4 @@ self.addEventListener("fetch",e=>{
     }catch{return await cache.match(key)||Response.error();}
   })());
 });
+
