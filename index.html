@@ -13,9 +13,9 @@
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" href="app/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app/style.css?v=5.8">
-<link rel="stylesheet" href="app/instruments.css?v=5.8">
-<link rel="stylesheet" href="app/claim.css?v=5.8">
+<link rel="stylesheet" href="app/style.css?v=5.9">
+<link rel="stylesheet" href="app/instruments.css?v=5.9">
+<link rel="stylesheet" href="app/claim.css?v=5.9">
 </head>
 <body>
 <header class="banner">
@@ -212,15 +212,14 @@
   <section data-view="supplier" class="view claim-view" hidden>
     <div class="claim-intro">
       <div>
-        <h2>בדיקת התייקרות נוספת<button class="ib" data-ib="repeat">?</button></h2>
-        <p>מה כבר אישרת, מה הספק מבקש עכשיו ומה השתנה מאז בשוק.</p>
+        <h2>בדיקת בקשת העלאה<button class="ib" data-ib="repeat">?</button></h2>
+        <p>מה השתנה מאז העלייה הקודמת, והאם זה תומך בבקשה החדשה?</p>
       </div>
-      <span class="claim-private">הבדיקה נשמרת במכשיר הזה</span>
+      <span class="claim-private">נשמר במכשיר הזה</span>
     </div>
     <div class="claim-layout">
       <div class="claim-form">
         <div class="card claim-card">
-          <h3>איזה חומר גלם בודקים?</h3>
           <div id="claim-instrument"></div>
           <div class="claim-two">
             <div class="field">
@@ -228,7 +227,7 @@
               <select id="claim-country"></select>
             </div>
             <div class="field">
-              <label for="claim-currency">באיזה מטבע משלמים לו?</label>
+              <label for="claim-currency">מטבע התשלום</label>
               <select id="claim-currency">
                 <option value="USD">דולר · USD</option>
                 <option value="EUR">אירו · EUR</option>
@@ -237,114 +236,85 @@
             </div>
           </div>
           <p id="claim-currency-note" class="claim-note"></p>
-        </div>
-        <div class="card claim-card">
-          <h3>העלייה הקודמת והבקשה החדשה<button class="ib" data-ib="compound">?</button></h3>
-          <div class="claim-previous-row">
-            <div class="field">
-              <label for="claim-previous-date">תאריך העלייה הקודמת</label>
-              <input type="date" id="claim-previous-date" min="2019-01-01" aria-describedby="claim-date-note">
+          <div class="claim-request-fields">
+            <div class="claim-previous-row">
+              <div class="field">
+                <label for="claim-previous-date">תאריך העלייה הקודמת</label>
+                <input type="date" id="claim-previous-date" min="2019-01-01" aria-describedby="claim-date-note">
+              </div>
+              <div class="field">
+                <label for="claim-previous-percent">האחוז הקודם (רשות)</label>
+                <div class="claim-input-unit"><input id="claim-previous-percent" type="number" min="0" step="any" inputmode="decimal" aria-describedby="claim-date-note"><span aria-hidden="true">%</span></div>
+              </div>
             </div>
-            <div class="field">
-              <label for="claim-previous-percent">אחוז העלייה הקודמת</label>
-              <div class="claim-input-unit"><input id="claim-previous-percent" type="number" min="0" step="any" inputmode="decimal"><span aria-hidden="true">%</span></div>
+            <small id="claim-date-note" class="claim-date-note">משווים מהתאריך הזה. האחוז הקודם לתיעוד בלבד.</small>
+            <div class="field claim-new-request">
+              <label for="claim-requested-percent">העלייה שמבקשים עכשיו</label>
+              <div class="claim-input-unit"><input id="claim-requested-percent" type="number" min="0" step="any" inputmode="decimal" placeholder="הבקשה החדשה"><span aria-hidden="true">%</span></div>
             </div>
           </div>
-          <small id="claim-date-note" class="claim-date-note">מתאריך זה נבדוק מה השתנה בעלויות.</small>
-          <div class="field claim-new-request">
-            <label for="claim-requested-percent">כמה אחוזים מבקשים להוסיף עכשיו?</label>
-            <div class="claim-input-unit"><input id="claim-requested-percent" type="number" min="0" step="any" inputmode="decimal" placeholder="הבקשה החדשה"><span aria-hidden="true">%</span></div>
-            <small>תוספת למחיר שאתה משלם היום.</small>
-          </div>
-          <details class="claim-small-detail">
-            <summary>יש לי גם את מחיר המוצר</summary>
-            <div class="field">
-              <label for="claim-current-price">המחיר שמשולם עכשיו, אחרי העלייה הקודמת</label>
-              <input id="claim-current-price" type="number" min="0" step="any" inputmode="decimal" placeholder="רשות" aria-describedby="claim-current-unit">
-              <small id="claim-current-unit"></small>
+          <details class="claim-small-detail claim-cost" id="claim-cost-detail">
+            <summary>פרטי מוצר (רשות)</summary>
+            <div class="claim-two">
+              <div class="field">
+                <label for="claim-current-price">מחיר המוצר כיום</label>
+                <input id="claim-current-price" type="number" min="0" step="any" inputmode="decimal" placeholder="רשות" aria-describedby="claim-current-unit">
+                <small id="claim-current-unit"></small>
+              </div>
+              <div class="field">
+                <label for="claim-weight">חלק החומר בעלות (%)</label>
+                <input id="claim-weight" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="אם לא ידוע, השאר ריק">
+              </div>
             </div>
+            <p class="claim-assumptions">חלק החומר מתייחס לעלות בתחילת התקופה. יתר העלויות נחשבות קבועות.</p>
+            <p id="claim-cost-message" class="claim-note" role="status"></p>
           </details>
-          <button type="button" id="claim-show-result" aria-controls="claim-answer">לתוצאת הבדיקה</button>
+          <button type="button" id="claim-show-result" aria-controls="claim-answer">בדיקת הבקשה</button>
         </div>
       </div>
       <div class="claim-results">
         <div class="card claim-card claim-answer" id="claim-answer" data-state="waiting" aria-live="polite" tabindex="-1">
-          <span class="claim-eyebrow">מה המשמעות של הבקשה?</span>
-          <h3 id="claim-outcome">הזן את פרטי ההעלאה כדי להתחיל.</h3>
+          <span class="claim-eyebrow">המסקנה</span>
+          <h3 id="claim-outcome">בחר חומר, תאריך ובקשה חדשה כדי לבדוק.</h3>
           <p id="claim-result-note" class="claim-note"></p>
           <div class="claim-key-results">
             <div>
-              <span>התוספת שמבקשים עכשיו</span>
+              <span>בקשת הספק עכשיו</span>
               <strong id="claim-requested" dir="ltr">—</strong>
-              <small>על המחיר שאתה משלם היום</small>
             </div>
             <div>
-              <span id="claim-market-label">השינוי במחיר חומר הגלם</span>
+              <span id="claim-market-label">השינוי בחומר הגלם</span>
               <strong id="claim-market" dir="ltr">—</strong>
               <small id="claim-market-period">מאז העלייה הקודמת</small>
             </div>
           </div>
-          <div class="claim-labor" aria-labelledby="claim-labor-title">
-            <div class="claim-labor-heading"><b id="claim-labor-title">כוח אדם ועלות עבודה</b><a id="claim-labor-link" href="#supplier-details">בדיקת מדד העבודה</a></div>
-            <p id="claim-labor-status" class="claim-note"></p>
-            <p id="claim-labor-latest" class="claim-note"></p>
-            <small id="claim-labor-source"></small>
-          </div>
-          <p class="claim-cumulative"><span>סך שתי העליות, אם הבקשה תאושר:</span> <strong id="claim-total" dir="ltr">—</strong><small id="claim-total-note">כולל העלייה שכבר אושרה</small></p>
+          <p id="claim-scope" class="claim-note"></p>
           <div id="claim-price-path" class="claim-price-path" hidden></div>
           <p id="claim-price-path-note" class="claim-note" hidden></p>
           <p id="claim-market-error" class="claim-alert" hidden></p>
-          <button type="button" id="claim-open-cost" aria-controls="claim-cost-detail" aria-expanded="false" hidden>חישוב ההשפעה על מחיר המוצר</button>
+          <details class="claim-labor" id="claim-labor-detail">
+            <summary><b id="claim-labor-title">כוח אדם</b><span id="claim-labor-period"></span></summary>
+            <p id="claim-labor-status" class="claim-note"></p>
+            <p id="claim-labor-latest" class="claim-note"></p>
+            <small id="claim-labor-source"></small>
+            <a id="claim-labor-link" href="#supplier-details">בדיקת מדד העבודה</a>
+          </details>
+          <details class="claim-sources" id="claim-sources-detail" hidden>
+            <summary>מחירים ומקורות</summary>
+            <div id="claim-fx" class="claim-fx" hidden></div>
+            <div class="claim-table-wrap"><table id="claim-source-table"></table></div>
+            <p id="claim-carry-note" class="claim-note"></p>
+          </details>
         </div>
-        <details class="card claim-card claim-cost" id="claim-cost-detail">
-          <summary>פרטים נוספים · השפעה על מחיר המוצר</summary>
-          <button class="ib" data-ib="resetbase" aria-label="הסבר על בחירת בסיס המחיר">?</button>
-          <p class="claim-note">כדי לחשב את השפעת החומר על המוצר כולו, צריך לדעת איזה חלק מהעלות שלו הוא חומר הגלם.</p>
-          <div class="field">
-            <label for="claim-weight">חלק חומר הגלם בעלות המוצר (%)</label>
-            <input id="claim-weight" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="אם לא ידוע, השאר ריק">
-          </div>
-          <div class="field">
-            <label for="claim-basis">מאיזה מחיר בודקים את הבקשה?</label>
-            <select id="claim-basis">
-              <option value="last_agreed">מהמחיר שאחרי ההעלאה הקודמת</option>
-              <option value="original">מבסיס המחיר שלפני ההעלאה הקודמת</option>
-            </select>
-          </div>
-          <label id="claim-settled-wrap" class="claim-check">
-            <input type="checkbox" id="claim-settled">
-            <span>המחיר שסוכם בהעלאה הקודמת כבר כיסה את העלויות עד אותו תאריך</span>
-          </label>
-          <div id="claim-original-wrap" class="field" hidden>
-            <label for="claim-original-date">תאריך בסיס המחיר המקורי</label>
-            <input type="date" id="claim-original-date" min="2019-01-01">
-          </div>
-          <p id="claim-basis-note" class="claim-note"></p>
-          <div id="claim-weighted-result" class="claim-weighted-result" hidden>
-            <div><span>השינוי המחושב מהמחיר שמשולם עכשיו</span><strong id="claim-expected" dir="ltr"></strong></div>
-            <div><span>הפער מול הבקשה החדשה, בנקודות אחוז</span><strong id="claim-gap" dir="ltr"></strong></div>
-          </div>
-          <p id="claim-cost-message" class="claim-note" role="status"></p>
-          <p class="claim-assumptions">יתרת העלות נחשבת קבועה במטבע התשלום. זהו אומדן לפי הרכיב שבחרת, והחישוב אינו קובע את רווחיות הספק.</p>
-        </details>
-        <details class="card claim-card claim-sources" id="claim-sources-detail" hidden>
-          <summary>המחירים, התאריכים והמקורות שנבדקו</summary>
-          <div id="claim-fx" class="claim-fx" hidden></div>
-          <div class="claim-table-wrap"><table id="claim-source-table"></table></div>
-          <p id="claim-carry-note" class="claim-note"></p>
-        </details>
       </div>
     </div>
-    <div class="claim-more">
-      <a id="claim-details-link" href="#supplier-details">לגרף ולניתוח מפורט, כולל עלות העבודה</a>
-      <p>מדדי עבודה מתפרסמים בתקופות חודשיות, רבעוניות או שנתיות. הניתוח המפורט מציג את התקופות הזמינות להשוואה.</p>
-    </div>
+    <div class="claim-more"><a id="claim-details-link" href="#supplier-details">לניתוח מפורט של חומר, מטבע ועבודה</a></div>
   </section>
 
   <!-- ================= SUPPLIER ================= -->
   <section data-view="supplier-details" class="view" hidden>
     <a class="qc-link" href="#supplier">חזרה לבדיקת התייקרות נוספת</a>
-    <p class="hwarn">זהו ניתוח נפרד של השינוי במדדים ובעלויות. הוא אינו מקזז העלאות קודמות שכבר אושרו. לבדיקת בקשה חוזרת יש לחזור למסך ההתייקרות הנוספת. שילוב מדד עבודה מחייב בחירה בתקופות הפרסום הזמינות.</p>
+    <p class="hwarn">ניתוח חומר הגלם, המטבע והעבודה לפי התקופות שנבחרו. שילוב מדד עבודה מחייב תקופות פרסום תואמות.</p>
     <div class="qc-top">
       <h2>ניתוח מדדים ועלויות<button class="ib" data-ib="claim">?</button></h2>
       <a href="#calculator" id="qc-advanced" class="qc-link">למחשבון המתקדם ←</a>
@@ -509,24 +479,24 @@
 
 <div class="ib-pop" id="ib-pop" role="dialog" aria-labelledby="help-name" hidden></div>
 <script src="app/vendor/echarts.min.js"></script>
-<script src="app/freshness.js?v=5.8"></script>
-<script src="app/market.js?v=5.8"></script>
-<script src="app/months.js?v=5.8"></script>
-<script src="app/labor.js?v=5.8"></script>
-<script src="app/labor-summary.js?v=5.8"></script>
-<script src="app/labor-form.js?v=5.8"></script>
-<script src="app/quick-math.js?v=5.8"></script>
-<script src="app/supplier-math.js?v=5.8"></script>
-<script src="app/offer.js?v=5.8"></script>
-<script src="app/quick.js?v=5.8"></script>
-<script src="app/combined-price.js?v=5.8"></script>
-<script src="app/compare.js?v=5.8"></script>
-<script src="app/home.js?v=5.8"></script>
-<script src="app/refresh.js?v=5.8"></script>
-<script src="app/instruments.js?v=5.8"></script>
-<script src="app/repeat-math.js?v=5.8"></script>
-<script src="app/claim.js?v=5.8"></script>
-<script src="app/app.js?v=5.8"></script>
+<script src="app/freshness.js?v=5.9"></script>
+<script src="app/market.js?v=5.9"></script>
+<script src="app/months.js?v=5.9"></script>
+<script src="app/labor.js?v=5.9"></script>
+<script src="app/labor-summary.js?v=5.9"></script>
+<script src="app/labor-form.js?v=5.9"></script>
+<script src="app/quick-math.js?v=5.9"></script>
+<script src="app/supplier-math.js?v=5.9"></script>
+<script src="app/offer.js?v=5.9"></script>
+<script src="app/quick.js?v=5.9"></script>
+<script src="app/combined-price.js?v=5.9"></script>
+<script src="app/compare.js?v=5.9"></script>
+<script src="app/home.js?v=5.9"></script>
+<script src="app/refresh.js?v=5.9"></script>
+<script src="app/instruments.js?v=5.9"></script>
+<script src="app/repeat-math.js?v=5.9"></script>
+<script src="app/claim.js?v=5.9"></script>
+<script src="app/app.js?v=5.9"></script>
 </body>
 </html>
 

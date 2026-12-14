@@ -182,34 +182,35 @@ def check(browser, base, width, height, key, closing_rows, months, closing_month
         loc("#claim-requested-percent").fill("5")
         loc("#claim-cost-detail > summary").click()
         loc("#claim-weight").fill("60")
-        loc("#claim-settled").check()
         assert loc("#claim-previous-date").input_value() == "2019-01-01"
         assert "מחיר אחרון" in loc("#claim-instrument .instrument-selected").inner_text()
-        assert loc("#claim-total").inner_text().strip() == "+8.15%"
+        expect(loc("#claim-requested")).to_have_text("+5.00%")
         assert loc("#claim-market").inner_text().strip() == "—"
         assert loc("#claim-market-error").is_visible()
         assert "נתונים רק" in loc("#claim-market-error").inner_text()
-        assert loc("#claim-weighted-result").is_hidden()
-        assert not loc("#claim-expected").inner_text().strip()
-        assert not loc("#claim-gap").inner_text().strip()
+        expect(loc("#claim-answer")).to_have_attribute("data-state", "waiting")
         assert "אין מסקנה" in loc("#claim-result-note").inner_text()
         assert not issues
         # A real historical baseline is checked against the same source in Decimal.
         # The date is derived from this disposable fixture, not from a user's case.
         historical = closing_rows[-120]
+        loc("#claim-weight").fill("")
         loc("#claim-previous-date").fill(historical["date"])
-        assert not loc("#claim-settled").is_checked()
         market_change = row["value"] / historical["value"] - 1
         expect(loc("#claim-market")).to_have_text(percent_text(market_change))
-        loc("#claim-settled").check()
+        loc("#claim-weight").fill("60")
         weighted_change = Decimal(".6") * market_change
         assert loc("#claim-previous-date").input_value() == historical["date"]
         expect(loc("#claim-market")).to_have_text(percent_text(weighted_change))
-        expect(loc("#claim-market-label")).to_have_text("האומדן למחיר המוצר")
+        expect(loc("#claim-market-label")).to_have_text("אומדן השינוי בעלות")
         assert loc("#claim-market-error").is_hidden()
-        loc("#claim-weighted-result").wait_for()
-        assert loc("#claim-expected").inner_text().strip() == percent_text(weighted_change)
-        assert loc("#claim-total").inner_text().strip() == "+8.15%"
+        verdict = loc("#claim-outcome").inner_text()
+        for history in ("17", ""):
+            loc("#claim-previous-percent").fill(history)
+            expect(loc("#claim-market")).to_have_text(percent_text(weighted_change))
+            expect(loc("#claim-requested")).to_have_text("+5.00%")
+            expect(loc("#claim-outcome"), "historical percentage changed the private-source verdict").to_have_text(verdict)
+            expect(loc("#claim-previous-date")).to_have_value(historical["date"])
         assert not issues
         print("PASS private MCU: single latest source, missing first-day boundary, historical and weighted Decimal comparisons")
         loc('#tabs [data-view="home"]').click()

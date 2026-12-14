@@ -3,12 +3,12 @@
 const ROOT=self.registration.scope;
 const PREFIX="gz-materials:"+ROOT+":";
 const POINTER=PREFIX+"current";
-const SHELL=["./","index.html","app/freshness.js?v=5.8","app/style.css?v=5.8","app/months.js?v=5.8","app/labor.js?v=5.8",
-  "app/labor-summary.js?v=5.8","app/combined-price.js?v=5.8",
-  "app/labor-form.js?v=5.8","app/quick-math.js?v=5.8","app/supplier-math.js?v=5.8",
-  "app/offer.js?v=5.8","app/quick.js?v=5.8","app/home.js?v=5.8","app/compare.js?v=5.8",
-  "app/refresh.js?v=5.8","app/app.js?v=5.8","app/market.js?v=5.8",
-  "app/instruments.js?v=5.8","app/instruments.css?v=5.8","app/repeat-math.js?v=5.8","app/claim.js?v=5.8","app/claim.css?v=5.8",
+const SHELL=["./","index.html","app/freshness.js?v=5.9","app/style.css?v=5.9","app/months.js?v=5.9","app/labor.js?v=5.9",
+  "app/labor-summary.js?v=5.9","app/combined-price.js?v=5.9",
+  "app/labor-form.js?v=5.9","app/quick-math.js?v=5.9","app/supplier-math.js?v=5.9",
+  "app/offer.js?v=5.9","app/quick.js?v=5.9","app/home.js?v=5.9","app/compare.js?v=5.9",
+  "app/refresh.js?v=5.9","app/app.js?v=5.9","app/market.js?v=5.9",
+  "app/instruments.js?v=5.9","app/instruments.css?v=5.9","app/repeat-math.js?v=5.9","app/claim.js?v=5.9","app/claim.css?v=5.9",
   "app/vendor/echarts.min.js","manifest.webmanifest","app/icon-192.png","app/apple-touch-icon.png"];
 const url=path=>new URL(path,ROOT).href;
 let refreshing=null,pinnedUntil=0;

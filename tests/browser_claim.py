@@ -1,4 +1,4 @@
-"""Exercise the simple repeat-increase screen with disposable supplier examples.
+"""Exercise a new supplier request since the previous update date.
 
 The market oracle uses actual public observations, independently of page helpers.
 All price percentages and product prices below are synthetic test inputs.
@@ -90,6 +90,42 @@ def exercise(context, base, label):
         assert requested["y"] > max(dated["y"] + dated["height"], accepted["y"] + accepted["height"]), (label, "new request is not below the previous increase", boxes)
         layout()
 
+    def open_detail(key):
+        detail = c(key)
+        expect(detail).to_be_visible()
+        if detail.get_attribute("open") is None:
+            detail.locator(":scope > summary").click()
+
+    def price_step(current=D("206"), request=D(".05")):
+        expect(c("price-path")).to_be_visible()
+        cells = c("price-path").locator(":scope > div")
+        expect(cells, label + ": the price path reconstructed an earlier price").to_have_count(2)
+        number(cells.nth(0).locator("strong"), current, "current product price", percent=False)
+        number(cells.nth(1).locator("strong"), current * (1 + request), "only the new request changes the current price", percent=False)
+
+    def result_snapshot():
+        result = {key: normalized(c(key)) for key in ("requested", "market", "market-label", "market-period", "outcome", "result-note", "scope")}
+        result["state"] = c("answer").get_attribute("data-state")
+        result["prices"] = normalized(c("price-path")) if c("price-path").is_visible() else None
+        return result
+
+    def history_is_informational(expected, with_price=False):
+        baseline = None
+        for history in ("3", "17", ""):
+            c("previous-percent").fill(history)
+            expect(c("previous-percent")).to_have_value(history)
+            expect(c("previous-date")).to_have_value(previous)
+            number(c("requested"), D(".05"), "previous history does not change the new request")
+            number(c("market"), expected, "previous history does not change the since-date estimate")
+            if with_price:
+                price_step()
+            now = result_snapshot()
+            if baseline is None:
+                baseline = now
+            else:
+                assert now == baseline, (label, "historical percentage changed the current result", history, baseline, now)
+        layout()
+
     def checked(instrument):
         stamp = payload("latest")["series"][instrument].get("collected_at")
         if not stamp:
@@ -177,11 +213,16 @@ def exercise(context, base, label):
     assert not c("previous-date").input_value()
     assert not c("previous-percent").input_value()
     assert not c("requested-percent").input_value()
-    assert not c("weighted-result").is_visible()
-    assert not c("open-cost").is_visible()
+    for retired in ("total", "total-note", "basis", "settled", "original-date", "weighted-result", "expected", "gap", "open-cost"):
+        expect(c(retired), label + ": a retired calculation remains in the simple form").to_have_count(0)
+    assert c("cost-detail").get_attribute("open") is None
+    expect(c("cost-detail").locator(":scope > summary")).to_contain_text("פרטי מוצר")
+    assert c("labor-detail").get_attribute("open") is None
+    for key in ("labor-title", "labor-period"):
+        expect(c(key), label + ": missing compact labor summary " + key).to_be_visible()
+    for key in ("labor-status", "labor-latest", "labor-source", "labor-link"):
+        expect(c(key), label + ": labor details did not start collapsed " + key).to_be_hidden()
     increase_layout()
-    for key in ("labor-title", "labor-status", "labor-latest", "labor-source"):
-        expect(c(key), label + ": missing visible labor context " + key).to_be_visible()
     c("show-result").click()
     assert c("answer").evaluate("el => el === document.activeElement"), "result action did not focus the answer"
     assert "הזן" in normalized(c("outcome")), "an empty form produced a completed result"
@@ -198,17 +239,40 @@ def exercise(context, base, label):
     c("previous-date").fill(previous)
     c("previous-percent").fill("3")
     c("requested-percent").fill("5")
-    number(c("requested"), D(".05"), "current request is distinct from cumulative increases")
-    number(c("total"), D(".0815"), "successive price changes")
+    number(c("requested"), D(".05"), "only the new request is assessed")
     number(c("market"), change(previous), "material change since previous rise")
     expect(c("price-path"), label + ": synthetic base-100 prices should not be displayed").to_be_hidden()
     expect(c("price-path-note")).to_be_hidden()
-    assert not c("weighted-result").is_visible()
+    expect(c("scope")).to_be_visible()
+    expect(c("scope")).to_contain_text("חומר")
+    expect(c("scope")).to_contain_text("כוח אדם ויתר העלויות אינם כלולים")
+    if change(previous) <= 0:
+        expect(c("outcome"), label + ": a falling material only reported its direction, without addressing the request").to_contain_text("לא תומך")
+        expect(c("outcome")).to_contain_text("5.00%")
+    elif change(previous) < D(".05"):
+        expect(c("outcome")).to_contain_text("אינה מסבירה את מלוא הבקשה")
+        expect(c("outcome")).to_contain_text("5.00%")
+    else:
+        expect(c("outcome")).to_contain_text("גובה העלייה במוצר עדיין לא מאומת")
+    expect(c("result-note")).to_contain_text(date.fromisoformat(previous).strftime("%d.%m.%Y"))
+    history_is_informational(change(previous))
     assert c("previous-date").input_value() == previous
     increase_layout()
 
+    # Source details remain available inside the answer, without opening by default.
+    expect(c("sources-detail")).to_be_visible()
+    assert c("sources-detail").get_attribute("open") is None
+    assert c("sources-detail").evaluate("el => !!el.closest('#claim-answer')")
+    expect(c("source-table")).to_be_hidden()
+    open_detail("sources-detail")
+    expect(c("source-table")).to_be_visible()
+    expect(c("source-table")).to_contain_text(date.fromisoformat(previous).strftime("%d.%m.%Y"))
+    c("sources-detail").locator(":scope > summary").click()
+
     # Annual wage publications retain their own source periods. For the shipped
     # 2026 review, the latest CN observation is 2025, not a change during 2026.
+    expect(c("labor-period")).to_contain_text(latest_labor["period"])
+    open_detail("labor-detail")
     expect(c("labor-title")).to_have_text("כוח אדם · סין")
     expect(c("labor-latest")).to_contain_text(latest_labor["period"] + " לעומת " + prior_labor["period"])
     number(c("labor-latest").locator("bdi"), labor_change, "CN annual wage change from independent source rows")
@@ -222,35 +286,57 @@ def exercise(context, base, label):
         expect(c("labor-status")).to_contain_text("אין נתוני עבודה שמכסים את סוף תקופת הבדיקה")
     else:
         expect(c("labor-status")).to_contain_text("אינו נכלל בחישוב המחיר")
+    c("labor-detail").locator(":scope > summary").click()
     c("show-result").click()
     assert c("answer").evaluate("el => el === document.activeElement"), "result action lost keyboard focus"
     assert c("answer").evaluate("el => { const r=el.getBoundingClientRect(); return r.top>=0 && r.top<innerHeight; }"), "result is outside the viewport"
-    assert c("previous-percent").input_value() == "3" and c("requested-percent").input_value() == "5"
+    assert c("previous-percent").input_value() == "" and c("requested-percent").input_value() == "5"
     layout()
 
-    c("open-cost").click()
-    assert c("cost-detail").get_attribute("open") is not None, "cost action did not open the details"
-    assert c("weight").evaluate("el => el === document.activeElement"), "cost action did not focus the required weight"
-    assert c("open-cost").get_attribute("aria-expanded") == "true"
+    # Product details are optional. A valid weight applies immediately, with no
+    # prior-percentage requirement or extra baseline confirmation.
+    open_detail("cost-detail")
     c("weight").fill("60")
-    assert not c("weighted-result").is_visible(), "a previous price reset was assumed"
-    c("settled").check()
     incremental = D(".6") * change(previous)
-    number(c("expected"), incremental, "new base does not subtract the prior grant")
     number(c("market"), incremental, "primary estimate uses the entered product cost weight")
-    expect(c("market-label")).to_have_text("האומדן למחיר המוצר")
+    expect(c("market-label")).to_have_text("אומדן השינוי בעלות")
     number(c("requested"), D(".05"), "weighted estimate does not change the supplier request")
-    number(c("gap"), D(".05") - incremental, "gap in percentage points")
-    number(c("total"), D(".0815"), "sum is independent of cost model")
-    loc(".claim-small-detail > summary").click()
+    expect(c("scope")).to_contain_text("אומדן חלקי")
+    expect(c("scope")).to_contain_text("כוח אדם ויתר העלויות נחשבו קבועים")
+    if incremental <= 0:
+        expect(c("outcome")).to_contain_text("לא תומך")
+        expect(c("outcome")).to_contain_text("5.00%")
+    elif abs(incremental - D(".05")) < D("1e-12"):
+        expect(c("outcome")).to_contain_text("הבקשה תואמת")
+    elif incremental < D(".05"):
+        expect(c("outcome")).to_contain_text("הבקשה גבוהה מהאומדן")
+        number(c("outcome"), D(".05") - incremental, "the verdict states the independent percentage-point gap")
+    else:
+        expect(c("outcome")).to_contain_text("הבקשה אינה גבוהה")
     c("current-price").fill("206")
-    expect(c("price-path")).to_be_visible()
-    assert "200.00" in normalized(c("price-path")) and "216.30" in normalized(c("price-path"))
+    price_step()
+    history_is_informational(incremental, with_price=True)
+    weighted_result = result_snapshot()
     c("current-price").fill("")
     expect(c("price-path"), label + ": clearing a real price restored a synthetic price path").to_be_hidden()
-    number(c("total"), D(".0815"), "clearing the optional price preserves the compounded percentages")
+    number(c("market"), incremental, "clearing the optional price preserves the market estimate")
+    number(c("requested"), D(".05"), "clearing the optional price preserves the new request")
     c("current-price").fill("206")
-    expect(c("price-path")).to_be_visible()
+    price_step()
+    assert result_snapshot() == weighted_result, "restoring the current price changed the supplier verdict"
+
+    # A missing request cannot produce a verdict. An explicit zero remains zero.
+    c("requested-percent").fill("")
+    expect(c("requested")).to_have_text("—")
+    expect(c("answer")).to_have_attribute("data-state", "waiting")
+    expect(c("outcome")).to_contain_text("הזן")
+    c("requested-percent").fill("0")
+    number(c("requested"), D(0), "an explicit zero request is not missing")
+    number(c("market"), incremental, "a zero request does not change the estimate")
+    assert "הזן" not in normalized(c("outcome")), "an explicit zero was treated as a missing request"
+    price_step(request=D(0))
+    c("requested-percent").fill("5")
+    assert result_snapshot() == weighted_result, "restoring the new request changed the result"
     layout()
     if label.startswith("Chrome "):
         directory = Path("/tmp/claim-screenshots")
@@ -259,56 +345,86 @@ def exercise(context, base, label):
         page.screenshot(path=str(directory / f"claim-chrome-{suffix}.png"), full_page=True)
         c("answer").screenshot(path=str(directory / f"claim-result-chrome-{suffix}.png"))
 
-    # The original-cost comparison divides by the already accepted price factor.
-    c("basis").select_option("original")
-    assert not c("weighted-result").is_visible()
-    c("original-date").fill(earlier)
-    original = (1 + D(".6") * change(earlier)) / D("1.03") - 1
-    number(c("expected"), original, "original baseline accounts for prior grant once")
-    number(c("market"), original, "primary original-basis estimate matches the weighted calculation")
-    number(c("gap"), D(".05") - original, "original baseline gap")
-    assert c("previous-date").input_value() == previous
-    assert c("original-date").input_value() == earlier
+    # The date changes the market window; the historical percentage never does.
+    c("previous-date").fill(earlier)
+    number(c("market"), D(".6") * change(earlier), "the selected previous date is the actual comparison anchor")
+    expect(c("result-note")).to_contain_text(date.fromisoformat(earlier).strftime("%d.%m.%Y"))
+    price_step()
+    c("previous-date").fill(previous)
+    number(c("market"), incremental, "restoring the comparison anchor")
 
     # Price arithmetic stays available when a market comparison cannot be made.
     c("previous-date").fill((date.fromisoformat(end) + timedelta(days=1)).isoformat())
-    assert not c("weighted-result").is_visible()
-    assert c("market-error").is_visible()
-    assert not c("open-cost").is_visible(), "cost action offered a calculation without a valid market period"
-    number(c("total"), D(".0815"), "cumulative prices survive an invalid market period")
+    expect(c("market-error")).to_be_visible()
+    expect(c("market")).to_have_text("—")
+    expect(c("answer")).to_have_attribute("data-state", "waiting")
+    expect(c("outcome")).to_contain_text("חסרים נתונים")
+    expect(c("result-note")).to_contain_text("אין מסקנה")
+    number(c("requested"), D(".05"), "missing market coverage does not change the new request")
+    price_step()
     c("previous-date").fill(previous)
-    c("basis").select_option("last_agreed")
-    assert not c("settled").is_checked()
-    c("settled").check()
-    number(c("expected"), incremental, "restored valid period")
+    number(c("market"), incremental, "restored valid period")
     c("weight").fill("101")
-    assert not c("weighted-result").is_visible()
+    expect(c("answer")).to_have_attribute("data-state", "waiting")
+    expect(c("market-label")).not_to_have_text("אומדן השינוי בעלות")
+    expect(c("outcome")).to_contain_text("צריך לתקן")
     c("weight").fill("60")
-    number(c("expected"), incremental, "valid weight restored")
-    assert "200.00" in normalized(c("price-path")) and "216.30" in normalized(c("price-path"))
+    number(c("market"), incremental, "valid weight restored")
+    price_step()
     layout()
 
-    # Browser-local state survives reopening. Neither dates nor a settled basis reset.
+    # Browser-local state preserves the date, optional blank history and weights.
     locked = False
     page.reload(wait_until="networkidle")
     c("previous-date").wait_for()
     assert c("previous-date").input_value() == previous
-    assert c("previous-percent").input_value() == "3"
+    assert c("previous-percent").input_value() == ""
     assert c("requested-percent").input_value() == "5"
-    assert c("settled").is_checked()
-    loc("#claim-cost-detail > summary").click()
-    number(c("expected"), incremental, "preserved browser-local scenario")
-    number(c("total"), D(".0815"), "preserved cumulative request")
+    assert c("weight").input_value() == "60"
+    assert c("current-price").input_value() == "206"
+    number(c("market"), incremental, "preserved browser-local scenario")
+    price_step()
+    assert c("cost-detail").get_attribute("open") is None
+    assert c("labor-detail").get_attribute("open") is None
+
+    # An older original-basis weight belongs to another date. Migration clears
+    # that weight, preserves the user's inputs and adopts only previousDate.
+    page.evaluate("""earlier => {
+        const saved = JSON.parse(localStorage.getItem('gz_claim'));
+        localStorage.setItem('gz_claim', JSON.stringify({
+            ...saved, previousPercent: '17', basis: 'original',
+            originalDate: earlier, settled: true, weight: '60'
+        }));
+    }""", earlier)
+    page.reload(wait_until="networkidle")
+    c("previous-date").wait_for()
+    expect(c("previous-date")).to_have_value(previous)
+    expect(c("previous-percent")).to_have_value("17")
+    expect(c("requested-percent")).to_have_value("5")
+    expect(c("current-price")).to_have_value("206")
+    expect(c("weight"), label + ": an older-basis weight was silently reused").to_have_value("")
+    number(c("market"), change(previous), "legacy settings cannot change the current comparison anchor")
+    price_step()
+    migrated = page.evaluate("JSON.parse(localStorage.getItem('gz_claim'))")
+    assert not {"basis", "originalDate", "settled"}.intersection(migrated), "retired basis settings survived migration"
     locked = True
+    c("details-link").click()
+    page.wait_for_url(base + "#supplier-details")
+    expect(loc("#qc-from"), label + ": a legacy original date leaked into detailed analysis").to_have_value(previous)
+    expect(loc("#qc-to")).to_have_value(end)
+    loc('#tabs [data-view="supplier"]').click()
+    open_detail("cost-detail")
+    c("weight").fill("60")
+    number(c("market"), incremental, "a newly entered weight uses the previous update date")
 
     # Changing the material preserves the entered dates and requests.
     choose("dce_pp", "PP0")
     assert c("previous-date").input_value() == previous
-    assert c("previous-percent").input_value() == "3"
+    assert c("previous-percent").input_value() == "17"
     assert c("requested-percent").input_value() == "5"
     assert not c("weight").input_value()
-    assert not c("settled").is_checked()
-    number(c("total"), D(".0815"), "new material preserves price history")
+    number(c("requested"), D(".05"), "a different material preserves the new request")
+    price_step()
     choose("comex_hg_t", "COMEX")
     number(c("market"), change(previous), "returning to the exact source")
 
@@ -332,6 +448,7 @@ def exercise(context, base, label):
     loc("#qc-lci").check()
     loc("#qc-lw").fill("20")
     loc('#tabs [data-view="supplier"]').click()
+    open_detail("labor-detail")
     expect(c("labor-link")).to_be_visible()
     saved_before_labor = page.evaluate("localStorage.getItem('gz_claim')")
     c("labor-link").click()
@@ -357,7 +474,7 @@ def exercise(context, base, label):
     page.evaluate("""() => {
         const previous = JSON.parse(localStorage.getItem('gz_claim'));
         localStorage.setItem('gz_claim', JSON.stringify({
-            ...previous, id: 'lme_cu_3m', weight: '60', settled: true
+            ...previous, id: 'lme_cu_3m', weight: '60'
         }));
     }""")
     locked = False
@@ -365,16 +482,17 @@ def exercise(context, base, label):
     page.reload(wait_until="networkidle")
     c("previous-date").wait_for()
     assert c("previous-date").input_value() == previous
-    assert c("previous-percent").input_value() == "3"
+    assert c("previous-percent").input_value() == "17"
     assert c("requested-percent").input_value() == "5"
-    assert c("original-date").input_value() == earlier
-    assert not c("weight").input_value() and not c("settled").is_checked()
+    assert not c("weight").input_value()
     assert page.evaluate("JSON.parse(localStorage.getItem('gz_claim')).id") == "lme_cu_close"
     assert "נחושת · Copper (MCU)" in loc("#claim-instrument .instrument-selected").inner_text()
-    number(c("total"), D(".0815"), "source migration preserves the user's price history")
+    number(c("requested"), D(".05"), "source migration preserves the new request")
+    price_step()
     if not mcu_available:
-        assert c("market-error").is_visible()
-        assert not c("weighted-result").is_visible()
+        expect(c("market-error")).to_be_visible()
+        expect(c("market")).to_have_text("—")
+        expect(c("answer")).to_have_attribute("data-state", "waiting")
     layout()
 
     # An explicit material change in detailed analysis must not leave the old
@@ -405,7 +523,7 @@ def run(browser, base, label, options):
         exercise(context, base, label)
     finally:
         context.close()
-    print("PASS repeat claim", label, "exact instruments, compound prices, both cost bases, missing data, local privacy and persistence")
+    print("PASS supplier request", label, "since-date comparison, optional history invariance, current prices, missing data, local privacy and migration")
 
 
 def main():
