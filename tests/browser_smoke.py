@@ -199,11 +199,13 @@ def check(browser, base, width, height, key, closing_rows, months, closing_month
         historical = closing_rows[-120]
         loc("#claim-previous-date").fill(historical["date"])
         assert not loc("#claim-settled").is_checked()
-        loc("#claim-settled").check()
         market_change = row["value"] / historical["value"] - 1
+        expect(loc("#claim-market")).to_have_text(percent_text(market_change))
+        loc("#claim-settled").check()
         weighted_change = Decimal(".6") * market_change
         assert loc("#claim-previous-date").input_value() == historical["date"]
-        assert loc("#claim-market").inner_text().strip() == percent_text(market_change)
+        expect(loc("#claim-market")).to_have_text(percent_text(weighted_change))
+        expect(loc("#claim-market-label")).to_have_text("האומדן למחיר המוצר")
         assert loc("#claim-market-error").is_hidden()
         loc("#claim-weighted-result").wait_for()
         assert loc("#claim-expected").inner_text().strip() == percent_text(weighted_change)
