@@ -11,7 +11,7 @@ import json
 import re
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from browser_labor import normalized, site
 
@@ -194,6 +194,7 @@ def exercise(context, base):
     page.wait_for_url(base + "#prices")
     canvas(loc("#pr-chart"))
     active("home")
+    help_text("chg")
     layout()
     loc('#tabs [data-view="home"]').click()
     tile.wait_for()
@@ -203,8 +204,14 @@ def exercise(context, base):
     loc('#tabs [data-view="compare"]').click()
     loc("#cmp-select").wait_for()
     active("compare")
-    for key in ("latest", "base100", "chg"):
-        help_text(key)
+    help_text("latest")
+    explanation = loc(".compare-explanation")
+    explanation.locator("summary").click()
+    expect(explanation.locator("p")).to_be_visible()
+    expect(explanation.locator("p")).to_contain_text("כל מדד מתחיל ב־100")
+    expect(loc("#cmp-table")).to_be_hidden()
+    loc("#cmp-sources-detail > summary").click()
+    expect(loc("#cmp-table")).to_be_visible()
     for mode in ("daily", "monthly", "daily"):
         button = loc(f'#cmp-modes [data-mode="{mode}"]')
         button.click()

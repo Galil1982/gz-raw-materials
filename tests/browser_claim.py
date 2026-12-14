@@ -29,7 +29,7 @@ def number(field, expected, label, percent=True):
 def exercise(context, base, label):
     issues, replies = [], {}
     locked = False
-    wanted = {urlsplit(base).path + f"data/{key}.json": key for key in ("latest", "comex_hg_t", "jtgroup")}
+    wanted = {urlsplit(base).path + f"data/{key}.json": key for key in ("latest", "comex_hg_t", "jtgroup", "labor")}
 
     def restrict(route):
         request = route.request
@@ -64,6 +64,12 @@ def exercise(context, base, label):
     copper = payload("comex_hg_t")["rows"]
     end = max(row["last"] for row in payload("latest")["series"].values() if not row.get("internal"))
     earlier, previous = copper[-180]["date"], copper[-120]["date"]
+    china_labor = payload("labor")["series"]["cn"]
+    assert china_labor["status"] == "ok", "the CN labor oracle is unavailable"
+    latest_labor = max(china_labor["rows"], key=lambda row: row["period"])
+    prior_labor_period = str(int(latest_labor["period"]) - 1)
+    prior_labor = next(row for row in china_labor["rows"] if row["period"] == prior_labor_period)
+    labor_change = latest_labor["value"] / prior_labor["value"] - 1
 
     def last_value(day):
         return next(row["value"] for row in reversed(copper) if row["date"] <= day)
@@ -74,6 +80,15 @@ def exercise(context, base, label):
     def layout():
         assert not issues, issues
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "horizontal overflow"
+
+    def increase_layout():
+        boxes = {key: c(key).bounding_box() for key in ("previous-date", "previous-percent", "requested-percent")}
+        assert all(boxes.values()), (label, "increase fields are not visible", boxes)
+        dated, accepted, requested = (boxes[key] for key in ("previous-date", "previous-percent", "requested-percent"))
+        assert abs(dated["y"] - accepted["y"]) <= 2, (label, "previous date and percent are not on the same row", boxes)
+        assert accepted["x"] + accepted["width"] <= dated["x"] + 1, (label, "previous fields overlap or lost RTL order", boxes)
+        assert requested["y"] > max(dated["y"] + dated["height"], accepted["y"] + accepted["height"]), (label, "new request is not below the previous increase", boxes)
+        layout()
 
     def checked(instrument):
         stamp = payload("latest")["series"][instrument].get("collected_at")
@@ -164,6 +179,9 @@ def exercise(context, base, label):
     assert not c("requested-percent").input_value()
     assert not c("weighted-result").is_visible()
     assert not c("open-cost").is_visible()
+    increase_layout()
+    for key in ("labor-title", "labor-status", "labor-latest", "labor-source"):
+        expect(c(key), label + ": missing visible labor context " + key).to_be_visible()
     c("show-result").click()
     assert c("answer").evaluate("el => el === document.activeElement"), "result action did not focus the answer"
     assert "הזן" in normalized(c("outcome")), "an empty form produced a completed result"
@@ -180,11 +198,30 @@ def exercise(context, base, label):
     c("previous-date").fill(previous)
     c("previous-percent").fill("3")
     c("requested-percent").fill("5")
+    number(c("requested"), D(".05"), "current request is distinct from cumulative increases")
     number(c("total"), D(".0815"), "successive price changes")
     number(c("market"), change(previous), "material change since previous rise")
-    assert "108.15" in normalized(c("price-path"))
+    expect(c("price-path"), label + ": synthetic base-100 prices should not be displayed").to_be_hidden()
+    expect(c("price-path-note")).to_be_hidden()
     assert not c("weighted-result").is_visible()
     assert c("previous-date").input_value() == previous
+    increase_layout()
+
+    # Annual wage publications retain their own source periods. For the shipped
+    # 2026 review, the latest CN observation is 2025, not a change during 2026.
+    expect(c("labor-title")).to_have_text("כוח אדם · סין")
+    expect(c("labor-latest")).to_contain_text(latest_labor["period"] + " לעומת " + prior_labor["period"])
+    number(c("labor-latest").locator("bdi"), labor_change, "CN annual wage change from independent source rows")
+    expect(c("labor-source").locator("a")).to_have_text(china_labor["label"])
+    expect(c("labor-source").locator("a")).to_have_attribute("href", latest_labor["source"])
+    expect(c("labor-source")).to_contain_text("מוצג כרקע ואינו נכלל")
+    labor_period_end = date(int(latest_labor["period"]), 12, 31)
+    if labor_period_end < date.fromisoformat(previous):
+        expect(c("labor-status")).to_contain_text("קודם לתקופת הבדיקה שבחרת")
+    elif labor_period_end < date.fromisoformat(end):
+        expect(c("labor-status")).to_contain_text("אין נתוני עבודה שמכסים את סוף תקופת הבדיקה")
+    else:
+        expect(c("labor-status")).to_contain_text("אינו נכלל בחישוב המחיר")
     c("show-result").click()
     assert c("answer").evaluate("el => el === document.activeElement"), "result action lost keyboard focus"
     assert c("answer").evaluate("el => { const r=el.getBoundingClientRect(); return r.top>=0 && r.top<innerHeight; }"), "result is outside the viewport"
@@ -200,11 +237,20 @@ def exercise(context, base, label):
     c("settled").check()
     incremental = D(".6") * change(previous)
     number(c("expected"), incremental, "new base does not subtract the prior grant")
+    number(c("market"), incremental, "primary estimate uses the entered product cost weight")
+    expect(c("market-label")).to_have_text("האומדן למחיר המוצר")
+    number(c("requested"), D(".05"), "weighted estimate does not change the supplier request")
     number(c("gap"), D(".05") - incremental, "gap in percentage points")
     number(c("total"), D(".0815"), "sum is independent of cost model")
     loc(".claim-small-detail > summary").click()
     c("current-price").fill("206")
+    expect(c("price-path")).to_be_visible()
     assert "200.00" in normalized(c("price-path")) and "216.30" in normalized(c("price-path"))
+    c("current-price").fill("")
+    expect(c("price-path"), label + ": clearing a real price restored a synthetic price path").to_be_hidden()
+    number(c("total"), D(".0815"), "clearing the optional price preserves the compounded percentages")
+    c("current-price").fill("206")
+    expect(c("price-path")).to_be_visible()
     layout()
     if label.startswith("Chrome "):
         directory = Path("/tmp/claim-screenshots")
@@ -219,6 +265,7 @@ def exercise(context, base, label):
     c("original-date").fill(earlier)
     original = (1 + D(".6") * change(earlier)) / D("1.03") - 1
     number(c("expected"), original, "original baseline accounts for prior grant once")
+    number(c("market"), original, "primary original-basis estimate matches the weighted calculation")
     number(c("gap"), D(".05") - original, "original baseline gap")
     assert c("previous-date").input_value() == previous
     assert c("original-date").input_value() == earlier
@@ -276,6 +323,33 @@ def exercise(context, base, label):
     assert loc("#qc-demand").input_value() == ""
     assert loc("#qc-mw").input_value() == ""
     assert not loc("#qc-total").is_visible()
+    layout()
+
+    # Opening labor is intentional and must clear stale demands and weights.
+    # The ordinary detailed-analysis link keeps labor off.
+    loc("#qc-demand").fill("12")
+    loc("#qc-mw").fill("70")
+    loc("#qc-lci").check()
+    loc("#qc-lw").fill("20")
+    loc('#tabs [data-view="supplier"]').click()
+    expect(c("labor-link")).to_be_visible()
+    saved_before_labor = page.evaluate("localStorage.getItem('gz_claim')")
+    c("labor-link").click()
+    page.wait_for_url(base + "#supplier-details")
+    expect(loc("#qc-lci"), label + ": labor link did not enable the labor benchmark").to_be_checked()
+    expect(loc("#qc-labor-settings")).to_be_visible()
+    expect(loc("#qc-lto")).to_have_value(latest_labor["period"])
+    expect(loc("#qc-lfrom")).to_have_value(prior_labor["period"])
+    for key in ("demand", "mw", "lw"):
+        expect(loc("#qc-" + key), label + ": labor link retained stale " + key).to_have_value("")
+    expect(loc("#qc-total")).to_be_hidden()
+    assert page.evaluate("localStorage.getItem('gz_claim')") == saved_before_labor, "labor review changed the saved repeat-increase scenario"
+    loc('#tabs [data-view="supplier"]').click()
+    c("details-link").click()
+    expect(loc("#qc-lci"), label + ": ordinary details inherited the labor toggle").not_to_be_checked()
+    for key in ("demand", "mw", "lw"):
+        expect(loc("#qc-" + key)).to_have_value("")
+    expect(loc("#qc-total")).to_be_hidden()
     layout()
 
     # Simulate a saved scenario from the older reference-price picker. Migration
@@ -343,7 +417,7 @@ def main():
         raise SystemExit("Assertions required")
     with site(args.live) as base, sync_playwright() as pw:
         chrome = pw.chromium.launch(channel="chrome", headless=True)
-        for width, height in ((390, 844), (1440, 960)):
+        for width, height in ((320, 812), (390, 844), (1440, 960)):
             run(chrome, base, f"Chrome {width}x{height}", {"viewport": dict(width=width, height=height)})
         chrome.close()
         if args.webkit:

@@ -56,6 +56,7 @@ const Claim=(()=>{
     el("basis").onchange=e=>{state.basis=e.target.value;save();update();};
     el("settled").onchange=e=>{state.settled=e.target.checked;save();update();};
     el("details-link").onclick=()=>{Quick.adopt?.(context());};
+    el("labor-link").onclick=()=>{Quick.adopt?.({...context(),labor:true});};
     el("show-result").setAttribute("aria-controls",el("answer").id);
     el("show-result").onclick=()=>{
       update();
@@ -126,9 +127,13 @@ const Claim=(()=>{
       (!blank(el(k).value)&&!(percentValue(el(k).value)>=0)));
     const path=invalid?{error:"הזן אחוז תקין של אפס ומעלה."}:RepeatMath.pricePath(input);
     el("price-path").hidden=true;el("price-path-note").hidden=true;
-    text("total","—");text("total-note","העלייה שכבר אושרה והבקשה החדשה יחד");
+    el("price-path").replaceChildren();
+    const requested=percentValue(state.requestedPercent);
+    text("requested",Number.isFinite(requested)&&requested>=0?pct(requested/100):"—");
+    text("total","—");text("total-note","כולל העלייה שכבר אושרה");
     if(path.error)return path;
     text("total",path.cumulativeChange===null?"—":pct(path.cumulativeChange));
+    text("total-note","כולל "+pctT(path.previousChange)+" שכבר אושרו. כל עלייה חלה על המחיר המעודכן.");
     if(path.cumulativeChange===null)text("total-note","יש להזין גם את אחוז הבקשה החדשה.");
     const actual=blank(state.currentPrice)?path:RepeatMath.pricePath({...input,currentPrice:state.currentPrice});
     if(el("current-price").validity.badInput||actual.error){
@@ -136,15 +141,16 @@ const Claim=(()=>{
       text("price-path-note","המחיר שהוזן אינו תקין. סך האחוזים מחושב בנפרד.");
       return path;
     }
-    const prices=actual.prices||path.base100,box=el("price-path");
+    // Show product prices only when the user supplied an actual price.
+    if(!actual.prices)return path;
+    const prices=actual.prices,box=el("price-path");
     box.replaceChildren();
     for(const [key,label] of [["original","לפני העלייה הקודמת"],["current","המחיר שכבר אושר"],["proposed","אם הבקשה תאושר"]]){
       const item=document.createElement("div"),title=document.createElement("span"),value=document.createElement("strong");
       title.textContent=label;value.append(bdi(prices[key]===null?"—":fmt(prices[key],2)));item.append(title,value);box.append(item);
     }
     box.hidden=false;el("price-path-note").hidden=false;
-    text("price-path-note",actual.prices?"המחירים ב־"+state.pair+" לפי מחיר המוצר שהזנת.":
-      "המחשה על בסיס מחיר התחלתי של 100. כל העלאה חלה על המחיר שכבר עודכן.");
+    text("price-path-note","המחירים ב־"+state.pair+" לפי מחיר המוצר שהזנת.");
     return path;
   }
   function sources(model,from){
@@ -214,10 +220,33 @@ const Claim=(()=>{
     if(original)sources(weightedModel,from);
     return result;
   }
+  function labor(){
+    const info=Offer.laborSummary(state.country,state.previousDate,day());
+    text("labor-title","כוח אדם · "+Labor.countries[state.country]);
+    const interval=info.latestPeriod?info.intervalReason.replace(info.latestPeriod,Offer.changeDate(info.latestPeriod)):info.intervalReason;
+    text("labor-status",info.status==="unavailable"?info.reason:
+      interval||"המדד מוצג כרקע לפי תקופות הפרסום שלו.");
+    const latest=el("labor-latest"),source=el("labor-source");
+    latest.replaceChildren();source.replaceChildren();
+    if(info.change!==null&&Number.isFinite(info.change)){
+      latest.append("פרסום אחרון: "+Offer.changeDate(info.latestPeriod)+" לעומת "+Offer.changeDate(info.previousPeriod)+" · ",bdi(pct(info.change)),".");
+    }else if(info.latestPeriod){
+      latest.textContent="נתון אחרון: "+Offer.changeDate(info.latestPeriod)+". "+(info.reason||"אין תקופת בסיס מתאימה להשוואה.");
+    }
+    if(info.source){
+      if(info.sourceUrl){
+        const link=document.createElement("a");link.href=info.sourceUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent=info.source;source.append(link);
+      }else source.append(info.source);
+      source.append(" · "+info.metric+". מוצג כרקע ואינו נכלל באומדן חומר הגלם.");
+      if(info.flags.provisional)source.append(" נתון זמני.");
+      if(info.flags.estimated)source.append(" כולל אומדן של המקור.");
+    }
+  }
   function update(){
     const local=Labor.currency(state.country),quote=state.pair;
     text("currency-note","מטבע הספק הוא "+(money[local]||local)+" · "+local+". מחיר החומר נבדק גם במטבע התשלום שבחרת.");
     text("current-unit","מחיר ליחידת מוצר ב־"+quote+".");
+    labor();
     text("market-label","חומר הגלם ב"+(money[quote]||quote));
     const path=pricePath(),model=market(state.previousDate),answer=el("answer");
     answer.dataset.state="waiting";el("market-error").hidden=true;el("sources-detail").hidden=true;el("fx").hidden=true;
@@ -237,30 +266,33 @@ const Claim=(()=>{
     }
     const result=cost(model,path);
     el("open-cost").hidden=!!model.error||!!model.gaps||!!path.error||missingRequest;
-    el("open-cost").textContent=result?"עדכון פרטי העלות":"חישוב ההשפעה על מחיר המוצר";
+    el("open-cost").textContent=result?"עדכון חלק החומר בעלות":"השפעה על מחיר המוצר";
     if(result&&!missingRequest){
       answer.dataset.state=result.status||"waiting";
-      const gap=fmt(Math.abs(result.gap)*100,2);
-      text("outcome",result.status==="equal"?"הבקשה החדשה תואמת את השינוי המחושב ברכיבים שנבדקו.":
-        "הבקשה החדשה "+(result.gap>0?"גבוהה":"נמוכה")+" מהשינוי המחושב ב־"+gap+" נקודות אחוז.");
-      text("result-note","הספק מבקש עוד "+pctT(result.path.requestedChange)+". השינוי המחושב מהמחיר שאתה משלם עכשיו הוא "+pct(result.additionalChange)+". יתר העלויות נחשבו קבועות.");
+      text("market-label","האומדן למחיר המוצר");
+      text("market",pct(result.additionalChange));
+      text("market-period","לפי חלק חומר הגלם שהזנת");
+      text("outcome",result.status==="equal"?"הבקשה תואמת את האומדן לפי חומר הגלם.":
+        "הבקשה "+(result.gap>0?"גבוהה":"נמוכה")+" מהאומדן לפי חומר הגלם.");
+      text("result-note","עלות העבודה ויתר הרכיבים נחשבו קבועים. זהו אומדן חלקי לעלות המוצר.");
     }else if(path.error){
       text("outcome",blank(state.previousPercent)?"הזן את האחוז שכבר אושר ואת הבקשה החדשה.":path.error);
     }else if(missingRequest){
       text("outcome","הזן את אחוז ההעלאה החדשה כדי להשלים את הבדיקה.");
     }else if(missingDate){
-      text("outcome","שתי העלאות יחד מסתכמות ב־"+pctT(path.cumulativeChange)+".");
-      text("result-note","לבדיקת השינוי בשוק יש להזין את תאריך העלייה הקודמת.");
+      text("outcome","הזן את תאריך העלייה הקודמת כדי לבדוק מה השתנה.");
+      text("result-note","סך שתי העליות מוצג למטה בנפרד.");
     }else if(model.error){
-      text("outcome","סך ההעלאות הוא "+pctT(path.cumulativeChange)+". חסרים נתוני שוק מתאימים לבדיקת הבקשה.");
+      text("outcome","חסרים נתונים לתקופת הבדיקה שבחרת.");
       text("result-note","תאריך הבסיס והמדד שבחרת נשמרו. אין מסקנה על הצדקת ההעלאה.");
     }else{
       answer.dataset.state="partial";
-      text("outcome","הספק מבקש עוד "+pctT(path.requestedChange)+". מחיר החומר ב"+(money[quote]||quote)+" "+move(model.changes.material)+" מאז העלייה הקודמת.");
+      text("outcome",Math.abs(model.changes.material)<.00005?"מחיר חומר הגלם כמעט לא השתנה.":
+        "מחיר חומר הגלם "+(model.changes.material>0?"עלה":"ירד")+" מאז העלייה הקודמת.");
       text("result-note",model.gaps?
         "יש פערי נתונים בתוך התקופה. אפשר לראות את השינוי בין הקצוות, אך אין מסקנה לגבי עלות המוצר.":
         !blank(state.weight)?el("cost-message").textContent:
-        "בחר „חישוב ההשפעה על מחיר המוצר” כדי להוסיף את חלקו של החומר בעלות.");
+        "זהו השינוי בחומר הגלם בלבד. לחישוב ההשפעה על המוצר צריך את חלקו בעלות.");
     }
   }
   return {bind,render,select,useQuick,context};

@@ -300,6 +300,11 @@ def check(browser, base, width, height, key, closing_rows, months, closing_month
         assert "2019" in loc("#pr-kpis").inner_text()
         for view, selector in [("compare", "#cmp-table tbody tr"), ("supplier", "#sp-rows select"), ("home", "#home-tiles")]:
             loc(f'#tabs [data-view="{view}"]').click()
+            if view=="compare":
+                sources=loc("#cmp-sources-detail")
+                if sources.get_attribute("open") is None:
+                    sources.locator("summary").click()
+                expect(loc("#cmp-table")).to_be_visible()
             if view=="supplier":
                 page.goto(base+"#supplier-details", wait_until="networkidle")
                 loc("#qc-local").wait_for()

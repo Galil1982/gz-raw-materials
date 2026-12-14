@@ -205,7 +205,7 @@ const Quick=(()=>{
     if(countries.includes(value.country))state.country=value.country;
     if(symbols.includes(value.pair))state.pair=value.pair;
     if(QuickMath.validDay(value.from)&&QuickMath.validDay(value.to)){state.range="CUSTOM";state.from=value.from;state.to=value.to;}
-    Offer.adopt();save();
+    Offer.adopt({labor:value.labor===true});save();
   }
   function bind(){
     restore();

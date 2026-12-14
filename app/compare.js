@@ -11,6 +11,7 @@ const SimpleCompare=(()=>{
     dce_pp:"פוליפרופילן DCE",jtgroup:"מניית Jintian",
     cny_usd:"יואן מול דולר",twd_usd:"דולר טייוואני מול דולר"
   };
+  let combinedUnit="ton",combinedUnitLoaded=false;
   function normalize(ids,data=DATA){
     return [...new Set((Array.isArray(ids)?ids:[]).map(canonical))].filter(id=>
       Object.hasOwn(titles,id)&&(id===CU?data[CLOSE]?.d?.length:data[id]));
@@ -171,6 +172,48 @@ const SimpleCompare=(()=>{
       else add(value,"span",pct(change),"pill "+(change>0?"green":change<0?"red":"gray"));
     });
   }
+  function combined(result){
+    const box=$("#cmp-combined");if(!box)return;
+    box.replaceChildren();box.hidden=false;
+    if(!result?.ok){box.dataset.state="waiting";add(box,"p",result?.message||"בחר חומר גלם ומטבע לחישוב משולב.","combined-note");return;}
+    if(!combinedUnitLoaded){combinedUnit=store.get("cmpCostUnit","ton")==="kg"?"kg":"ton";combinedUnitLoaded=true;}
+    const view=CombinedPrice.asUnit(result,combinedUnit),money={USD:"דולר",CNY:"יואן",TWD:"דולר טייוואני"};
+    const names={lme_cu_close:"הנחושת",lme_cu_cash:"הנחושת",comex_hg_t:"הנחושת",
+      lme_zn_cash:"האבץ",lme_zn_3m:"האבץ",brass_idx:"הפליז המחושב",dce_pp:"הפוליפרופילן"};
+    const currency=money[result.currency]||result.currency,unit=combinedUnit==="kg"?"לק״ג":"לטון",dec=combinedUnit==="kg"?4:2;
+    box.dataset.state=result.change>0?"up":result.change<0?"down":"equal";
+    const header=add(box,"div","","combined-heading");
+    const change=result.change===0?"לא השתנתה":(result.change>0?"עלתה ב־":"ירדה ב־")+pctT(Math.abs(result.change));
+    add(header,"strong","עלות "+names[result.materialId]+" ב"+currency+" "+change);
+    const units=add(header,"div","","combined-units");units.setAttribute("role","group");units.setAttribute("aria-label","יחידת מחיר החומר");
+    for(const [key,label] of [["ton","לטון"],["kg","לק״ג"]]){
+      const button=add(units,"button",label);button.type="button";button.dataset.unit=key;
+      button.setAttribute("aria-pressed",String(combinedUnit===key));
+      button.onclick=()=>{combinedUnit=key;store.set("cmpCostUnit",key);combined(result);box.querySelector('[data-unit="'+key+'"]').focus({preventScroll:true});};
+    }
+    add(box,"p",result.change===0?"ללא הפרש במחיר בין תחילת התקופה לסופה.":
+      (result.delta>0?"התייקרות של ":"הוזלה של ")+fmt(Math.abs(view.delta),dec)+" "+currency+" "+unit+" בתקופה שנבחרה.","combined-note");
+    const values=add(box,"div","","combined-values");
+    for(const [label,point,value] of [["בתחילת התקופה",result.start,view.start],["בסוף התקופה",result.end,view.end]]){
+      const item=add(values,"div","");
+      add(item,"span",label+" · "+(result.monthly?Months.label(point.date):dmy(point.date)));
+      const amount=add(item,"strong","");const number=add(amount,"bdi",fmt(value,dec));number.dir="ltr";
+      amount.append(" "+currency+" "+unit);
+    }
+    const details=add(box,"details","","combined-detail");
+    add(details,"summary","איך חושב המחיר ומתי נבדקו הנתונים?");
+    add(details,"p",result.sameCurrency?"המחיר כבר נקוב ב"+currency+", ולכן אין המרה נוספת.":
+      result.converted?"מחיר החומר מומר דרך השערים בדולר לכל יחידת מטבע. האחוזים אינם מחוברים זה לזה.":"מוצג המחיר במטבע המקור.");
+    if(result.monthly)add(details,"p",result.converted?"כל מחיר יומי הומר בשער מאותו יום, ואז חושב ממוצע החודש. לא חולקו ממוצעים חודשיים זה בזה.":"מוצג ממוצע המחירים היומיים בכל חודש.");
+    else if(result.carried)add(details,"p","במועד ללא תצפית נלקח הנתון האחרון שפורסם עד אותו מועד, עד שבעה ימים אחורה. תאריכי המקור מפורטים כאן.");
+    for(const source of result.sources){
+      const line=add(details,"p",(BYID[source.id]?.name||source.id)+" · "+dmy(source.first)+" עד "+dmy(source.last)+" · ");
+      line.append(source.labels.join(" / "));
+      line.append(Freshness.node(source));
+    }
+    if(result.materialId==="brass_idx")add(details,"p","הפליז הוא אומדן 60% נחושת ו־40% אבץ, ללא פרמיה ועיבוד.");
+    add(details,"p","החישוב מתייחס למחיר חומר הגלם במטבע שנבחר. הוא אינו חישוב מחיר המוצר המוגמר.");
+  }
   function draw(el,rows,keys){
     if(!rows.length){echarts.getInstanceByDom(el)?.clear();el.hidden=true;return;}
     el.hidden=false;
@@ -202,7 +245,7 @@ const SimpleCompare=(()=>{
     controls();
     const note=$("#cmp-note"),el=$("#cmp-chart");
     note.hidden=false;note.setAttribute("role","status");
-    const stop=t=>{note.textContent=t;table([],[],t);draw(el,[],[]);};
+    const stop=t=>{note.textContent=t;combined({ok:false,message:t});table([],[],t);draw(el,[],[]);};
     const [from,to]=cmpMonthly?monthBounds("cmp"):cmpRange==="CUSTOM"?
       [cmpCustom.from,cmpCustom.to]:rangeDates(cmpRange,cmpCustom);
     if(!cmpSel.length)return stop("בחר מדדים להשוואה.");
@@ -210,7 +253,10 @@ const SimpleCompare=(()=>{
       if(!validYM(from)||!validYM(to)||from>=to)return stop("בחר שני חודשים שונים שהסתיימו, מהמוקדם למאוחר.");
     }else if(!validDay(from)||!validDay(to)||from>=to||to>lastDateAll())
       return stop("בחר תאריכים בסדר עולה עד "+dmy(lastDateAll())+".");
-    const {ranked,keys,excluded}=cmpMonthly?monthlyRows(cmpSel,Months.list(from,to)):daily(cmpSel,from,to);
+    const aligned=cmpMonthly?monthlyRows(cmpSel,Months.list(from,to)):daily(cmpSel,from,to);
+    const {ranked,keys,excluded}=aligned;
+    combined(CombinedPrice.calculate({ids:cmpSel,from,to,data:DATA,byId:BYID,metadata:META?.series,
+      monthly:cmpMonthly,aligned,months:monthly}));
     rank(ranked);
     note.textContent=describe(ranked,excluded,keys);
     table([...ranked,...excluded],keys,note.textContent);draw(el,ranked,keys);
