@@ -206,6 +206,7 @@ def exercise(context, base, label):
     # Detailed analysis starts with the same source and dates, without an annual jump.
     c("details-link").click()
     page.wait_for_url(base + "#supplier-details")
+    loc("#qc-basis").wait_for()
     assert loc("#qc-basis").input_value() == "comex_hg_t"
     assert loc("#qc-from").input_value() == previous
     assert loc("#qc-to").input_value() == end
