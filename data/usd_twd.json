@@ -9903,8 +9903,33 @@
    "source": "FRED DEXTAUS"
   },
   {
-   "date": "2026-12-14",
-   "value": 33.029998779296875,
+   "date": "2026-12-07",
+   "value": 32.99,
+   "source": "FRED DEXTAUS"
+  },
+  {
+   "date": "2026-12-08",
+   "value": 32.95,
+   "source": "FRED DEXTAUS"
+  },
+  {
+   "date": "2026-12-09",
+   "value": 33.03,
+   "source": "FRED DEXTAUS"
+  },
+  {
+   "date": "2026-12-10",
+   "value": 33.05,
+   "source": "FRED DEXTAUS"
+  },
+  {
+   "date": "2026-12-11",
+   "value": 33.06,
+   "source": "FRED DEXTAUS"
+  },
+  {
+   "date": "2026-12-15",
+   "value": 33.1150016784668,
    "source": "Yahoo TWD=X"
   }
  ]

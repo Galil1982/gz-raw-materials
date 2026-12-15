@@ -9903,8 +9903,33 @@
    "source": "FRED DEXCHUS"
   },
   {
-   "date": "2026-12-14",
-   "value": 6.694499969482422,
+   "date": "2026-12-07",
+   "value": 6.6661,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-12-08",
+   "value": 6.6743,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-12-09",
+   "value": 6.6739,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-12-10",
+   "value": 6.6781,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-12-11",
+   "value": 6.6808,
+   "source": "FRED DEXCHUS"
+  },
+  {
+   "date": "2026-12-15",
+   "value": 6.700500011444092,
    "source": "Yahoo CNY=X"
   }
  ]
