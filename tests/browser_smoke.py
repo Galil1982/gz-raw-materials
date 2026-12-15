@@ -17,6 +17,8 @@ ROOT = Path(os.environ.get("GZ_TEST_ROOT", Path(__file__).resolve().parents[1]))
 PRIVATE = "lme_cu_close lme_cu_3m lme_cu_cash lme_zn_cash lme_zn_3m brass_idx".split()
 VISIBLE_PRIVATE = [name for name in PRIVATE if name != "lme_cu_3m"]
 PUBLIC = "cny_usd twd_usd dce_pp jtgroup comex_hg".split()
+PUBLIC_MATERIALS = {"comex_hg", "comex_hg_t", "dce_pp"}
+MCU_ALIASES = ("MCU", "MCU3", "COOPER", "COOPER MCU", "Copper MCU3", "LME Copper 3 Month")
 
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -65,6 +67,22 @@ def price_text(value):
 
 def percent_text(ratio):
     return ("+" if ratio > 0 else "") + price_text(ratio * 100) + "%"
+
+
+def picker_results(page, container, expected_ids):
+    results = page.locator("#" + container + "-search-results")
+    rows = results.locator("[data-instrument]")
+    expect(results).to_be_visible()
+    expect(rows, "picker count includes locked or unrelated quotes").to_have_count(len(expected_ids))
+    actual = rows.evaluate_all("rows => rows.map(row => row.dataset.instrument)")
+    assert set(actual) == set(expected_ids), (container, actual, sorted(expected_ids))
+    expect(results.locator("[data-instrument]:disabled")).to_have_count(0)
+    status = page.locator("#" + container + "-search-status")
+    expect(status).to_be_visible()
+    if not expected_ids:
+        expect(status).to_contain_text("לא נמצא")
+    else:
+        expect(status).to_have_text("נמצא מדד אחד." if len(expected_ids) == 1 else f"{len(expected_ids)} מדדים נמצאו.")
 
 
 def check_supplier_months(page, months, closing_months):
@@ -145,8 +163,31 @@ def check(browser, base, width, height, key, closing_rows, months, closing_month
             assert "יומי" not in tile(fx).inner_text() or "היסטוריה" not in tile(fx).inner_text()
         assert page.evaluate("location.hash.indexOf('view=') < 0")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        home_search = loc("#home-instruments-search")
+        home_search.fill("")
+        picker_results(page, "home-instruments", set(PUBLIC) | {"comex_hg_t"} | (set(VISIBLE_PRIVATE) if unlocked else set()))
         if not unlocked:
             assert all(not tile(name).count() for name in PRIVATE)
+            selected = loc("#home-instruments .instrument-selected")
+            expect(selected).to_be_visible()
+            initial_selection = selected.text_content()
+            initial_home = page.evaluate("localStorage.getItem('gz_homeInstrument')")
+            home_search.press("Enter")
+            expect(selected).to_have_text(initial_selection)
+            assert page.evaluate("localStorage.getItem('gz_homeInstrument')") == initial_home
+            for query in MCU_ALIASES:
+                home_search.fill(query)
+                picker_results(page, "home-instruments", set())
+                home_search.press("Enter")
+                expect(selected).to_have_text(initial_selection)
+                assert page.evaluate("localStorage.getItem('gz_homeInstrument')") == initial_home
+            loc('#tabs [data-view="supplier"]').click()
+            loc("#claim-instrument-search").fill("")
+            picker_results(page, "claim-instrument", PUBLIC_MATERIALS)
+            for query in (*MCU_ALIASES, "601609", "CNY", "TWD"):
+                loc("#claim-instrument-search").fill(query)
+                picker_results(page, "claim-instrument", set())
+            assert not issues
             page.close()
             continue
         close = tile("lme_cu_close")
@@ -160,20 +201,29 @@ def check(browser, base, width, height, key, closing_rows, months, closing_month
 
         # The simple search exposes one latest MCU choice with the real source quote.
         # Prices come from this run's existing disposable fixture.
-        home_search = loc("#home-instruments-search")
-        home_search.fill("MCU")
-        found_close = loc('#home-instruments [data-instrument="lme_cu_close"]')
-        assert found_close.is_visible() and found_close.is_enabled()
-        assert loc("#home-instruments-search-results [data-instrument]").count() == 1
-        assert not loc('#home-instruments [data-instrument="lme_cu_3m"]').count()
-        assert "מחיר אחרון" in found_close.inner_text()
-        assert found_close.locator(".instrument-value strong").inner_text() == expected + " $ לטון"
-        assert day in found_close.locator(".instrument-value small").inner_text()
+        for query in MCU_ALIASES:
+            home_search.fill(query)
+            picker_results(page, "home-instruments", {"lme_cu_close"})
+            found_close = loc('#home-instruments [data-instrument="lme_cu_close"]')
+            expect(found_close).to_be_enabled()
+            assert not loc('#home-instruments [data-instrument="lme_cu_3m"]').count()
+            assert "נחושת · Copper (MCU)" in found_close.inner_text()
+            assert "מחיר אחרון" in found_close.inner_text()
+            assert "סגירה" not in found_close.inner_text() and "ייחוס" not in found_close.inner_text()
+            assert found_close.locator(".instrument-value strong").inner_text() == expected + " $ לטון"
+            assert day in found_close.locator(".instrument-value small").inner_text()
         home_search.press("Escape")
 
         # The first calendar day is outside the genuine history; do not move it.
         loc('#tabs [data-view="supplier"]').click()
+        loc("#claim-instrument-search").fill("")
+        picker_results(page, "claim-instrument", PUBLIC_MATERIALS | set(VISIBLE_PRIVATE))
+        for query in ("601609", "CNY", "TWD"):
+            loc("#claim-instrument-search").fill(query)
+            picker_results(page, "claim-instrument", set())
         loc("#claim-instrument-search").fill("MCU")
+        picker_results(page, "claim-instrument", {"lme_cu_close"})
+        expect(loc('#claim-instrument [data-instrument="lme_cu_close"]')).to_be_enabled()
         loc('#claim-instrument [data-instrument="lme_cu_close"]').click()
         loc("#claim-country").select_option("cn")
         loc("#claim-currency").select_option("USD")

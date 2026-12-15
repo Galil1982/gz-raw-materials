@@ -18,18 +18,18 @@ from playwright.sync_api import expect, sync_playwright
 from browser_labor import normalized, site
 
 
-def number(field, expected, label, percent=True):
+def number(field, expected, label, percent=True, places=2):
     field.wait_for()
     text = normalized(field).replace(",", "")
     values = re.findall(r"[+-]?\d+(?:\.\d+)?", text)
-    rounded = (expected * (D(100) if percent else D(1))).quantize(D(".01"), rounding=ROUND_HALF_UP)
+    rounded = (expected * (D(100) if percent else D(1))).quantize(D(1).scaleb(-places), rounding=ROUND_HALF_UP)
     assert values and D(values[0]) == rounded, (label, str(rounded), text)
 
 
 def exercise(context, base, label):
     issues, replies = [], {}
     locked = False
-    wanted = {urlsplit(base).path + f"data/{key}.json": key for key in ("latest", "comex_hg_t", "jtgroup", "labor")}
+    wanted = {urlsplit(base).path + f"data/{key}.json": key for key in ("latest", "comex_hg_t", "jtgroup", "cny_usd", "twd_usd", "labor")}
 
     def restrict(route):
         request = route.request
@@ -152,9 +152,52 @@ def exercise(context, base, label):
         row.click()
         assert not c("instrument-search-results").is_visible()
 
-    # The public home search exposes the full stock name and its actual share quote.
+    def picker_results(container, expected_ids):
+        picker = loc("#" + container)
+        results = loc("#" + container + "-search-results")
+        rows = results.locator("[data-instrument]")
+        expect(results, label + ": picker search did not open").to_be_visible()
+        expect(rows, label + ": picker count includes unavailable or unrelated quotes").to_have_count(len(expected_ids))
+        actual = rows.evaluate_all("rows => rows.map(row => row.dataset.instrument)")
+        assert set(actual) == set(expected_ids), (label, container, "unexpected available quotes", actual, sorted(expected_ids))
+        expect(results.locator("[data-instrument]:disabled"), label + ": a disabled result was still displayed").to_have_count(0)
+        status = picker.locator("#" + container + "-search-status")
+        expect(status).to_be_visible()
+        if not expected_ids:
+            expect(status).to_contain_text("לא נמצא")
+        else:
+            expect(status).to_have_text("נמצא מדד אחד." if len(expected_ids) == 1 else f"{len(expected_ids)} מדדים נמצאו.")
+        return rows
+
+    public_quotes = {"comex_hg", "comex_hg_t", "dce_pp", "cny_usd", "twd_usd", "jtgroup"}
+    public_materials = {"comex_hg", "comex_hg_t", "dce_pp"}
+    mcu_aliases = ("MCU", "MCU3", "COOPER", "COOPER MCU", "Copper MCU3", "LME Copper 3 Month")
     home_search = loc("#home-instruments-search")
+    selected_home = loc("#home-instruments .instrument-selected")
+    expect(selected_home).to_be_visible()
+    initial_selection = selected_home.text_content()
+    initial_home = page.evaluate("localStorage.getItem('gz_homeInstrument')")
+    home_search.fill("")
+    picker_results("home-instruments", public_quotes)
+    home_search.press("Enter")
+    expect(selected_home, label + ": an empty search silently changed the selected quote").to_have_text(initial_selection)
+    assert page.evaluate("localStorage.getItem('gz_homeInstrument')") == initial_home
+
+    # Home retains working FX quotes with their own unit, date and checked time.
+    for instrument, query in (("cny_usd", "CNY"), ("twd_usd", "TWD")):
+        home_search.fill(query)
+        picker_results("home-instruments", {instrument})
+        row = loc(f'#home-instruments [data-instrument="{instrument}"]')
+        expect(row).to_be_enabled()
+        quote = payload(instrument)["rows"][-1]
+        number(row.locator(".instrument-value strong"), quote["value"], "public FX quote", percent=False, places=8)
+        expect(row).to_contain_text(query + "/USD")
+        expect(row).to_contain_text(date.fromisoformat(quote["date"]).strftime("%d.%m.%Y"))
+        expect(row.locator(".quote-checked")).to_have_text(checked(instrument))
+
+    # The public home search exposes the full stock name and its actual share quote.
     home_search.fill("601609")
+    picker_results("home-instruments", {"jtgroup"})
     home_stock = loc('#home-instruments [data-instrument="jtgroup"]')
     assert home_stock.is_visible() and home_stock.is_enabled()
     quote = payload("jtgroup")["rows"][-1]
@@ -168,7 +211,6 @@ def exercise(context, base, label):
     layout()
     home_stock.click()
     graph_ready("jtgroup", "601609.SS")
-    selected_home = loc("#home-instruments .instrument-selected")
     expect(selected_home, label + ": stock selection changed while opening its graph").to_contain_text("601609.SS", timeout=15000)
     number(selected_home.locator(".instrument-price"), quote["value"], "selected stock quote survives graph route", percent=False)
     expect(loc("#home-supplier-options"), label + ": stock showed unrelated supplier controls").to_be_hidden(timeout=15000)
@@ -186,19 +228,20 @@ def exercise(context, base, label):
     expect(loc("#home-supplier-options")).to_be_hidden()
     expect(loc('#home-tiles [data-id="jtgroup"] .quote-checked'), label + ": stock tile checked timestamp").to_have_text(checked("jtgroup"), timeout=15000)
 
-    # MCU has one latest-price choice. A locked source never switches to another one.
+    # An unopened MCU source is absent under every alias, with no substitute.
     page.goto(base + "#home", wait_until="networkidle")
-    for query in ("MCU", "COOPER MCU", "Copper MCU3"):
+    saved_home = page.evaluate("localStorage.getItem('gz_homeInstrument')")
+    for query in mcu_aliases:
         home_search.fill(query)
-        assert loc("#home-instruments-search-results [data-instrument]").count() == 1
-        close = loc('#home-instruments [data-instrument="lme_cu_close"]')
-        assert close.is_visible()
-        assert "נחושת · Copper (MCU)" in close.inner_text()
-        assert "מחיר אחרון" in close.inner_text()
-        assert "סגירה" not in close.inner_text() and "ייחוס" not in close.inner_text()
-        mcu_available = close.is_enabled()
-        if not mcu_available:
-            assert "המחיר אינו פתוח בדפדפן הזה" in close.inner_text()
+        picker_results("home-instruments", set())
+        home_search.press("Enter")
+        expect(selected_home).to_contain_text("601609.SS")
+        assert page.evaluate("localStorage.getItem('gz_homeInstrument')") == saved_home
+    for query, expected_ids in (("Copper", {"comex_hg", "comex_hg_t", "jtgroup"}), ("נחושת", {"comex_hg", "comex_hg_t"})):
+        home_search.fill(query)
+        picker_results("home-instruments", expected_ids)
+        expect(loc('#home-instruments [data-instrument="lme_cu_close"]')).to_have_count(0)
+        expect(loc('#home-instruments [data-instrument="lme_cu_3m"]')).to_have_count(0)
     layout()
     # A material quote has an explicit action to its graph as well as the supplier path.
     home_search.fill("COMEX")
@@ -227,11 +270,12 @@ def exercise(context, base, label):
     assert c("answer").evaluate("el => el === document.activeElement"), "result action did not focus the answer"
     assert "הזן" in normalized(c("outcome")), "an empty form produced a completed result"
 
-    # A stock stays searchable, with its own share price and a cost-model boundary.
-    c("instrument-search").fill("601609")
-    stock = loc('#claim-instrument [data-instrument="jtgroup"]')
-    assert stock.is_visible() and not stock.is_enabled()
-    assert "למניה" in stock.inner_text()
+    # Supplier search contains available materials only, never FX, stocks or locks.
+    c("instrument-search").fill("")
+    picker_results("claim-instrument", public_materials)
+    for query in (*mcu_aliases, "601609", "Jintian", "CNY", "RMB", "TWD", "NTD"):
+        c("instrument-search").fill(query)
+        picker_results("claim-instrument", set())
     choose("comex_hg_t", "COMEX")
     c("country").select_option("cn")
     c("currency").select_option("USD")
@@ -486,13 +530,31 @@ def exercise(context, base, label):
     assert c("requested-percent").input_value() == "5"
     assert not c("weight").input_value()
     assert page.evaluate("JSON.parse(localStorage.getItem('gz_claim')).id") == "lme_cu_close"
-    assert "נחושת · Copper (MCU)" in loc("#claim-instrument .instrument-selected").inner_text()
+    selected_claim = loc("#claim-instrument .instrument-selected")
+    expect(selected_claim, label + ": a saved unavailable source is still presented as a selectable quote").to_be_hidden()
+    expect(selected_claim.locator(".instrument-price")).to_have_count(0)
+    expect(c("instrument-search-hint")).to_be_visible()
+    expect(c("instrument-search-hint")).to_have_text("בחר חומר גלם זמין מתוך החיפוש.")
     number(c("requested"), D(".05"), "source migration preserves the new request")
     price_step()
-    if not mcu_available:
-        expect(c("market-error")).to_be_visible()
+    expect(c("market-error")).to_be_visible()
+    expect(c("market")).to_have_text("—")
+    expect(c("answer")).to_have_attribute("data-state", "waiting")
+    saved_unavailable = page.evaluate("localStorage.getItem('gz_claim')")
+    for query in ("", *mcu_aliases):
+        c("instrument-search").fill(query)
+        picker_results("claim-instrument", public_materials if not query else set())
+        expect(c("instrument-search-results").locator('[aria-pressed="true"]')).to_have_count(0)
+        c("instrument-search").press("Enter")
+        expect(selected_claim).to_be_hidden()
+        expect(c("previous-date")).to_have_value(previous)
+        expect(c("previous-percent")).to_have_value("17")
+        expect(c("requested-percent")).to_have_value("5")
         expect(c("market")).to_have_text("—")
         expect(c("answer")).to_have_attribute("data-state", "waiting")
+        assert page.evaluate("localStorage.getItem('gz_claim')") == saved_unavailable, "searching replaced a saved unavailable source or changed the supplier history"
+    c("instrument-search").press("Escape")
+    price_step()
     layout()
 
     # An explicit material change in detailed analysis must not leave the old
