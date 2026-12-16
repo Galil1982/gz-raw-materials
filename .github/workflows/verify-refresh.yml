@@ -1,0 +1,31 @@
+name: Verify on-demand refresh without provider writes
+on:
+  push:
+    branches: [verify-refresh-20261216]
+permissions:
+  contents: read
+concurrency:
+  group: refresh-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install disposable test dependencies
+        run: python -m pip install -q -r requirements.txt playwright
+      - name: Check calculations, timestamps and refresh messages
+        run: |
+          python -m unittest discover -s tests -q
+          node --test tests/*.test.cjs
+          node --check app/refresh.js
+          node --check sw.js
+      - name: Verify the refresh popup and offline snapshot using fixtures only
+        run: python tests/browser_refresh.py
