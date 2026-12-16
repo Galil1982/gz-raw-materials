@@ -1,12 +1,12 @@
 {
  "version": 1,
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "series": {
   "cn": {
    "label": "NBS",
    "unit": "CNY/year",
    "kind": "manufacturing",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -50,7 +50,7 @@
    "label": "NBS",
    "unit": "CNY/year",
    "kind": "all_private",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -94,7 +94,7 @@
    "label": "NBS",
    "unit": "CNY/year",
    "kind": "all_private",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -138,7 +138,7 @@
    "label": "NBS",
    "unit": "CNY/year",
    "kind": "all_private",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -182,7 +182,7 @@
    "label": "NBS",
    "unit": "CNY/year",
    "kind": "all_private",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -226,7 +226,7 @@
    "label": "Zhejiang Statistics",
    "unit": "CNY/year",
    "kind": "manufacturing",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -250,7 +250,7 @@
    "label": "NDC",
    "unit": "index 2021=100",
    "kind": "unit_cost",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -724,7 +724,7 @@
    "label": "CBS",
    "unit": "ILS/month",
    "kind": "monthly_wage",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -1198,7 +1198,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -1358,7 +1358,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -1498,7 +1498,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -1667,7 +1667,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -1826,7 +1826,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -1991,7 +1991,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -2156,7 +2156,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -2315,7 +2315,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -2474,7 +2474,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -2663,7 +2663,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -2826,7 +2826,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -2986,7 +2986,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -3153,7 +3153,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -3313,7 +3313,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -3472,7 +3472,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -3661,7 +3661,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -3820,7 +3820,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -3979,7 +3979,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -4168,7 +4168,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -4327,7 +4327,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -4486,7 +4486,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -4651,7 +4651,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -4816,7 +4816,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -4981,7 +4981,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -5170,7 +5170,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -5359,7 +5359,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -5522,7 +5522,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -5681,7 +5681,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
@@ -5840,7 +5840,7 @@
    "label": "Eurostat",
    "unit": "index 2020=100",
    "kind": "hourly",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "status": "ok",
    "rows": [
     {
