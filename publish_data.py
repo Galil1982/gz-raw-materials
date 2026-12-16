@@ -5,6 +5,7 @@ import hashlib
 import json
 import base64
 import os
+import re
 import shutil
 import tempfile
 import subprocess
@@ -75,6 +76,11 @@ def close_files(folder, values, collected_at=None):
 def prepare(raw, target, recipient, close_meta):
     target.mkdir(parents=True, exist_ok=True)
     meta = json.loads((raw / "latest.json").read_text())
+    # Identify this publication run; this is not an observation or source-check time.
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    meta.pop("collection_run_id", None)
+    if re.fullmatch(r"[1-9][0-9]*", run_id):
+        meta["collection_run_id"] = run_id
     if close_meta:
         meta["series"][closing.CLOSE] = close_meta
     for sid, entry in meta["series"].items():

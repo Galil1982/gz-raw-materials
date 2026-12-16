@@ -1,4 +1,5 @@
 name: Verify market data and publish
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_request_id != '' && format('Manual market refresh {0}', inputs.refresh_request_id) || github.workflow }}
 on:
   push:
     branches: [verify-lme-close-20261213]
@@ -7,6 +8,12 @@ on:
     - cron: '0 8,14 * * *'
       timezone: 'Asia/Jerusalem'
   workflow_dispatch:
+    inputs:
+      refresh_request_id:
+        description: 'Refresh request ID (optional)'
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: write
   pages: write

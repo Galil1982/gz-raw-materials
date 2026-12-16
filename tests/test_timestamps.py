@@ -105,6 +105,54 @@ class Tests(unittest.TestCase):
             self.assertIn("sealed", box)
             self.assertNotIn("rows", box)
 
+    def publish_run_fixture(self, run_id):
+        with (tempfile.TemporaryDirectory() as temp,
+              patch.dict(publish.os.environ, {}, clear=True),
+              patch.object(f, "utc_stamp", side_effect=AssertionError("Publisher must not check the clock"))):
+            if run_id is not None:
+                publish.os.environ["GITHUB_RUN_ID"] = run_id
+            root = Path(temp)
+            raw, target = root / "raw", root / "published"
+            values = {FIRST: 100.0, LAST: 101.0}
+            labels = dict.fromkeys(values, "Synthetic source")
+            series = {sid: (values, labels, "") for sid in ("jtgroup", "lme_cu_cash")}
+            results = {sid: {"status": "OK", "unit": "USD/t", "first": str(FIRST),
+                             "last": str(LAST), "last_value": 101.0}
+                       for sid in series}
+            results["jtgroup"]["collected_at"] = STAMP
+            bundle_time = "2026-12-14 12:30 UTC"
+            f.export(raw, series, results, bundle_time)
+            previous = json.loads((raw / "latest.json").read_text())
+            previous["collection_run_id"] = "41"
+            f.write_json(raw / "latest.json", previous)
+            key = ec.generate_private_key(ec.SECP256R1())
+            publish.prepare(raw, target, publish.public(key), None)
+            meta = json.loads((target / "latest.json").read_text())
+            self.assertEqual(meta["updated_at"], bundle_time)
+            self.assertEqual(meta["series"]["jtgroup"]["collected_at"], STAMP)
+            self.assertNotIn("collected_at", meta["series"]["lme_cu_cash"])
+            for entry in meta["series"].values():
+                self.assertEqual((entry["first"], entry["last"]), (str(FIRST), str(LAST)))
+            rows = json.loads((target / "jtgroup.json").read_text())["rows"]
+            self.assertEqual(rows, [{"date": str(day), "value": value, "source": labels[day]}
+                                    for day, value in values.items()])
+            return meta
+
+    def test_publisher_omits_run_id_when_environment_is_absent(self):
+        self.assertNotIn("collection_run_id", self.publish_run_fixture(None))
+
+    def test_publisher_rejects_invalid_run_ids_without_reusing_prior_id(self):
+        for invalid in ("", "0", "-1", "+12", "01", "12.5", "1e4", " 123", "123 ",
+                        "123\n", "１２３", "run-123", "$(command)"):
+            with self.subTest(run_id=invalid):
+                self.assertNotIn("collection_run_id", self.publish_run_fixture(invalid))
+
+    def test_publisher_preserves_exact_valid_run_id_as_string(self):
+        run_id = "12345678901234567890"
+        meta = self.publish_run_fixture(run_id)
+        self.assertIsInstance(meta["collection_run_id"], str)
+        self.assertEqual(meta["collection_run_id"], run_id)
+
 
 if __name__ == "__main__":
     unittest.main()
