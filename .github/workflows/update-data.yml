@@ -4,7 +4,8 @@ on:
     branches: [verify-lme-close-20261213]
     paths: ['*.py', 'view-public.txt', 'config.json', 'tests/**', 'requirements.txt', 'app/**', 'index.html', 'sw.js', '.github/workflows/update-data.yml']
   schedule:
-    - cron: '17 5,19 * * *'
+    - cron: '0 8,14 * * *'
+      timezone: 'Asia/Jerusalem'
   workflow_dispatch:
 permissions:
   contents: write
