@@ -1328,7 +1328,7 @@
     },
     {
      "period": "2025-Q2",
-     "value": 143.6,
+     "value": 143.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=AT"
     },
     {
@@ -1348,7 +1348,12 @@
     },
     {
      "period": "2026-Q2",
-     "value": 146.0,
+     "value": 146.3,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=AT"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 118.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=AT",
      "status": "p"
     }
@@ -1660,6 +1665,12 @@
      "value": 210.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=BG",
      "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 215.9,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=BG",
+     "status": "p"
     }
    ]
   },
@@ -1677,17 +1688,17 @@
     },
     {
      "period": "2019-Q2",
-     "value": 101.3,
+     "value": 101.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2019-Q3",
-     "value": 101.7,
+     "value": 101.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2019-Q4",
-     "value": 99.6,
+     "value": 99.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
@@ -1697,7 +1708,7 @@
     },
     {
      "period": "2020-Q2",
-     "value": 101.0,
+     "value": 100.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
@@ -1707,32 +1718,32 @@
     },
     {
      "period": "2020-Q4",
-     "value": 100.3,
+     "value": 100.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2021-Q1",
-     "value": 98.0,
+     "value": 98.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2021-Q2",
-     "value": 103.4,
+     "value": 103.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2021-Q3",
-     "value": 106.6,
+     "value": 106.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2021-Q4",
-     "value": 106.1,
+     "value": 105.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2022-Q1",
-     "value": 106.8,
+     "value": 106.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
@@ -1747,27 +1758,27 @@
     },
     {
      "period": "2022-Q4",
-     "value": 112.4,
+     "value": 112.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2023-Q1",
-     "value": 117.5,
+     "value": 117.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2023-Q2",
-     "value": 127.9,
+     "value": 128.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2023-Q3",
-     "value": 133.9,
+     "value": 134.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2023-Q4",
-     "value": 130.0,
+     "value": 130.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
@@ -1782,7 +1793,7 @@
     },
     {
      "period": "2024-Q3",
-     "value": 150.4,
+     "value": 150.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
@@ -1792,32 +1803,37 @@
     },
     {
      "period": "2025-Q1",
-     "value": 153.3,
+     "value": 153.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2025-Q2",
-     "value": 160.6,
+     "value": 160.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2025-Q3",
-     "value": 166.6,
+     "value": 166.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2025-Q4",
-     "value": 164.1,
+     "value": 164.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2026-Q1",
-     "value": 169.5,
+     "value": 169.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     },
     {
      "period": "2026-Q2",
      "value": 176.7,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 183.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HR"
     }
    ]
@@ -1952,36 +1968,38 @@
     {
      "period": "2025-Q1",
      "value": 110.6,
-     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CY",
-     "status": "p"
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CY"
     },
     {
      "period": "2025-Q2",
-     "value": 117.1,
-     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CY",
-     "status": "p"
+     "value": 117.0,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CY"
     },
     {
      "period": "2025-Q3",
+     "value": 116.3,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CY"
+    },
+    {
+     "period": "2025-Q4",
+     "value": 133.9,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CY"
+    },
+    {
+     "period": "2026-Q1",
      "value": 116.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CY",
      "status": "p"
     },
     {
-     "period": "2025-Q4",
-     "value": 133.9,
-     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CY",
-     "status": "p"
-    },
-    {
-     "period": "2026-Q1",
-     "value": 116.0,
-     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CY",
-     "status": "p"
-    },
-    {
      "period": "2026-Q2",
-     "value": 123.6,
+     "value": 123.0,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CY",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 120.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CY",
      "status": "p"
     }
@@ -2096,7 +2114,7 @@
     },
     {
      "period": "2024-Q1",
-     "value": 111.6,
+     "value": 111.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CZ"
     },
     {
@@ -2116,37 +2134,43 @@
     },
     {
      "period": "2025-Q1",
-     "value": 119.5,
+     "value": 119.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CZ",
      "status": "p"
     },
     {
      "period": "2025-Q2",
-     "value": 129.2,
+     "value": 129.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CZ",
      "status": "p"
     },
     {
      "period": "2025-Q3",
-     "value": 131.9,
+     "value": 132.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CZ",
      "status": "p"
     },
     {
      "period": "2025-Q4",
-     "value": 139.4,
+     "value": 139.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CZ",
      "status": "p"
     },
     {
      "period": "2026-Q1",
-     "value": 125.4,
+     "value": 125.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CZ",
      "status": "p"
     },
     {
      "period": "2026-Q2",
      "value": 134.6,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CZ",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 138.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=CZ",
      "status": "p"
     }
@@ -2308,6 +2332,11 @@
      "period": "2026-Q2",
      "value": 127.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=DK"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 120.2,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=DK"
     }
    ]
   },
@@ -2467,6 +2496,11 @@
      "period": "2026-Q2",
      "value": 157.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EE"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 165.6,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EE"
     }
    ]
   },
@@ -2479,91 +2513,91 @@
    "rows": [
     {
      "period": "2019-Q1",
-     "value": 98.3,
+     "value": 97.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2019-Q2",
-     "value": 110.0,
+     "value": 109.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2019-Q3",
-     "value": 102.7,
+     "value": 102.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2019-Q4",
-     "value": 90.6,
+     "value": 89.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2020-Q1",
-     "value": 101.3,
+     "value": 99.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2020-Q2",
-     "value": 107.6,
+     "value": 107.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2020-Q3",
-     "value": 102.8,
+     "value": 103.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2020-Q4",
-     "value": 88.3,
+     "value": 89.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2021-Q1",
-     "value": 105.0,
+     "value": 103.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2021-Q2",
-     "value": 111.2,
+     "value": 111.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2021-Q3",
-     "value": 107.6,
+     "value": 107.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2021-Q4",
-     "value": 92.3,
+     "value": 93.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2022-Q1",
-     "value": 108.6,
+     "value": 108.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2022-Q2",
-     "value": 116.1,
+     "value": 117.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2022-Q3",
-     "value": 108.9,
+     "value": 109.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
@@ -2575,67 +2609,67 @@
     },
     {
      "period": "2023-Q1",
-     "value": 109.6,
+     "value": 110.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2023-Q2",
-     "value": 121.2,
+     "value": 120.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2023-Q3",
-     "value": 112.8,
+     "value": 111.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2023-Q4",
-     "value": 100.9,
+     "value": 99.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2024-Q1",
-     "value": 109.3,
+     "value": 110.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2024-Q2",
-     "value": 123.6,
+     "value": 122.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2024-Q3",
-     "value": 114.4,
+     "value": 114.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2024-Q4",
-     "value": 103.1,
+     "value": 101.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2025-Q1",
-     "value": 118.1,
+     "value": 116.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2025-Q2",
-     "value": 127.3,
+     "value": 127.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2025-Q3",
-     "value": 117.4,
+     "value": 117.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
@@ -2647,13 +2681,19 @@
     },
     {
      "period": "2026-Q1",
-     "value": 122.1,
+     "value": 120.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     },
     {
      "period": "2026-Q2",
-     "value": 131.6,
+     "value": 130.8,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 123.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FI",
      "status": "p"
     }
@@ -2668,27 +2708,27 @@
    "rows": [
     {
      "period": "2019-Q1",
-     "value": 96.5,
+     "value": 96.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2019-Q2",
-     "value": 99.9,
+     "value": 99.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2019-Q3",
-     "value": 92.6,
+     "value": 92.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2019-Q4",
-     "value": 103.4,
+     "value": 103.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2020-Q1",
-     "value": 98.0,
+     "value": 97.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
@@ -2698,7 +2738,7 @@
     },
     {
      "period": "2020-Q3",
-     "value": 93.2,
+     "value": 93.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
@@ -2713,94 +2753,93 @@
     },
     {
      "period": "2021-Q2",
-     "value": 101.3,
+     "value": 101.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2021-Q3",
-     "value": 94.3,
+     "value": 94.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2021-Q4",
-     "value": 105.6,
+     "value": 105.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2022-Q1",
-     "value": 101.0,
+     "value": 100.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2022-Q2",
-     "value": 103.9,
+     "value": 103.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2022-Q3",
-     "value": 96.9,
+     "value": 96.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2022-Q4",
-     "value": 109.7,
+     "value": 109.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2023-Q1",
-     "value": 104.2,
+     "value": 104.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2023-Q2",
-     "value": 108.8,
+     "value": 108.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2023-Q3",
-     "value": 100.8,
+     "value": 100.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2023-Q4",
-     "value": 114.0,
+     "value": 113.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2024-Q1",
-     "value": 108.8,
+     "value": 108.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2024-Q2",
-     "value": 113.6,
+     "value": 113.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2024-Q3",
-     "value": 104.6,
+     "value": 104.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2024-Q4",
-     "value": 117.6,
+     "value": 117.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2025-Q1",
-     "value": 112.6,
+     "value": 112.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2025-Q2",
-     "value": 116.4,
+     "value": 116.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2025-Q3",
      "value": 107.9,
-     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR",
-     "status": "p"
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR"
     },
     {
      "period": "2025-Q4",
@@ -2810,13 +2849,19 @@
     },
     {
      "period": "2026-Q1",
-     "value": 115.2,
+     "value": 115.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR",
      "status": "p"
     },
     {
      "period": "2026-Q2",
-     "value": 119.1,
+     "value": 119.3,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 110.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=FR",
      "status": "p"
     }
@@ -2977,7 +3022,12 @@
     },
     {
      "period": "2026-Q2",
-     "value": 132.5,
+     "value": 132.7,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=DE"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 112.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=DE"
     }
    ]
@@ -3146,6 +3196,12 @@
      "value": 179.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HU",
      "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 178.1,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=HU",
+     "status": "p"
     }
    ]
   },
@@ -3304,6 +3360,11 @@
     {
      "period": "2026-Q2",
      "value": 137.6,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=IE"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 132.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=IE",
      "status": "p"
     }
@@ -3448,7 +3509,7 @@
     },
     {
      "period": "2025-Q3",
-     "value": 113.2,
+     "value": 113.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=IT"
     },
     {
@@ -3463,7 +3524,12 @@
     },
     {
      "period": "2026-Q2",
-     "value": 109.7,
+     "value": 109.6,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=IT"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 117.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=IT"
     }
    ]
@@ -3507,7 +3573,7 @@
     },
     {
      "period": "2020-Q2",
-     "value": 99.9,
+     "value": 99.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=LV",
      "status": "p"
     },
@@ -3652,6 +3718,12 @@
     {
      "period": "2026-Q2",
      "value": 157.1,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=LV",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 155.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=LV",
      "status": "p"
     }
@@ -3813,6 +3885,11 @@
      "period": "2026-Q2",
      "value": 178.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=LT"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 186.6,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=LT"
     }
    ]
   },
@@ -3955,7 +4032,7 @@
     },
     {
      "period": "2025-Q3",
-     "value": 110.9,
+     "value": 110.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=LU"
     },
     {
@@ -3970,7 +4047,12 @@
     },
     {
      "period": "2026-Q2",
-     "value": 123.9,
+     "value": 124.0,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=LU"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 113.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=LU"
     }
    ]
@@ -3984,181 +4066,187 @@
    "rows": [
     {
      "period": "2019-Q1",
-     "value": 103.6,
+     "value": 99.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2019-Q2",
-     "value": 101.4,
+     "value": 96.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2019-Q3",
-     "value": 109.5,
+     "value": 105.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2019-Q4",
-     "value": 110.2,
+     "value": 103.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2020-Q1",
-     "value": 104.7,
+     "value": 101.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2020-Q2",
-     "value": 97.4,
+     "value": 98.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2020-Q3",
-     "value": 97.4,
+     "value": 98.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2020-Q4",
-     "value": 100.6,
+     "value": 102.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2021-Q1",
-     "value": 98.7,
+     "value": 98.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2021-Q2",
-     "value": 99.2,
+     "value": 99.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2021-Q3",
-     "value": 100.3,
+     "value": 98.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2021-Q4",
-     "value": 107.6,
+     "value": 100.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2022-Q1",
-     "value": 108.4,
+     "value": 103.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2022-Q2",
-     "value": 114.6,
+     "value": 100.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2022-Q3",
-     "value": 120.2,
+     "value": 85.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2022-Q4",
-     "value": 123.4,
+     "value": 89.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2023-Q1",
-     "value": 125.7,
+     "value": 101.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2023-Q2",
-     "value": 128.1,
+     "value": 103.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2023-Q3",
-     "value": 125.1,
+     "value": 101.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2023-Q4",
-     "value": 129.3,
+     "value": 108.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2024-Q1",
-     "value": 132.4,
+     "value": 107.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2024-Q2",
-     "value": 135.0,
+     "value": 106.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2024-Q3",
-     "value": 136.8,
+     "value": 104.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2024-Q4",
-     "value": 147.7,
+     "value": 107.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2025-Q1",
-     "value": 141.0,
+     "value": 108.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2025-Q2",
-     "value": 147.3,
+     "value": 112.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2025-Q3",
-     "value": 146.7,
+     "value": 110.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2025-Q4",
-     "value": 150.9,
+     "value": 114.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2026-Q1",
-     "value": 148.6,
+     "value": 116.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     },
     {
      "period": "2026-Q2",
-     "value": 160.3,
+     "value": 116.6,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 117.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=MT",
      "status": "p"
     }
@@ -4293,7 +4381,7 @@
     },
     {
      "period": "2025-Q1",
-     "value": 116.0,
+     "value": 116.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=NL",
      "status": "p"
     },
@@ -4305,19 +4393,25 @@
     },
     {
      "period": "2025-Q3",
-     "value": 123.5,
+     "value": 123.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=NL",
      "status": "p"
     },
     {
      "period": "2025-Q4",
-     "value": 116.7,
+     "value": 116.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=NL",
      "status": "p"
     },
     {
      "period": "2026-Q1",
      "value": 122.4,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=NL",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q2",
+     "value": 154.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=NL",
      "status": "p"
     }
@@ -4478,6 +4572,11 @@
     {
      "period": "2026-Q2",
      "value": 169.7,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=PL"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 174.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=PL"
     }
    ]
@@ -4641,7 +4740,13 @@
     },
     {
      "period": "2026-Q2",
-     "value": 127.1,
+     "value": 127.4,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=PT",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 157.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=PT",
      "status": "p"
     }
@@ -4671,12 +4776,12 @@
     },
     {
      "period": "2019-Q4",
-     "value": 97.5,
+     "value": 97.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2020-Q1",
-     "value": 94.7,
+     "value": 94.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
@@ -4686,42 +4791,42 @@
     },
     {
      "period": "2020-Q3",
-     "value": 98.3,
+     "value": 98.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2020-Q4",
-     "value": 105.9,
+     "value": 105.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2021-Q1",
-     "value": 99.6,
+     "value": 99.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2021-Q2",
-     "value": 107.2,
+     "value": 107.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2021-Q3",
-     "value": 107.6,
+     "value": 107.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2021-Q4",
-     "value": 114.3,
+     "value": 114.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2022-Q1",
-     "value": 111.0,
+     "value": 110.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2022-Q2",
-     "value": 120.1,
+     "value": 120.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
@@ -4736,7 +4841,7 @@
     },
     {
      "period": "2023-Q1",
-     "value": 129.1,
+     "value": 128.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
@@ -4746,57 +4851,53 @@
     },
     {
      "period": "2023-Q3",
-     "value": 138.3,
+     "value": 138.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2023-Q4",
-     "value": 150.0,
+     "value": 150.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2024-Q1",
-     "value": 148.0,
+     "value": 148.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2024-Q2",
-     "value": 158.4,
+     "value": 158.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2024-Q3",
-     "value": 160.0,
+     "value": 159.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2024-Q4",
-     "value": 169.2,
+     "value": 169.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2025-Q1",
      "value": 174.2,
-     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO",
-     "status": "p"
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2025-Q2",
      "value": 179.4,
-     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO",
-     "status": "p"
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2025-Q3",
      "value": 175.2,
-     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO",
-     "status": "p"
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2025-Q4",
      "value": 185.9,
-     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO",
-     "status": "p"
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO"
     },
     {
      "period": "2026-Q1",
@@ -4807,6 +4908,12 @@
     {
      "period": "2026-Q2",
      "value": 186.8,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 186.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=RO",
      "status": "p"
     }
@@ -4947,7 +5054,7 @@
     },
     {
      "period": "2025-Q2",
-     "value": 143.6,
+     "value": 143.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=SK",
      "status": "p"
     },
@@ -4972,6 +5079,12 @@
     {
      "period": "2026-Q2",
      "value": 149.7,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=SK",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 151.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=SK",
      "status": "p"
     }
@@ -5124,7 +5237,7 @@
     },
     {
      "period": "2024-Q4",
-     "value": 152.0,
+     "value": 151.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=SI",
      "status": "p"
     },
@@ -5161,6 +5274,12 @@
     {
      "period": "2026-Q2",
      "value": 154.2,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=SI",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 129.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=SI",
      "status": "p"
     }
@@ -5211,7 +5330,7 @@
     },
     {
      "period": "2020-Q3",
-     "value": 103.1,
+     "value": 103.0,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=ES",
      "status": "p"
     },
@@ -5331,7 +5450,7 @@
     },
     {
      "period": "2025-Q3",
-     "value": 121.4,
+     "value": 121.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=ES",
      "status": "p"
     },
@@ -5349,7 +5468,13 @@
     },
     {
      "period": "2026-Q2",
-     "value": 118.0,
+     "value": 117.9,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=ES",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 127.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=ES",
      "status": "p"
     }
@@ -5494,9 +5619,8 @@
     },
     {
      "period": "2025-Q3",
-     "value": 115.8,
-     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=SE",
-     "status": "p"
+     "value": 115.7,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=SE"
     },
     {
      "period": "2025-Q4",
@@ -5512,7 +5636,13 @@
     },
     {
      "period": "2026-Q2",
-     "value": 129.4,
+     "value": 129.5,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=SE",
+     "status": "p"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 118.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=SE",
      "status": "p"
     }
@@ -5674,6 +5804,11 @@
      "period": "2026-Q2",
      "value": 136.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EL"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 133.5,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EL"
     }
    ]
   },
@@ -5696,17 +5831,17 @@
     },
     {
      "period": "2019-Q3",
-     "value": 94.4,
+     "value": 94.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
     },
     {
      "period": "2019-Q4",
-     "value": 103.3,
+     "value": 103.2,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
     },
     {
      "period": "2020-Q1",
-     "value": 92.8,
+     "value": 92.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
     },
     {
@@ -5736,7 +5871,7 @@
     },
     {
      "period": "2021-Q3",
-     "value": 99.0,
+     "value": 98.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
     },
     {
@@ -5766,7 +5901,7 @@
     },
     {
      "period": "2023-Q1",
-     "value": 102.8,
+     "value": 102.7,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
     },
     {
@@ -5781,7 +5916,7 @@
     },
     {
      "period": "2023-Q4",
-     "value": 118.9,
+     "value": 118.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
     },
     {
@@ -5796,12 +5931,12 @@
     },
     {
      "period": "2024-Q3",
-     "value": 113.6,
+     "value": 113.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
     },
     {
      "period": "2024-Q4",
-     "value": 124.6,
+     "value": 124.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
     },
     {
@@ -5811,12 +5946,12 @@
     },
     {
      "period": "2025-Q2",
-     "value": 127.4,
+     "value": 127.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
     },
     {
      "period": "2025-Q3",
-     "value": 117.7,
+     "value": 117.6,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
     },
     {
@@ -5831,7 +5966,12 @@
     },
     {
      "period": "2026-Q2",
-     "value": 131.2,
+     "value": 131.3,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 121.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EU27_2020"
     }
    ]
@@ -5845,7 +5985,7 @@
    "rows": [
     {
      "period": "2019-Q1",
-     "value": 89.4,
+     "value": 89.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
     },
     {
@@ -5860,12 +6000,12 @@
     },
     {
      "period": "2019-Q4",
-     "value": 103.9,
+     "value": 103.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
     },
     {
      "period": "2020-Q1",
-     "value": 92.2,
+     "value": 92.1,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
     },
     {
@@ -5895,7 +6035,7 @@
     },
     {
      "period": "2021-Q3",
-     "value": 98.0,
+     "value": 97.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
     },
     {
@@ -5910,12 +6050,12 @@
     },
     {
      "period": "2022-Q2",
-     "value": 110.0,
+     "value": 109.9,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
     },
     {
      "period": "2022-Q3",
-     "value": 99.9,
+     "value": 99.8,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
     },
     {
@@ -5930,17 +6070,17 @@
     },
     {
      "period": "2023-Q2",
-     "value": 114.4,
+     "value": 114.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
     },
     {
      "period": "2023-Q3",
-     "value": 105.5,
+     "value": 105.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
     },
     {
      "period": "2023-Q4",
-     "value": 117.4,
+     "value": 117.3,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
     },
     {
@@ -5965,7 +6105,7 @@
     },
     {
      "period": "2025-Q1",
-     "value": 108.5,
+     "value": 108.4,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
     },
     {
@@ -5991,6 +6131,11 @@
     {
      "period": "2026-Q2",
      "value": 128.2,
+     "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 117.5,
      "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?lang=en&freq=Q&unit=I20&nace_r2=C&s_adj=CA&lcstruct=D1_D4_MD5&sinceTimePeriod=2019-Q1&geo=EA20"
     }
    ]
