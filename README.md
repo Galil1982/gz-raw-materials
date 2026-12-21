@@ -102,7 +102,7 @@
 | נחושת, סגירה ל־3 חודשים | [Stock Market Data](https://stock-marketdata.com/copper.html) · [הגרף היומי המקושר](https://stock-marketdata.com/time-series/charts/commodity-copper-lme.html) וטבלת LME銅 · בדיקת היום והשינוי האחרון מול [Cnyes](https://www.cnyes.com/futures/basicmetal.aspx) |
 | נחושת COMEX | Yahoo Finance · HG=F · Close, דולר לליברה. דולר לטון לפי כפל ב־2,204.62. זהו חוזה רציף שעשוי לעבור בין מועדי מסירה |
 | פוליפרופילן DCE | AKShare/Sina · futures_main_sina · PP0, יואן לטון |
-| CNY/USD, TWD/USD | Board of Governors of the Federal Reserve System, H.10 דרך [FRED DEXCHUS](https://fred.stlouisfed.org/data/DEXCHUS) ו־[DEXTAUS](https://fred.stlouisfed.org/data/DEXTAUS) בשני פורמטים. תצפית אחרונה מיום חול דרך Yahoo CNY=X, TWD=X אם היא מאוחרת יותר. היפוך לפי 1 חלקי השער |
+| CNY/USD, TWD/USD | Board of Governors of the Federal Reserve System, H.10 דרך [FRED DEXCHUS](https://fred.stlouisfed.org/data/DEXCHUS) ו־[DEXTAUS](https://fred.stlouisfed.org/data/DEXTAUS) בטבלה שנמשכת מחדש בכל הרצה. קובץ CSV משמש להצלבה כאשר הורדתו זמינה; כשל בהורדה בלבד מתועד ומאפשר להמשיך עם הטבלה התקינה. תוכן לא תקין או אי־התאמה בין שני הפורמטים עוצרים את הפרסום. תצפית אחרונה מיום חול דרך Yahoo CNY=X, TWD=X אם היא מאוחרת יותר. היפוך לפי 1 חלקי השער |
 | Jintian | Yahoo Finance · 601609.SS · Close ביואן למניה |
 
 ## קבצים
@@ -119,4 +119,5 @@
 python -m unittest discover -s tests -v
 python publish_data.py
 ```
+
 
