@@ -15,6 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from lxml import html
+from requests.exceptions import RequestException
 
 ROOT = Path(__file__).resolve().parent
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -125,6 +126,10 @@ def parse_fred_csv(page):
                             if row[code] not in ("", ".")) for code in reader.fieldnames[1:]}
 
 
+class FredDownloadUnavailable(str):
+    """A failed HTTP request, distinct from a downloaded but invalid publication."""
+
+
 @lru_cache(maxsize=1)
 def fred_publication():
     """One request for each distinct public representation, no alternative provider."""
@@ -137,6 +142,9 @@ def fred_publication():
                 page = task.result()
                 published[code] = parse_fred_csv(page) if code == "csv" else parse_fred_table(page, code)
                 print(f"FRED {code} parsed: {len(page)} characters")
+            except RequestException as exc:
+                published[code] = FredDownloadUnavailable(f"{code}: {type(exc).__name__}: {exc}")
+                print("FRED", published[code])
             except Exception as exc:
                 published[code] = f"{code}: {type(exc).__name__}: {exc}"
                 print("FRED", published[code])
@@ -165,8 +173,16 @@ def akshare_pp():
 
 
 def combine_fx(code, ticker, history, reference, quotes):
-    if not history or history != reference:
+    csv_unavailable = isinstance(reference, FredDownloadUnavailable)
+    if not history or (not csv_unavailable and history != reference):
         raise ValueError(f"FRED {code}: mismatch between table and CSV")
+    if csv_unavailable:
+        verification = (f"{len(history)} תצפיות מטבלת FRED שנמשכה בהרצה זו. "
+                        f"ההצלבה עם CSV לא זמינה עקב שגיאת הורדה: {reference}.")
+        verification_log = f"{len(history)} live FRED table rows; CSV cross-check unavailable: {reference}"
+    else:
+        verification = f"{len(history)} תצפיות זהות בטבלה ובקובץ CSV."
+        verification_log = f"{len(history)} FRED table/CSV matches"
     valid = [d for d in quotes if d.weekday() < 5]
     if not valid:
         raise ValueError(f"Yahoo {ticker}: no weekday quote")
@@ -183,12 +199,12 @@ def combine_fx(code, ticker, history, reference, quotes):
     if not shared:
         raise ValueError(f"no overlapping FRED/Yahoo dates for {code}")
     diff = max(abs(quotes[d] / history[d] - 1) * 100 for d in shared)
-    info = (f"FRED {code} · {len(history)} תצפיות זהות בטבלה ובקובץ CSV עד {end}. "
+    info = (f"FRED {code} · {verification} תאריך אחרון: {end}. "
             f"Yahoo {ticker} · {last} · {quotes[last]:.6f}. "
             f"נוספה תצפית אחת בלבד אם הייתה מאוחרת יותר. "
             f"בהשוואה של {len(shared)} תאריכים משותפים הסטייה המרבית הייתה {diff:.3f}%. "
             f"דילגנו על {len(quotes)-len(valid)} ציטוטי סוף שבוע של Yahoo.")
-    print(f"{code}: {len(history)} FRED table/CSV matches through {end} = {history[end]}, "
+    print(f"{code}: {verification_log}; through {end} = {history[end]}, "
           f"Yahoo {ticker} {last} = {quotes[last]:.6f}, {len(shared)} common dates, max diff {diff:.3f}%")
     return out, labels, info
 
@@ -231,10 +247,15 @@ def collect(c, series):
     if c["source"] == "fx":
         code, ticker = c["fred_id"], c["ticker"]
         publication = fred_publication()
-        errors = [publication[k] for k in (code, "csv") if isinstance(publication[k], str)]
+        errors = [publication[k] for k in (code, "csv")
+                  if isinstance(publication[k], str)
+                  and not (k == "csv" and isinstance(publication[k], FredDownloadUnavailable))]
         if errors:
             raise ValueError(" / ".join(errors))
-        return combine_fx(code, ticker, publication[code], publication["csv"][code],
+        reference = publication["csv"]
+        if not isinstance(reference, FredDownloadUnavailable):
+            reference = reference[code]
+        return combine_fx(code, ticker, publication[code], reference,
                           yahoo(ticker, True))
     if c["source"] == "westmetall":
         values = westmetall(c["field"])[c["column"]]
@@ -307,7 +328,9 @@ def report(results, now, failure, root):
              "לא כל תאריך ברשימה הוא יום מסחר חסר. לא נוספו מחירים לימי חוסר.",
              "", "קפיצה היא שינוי מוחלט מעל 15% בין שתי תצפיות עוקבות. שני התאריכים מוצגים. "
              "בדיקת כיסוי מסמנת כשל בפער מעל 20 ימים קלנדריים או בכיסוי נמוך מ־80% מימי החול בשנה עם לפחות 20 ימי חול.",
-             "", "במטבעות נבדקת התאמה בין שתי צורות פרסום של FRED. "
+             "", "במטבעות נמשכת טבלת FRED מחדש ונבדקת התאמתה לקובץ CSV כאשר הורדתו זמינה. "
+             "כשל בהורדת CSV בלבד מאפשר שימוש בטבלה התקינה, עם תיעוד מפורש בהמשך. "
+             "תוכן לא תקין או אי־התאמה בין שתי הצורות עוצרים את הפרסום. "
              "לכל שער מחושב נשמר מקור השער המקורי. Yahoo מספק לכל היותר את התצפית האחרונה מיום חול. "
              "הציטוט עשוי להשתנות במהלך היום. נקודות הדגימה של Yahoo ושל FRED עשויות להיות שונות.",
              "", "| מדד | יחידה | מקור | מצב | שורות | תאריך ראשון | תאריך אחרון | ערך אחרון | ימים ללא נתון | קפיצות |",
@@ -400,3 +423,4 @@ def main(root=ROOT):
 if __name__ == "__main__":
     fred_publication()
     sys.exit(main())
+
