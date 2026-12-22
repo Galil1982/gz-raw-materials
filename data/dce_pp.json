@@ -9661,6 +9661,11 @@
    "date": "2026-12-21",
    "value": 8444.0,
    "source": "AKShare/Sina futures_main_sina(PP0)"
+  },
+  {
+   "date": "2026-12-22",
+   "value": 8538.0,
+   "source": "AKShare/Sina futures_main_sina(PP0)"
   }
  ]
 }
