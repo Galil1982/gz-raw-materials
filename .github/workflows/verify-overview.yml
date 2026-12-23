@@ -32,6 +32,8 @@ jobs:
           assert 'data-view="home"' in html
           print("PASS navigation, isolated home, offline assets")
           PY
+      - name: Install all project test dependencies
+        run: python -m pip install -q -r requirements.txt playwright
       - name: Verify existing calculations
         run: |
           node --test tests/*.test.cjs
