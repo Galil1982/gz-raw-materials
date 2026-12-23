@@ -41,7 +41,7 @@ def test(page, base):
     assert "חומרי גלם" in page.locator('section[data-view="home"]').inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"horizontal overflow"
     page.reload(wait_until="networkidle")
-    assert cards.first.locator("strong").inner_text()=="נחושת COMEX"
+    assert cards.first.locator("strong").inner_text()=="מניית Jintian"
     page.locator("#ov-period").select_option("3M")
     assert page.locator("#ov-chart canvas").count()>0
     assert not errs, errs
