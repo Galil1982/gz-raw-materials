@@ -583,7 +583,7 @@ window.addEventListener("keydown",e=>{if(e.key==="Escape")closeHelp(true);});
 window.addEventListener("resize",()=>closeHelp());
 
 /* ---------- navigation & init ---------- */
-const VIEWS = ["home", "prices", "compare", "supplier", "supplier-details", "calculator"];
+const VIEWS = ["home", "overview", "prices", "compare", "supplier", "supplier-details", "calculator"];
 function show(v) {
   if(v==="copper-china"){Quick.example();Claim.useQuick();v="supplier";history.replaceState(null,"",location.pathname+location.search+"#supplier");}
   closeHelp();
@@ -594,7 +594,7 @@ function show(v) {
   document.querySelectorAll("section[data-view]").forEach(x => { x.hidden = x.dataset.view !== (v==="prices"?"home":v); });
   document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.view === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("#prices").hidden=true;
-  ({ home: renderHome, prices: ()=>{renderHome();$("#prices").hidden=false;renderPrices();}, compare: renderCompare, supplier: Claim.render, "supplier-details": Quick.render, calculator: renderSupplier })[v]();
+  ({ home: renderHome, overview: ()=>Overview.render(), prices: ()=>{renderHome();$("#prices").hidden=false;renderPrices();}, compare: renderCompare, supplier: Claim.render, "supplier-details": Quick.render, calculator: renderSupplier })[v]();
   Object.values(charts).forEach(c => c.resize());
   labelHelp();
   if(v==="prices")$("#prices").scrollIntoView({block:"start"});
@@ -610,6 +610,7 @@ async function init() {
   try { await loadAll(); }
   catch (e) { $("#stamp").textContent = "שגיאה בטעינת נתונים"; console.error(e); return; }
   sp = store.get("sp", null) || SP_DEFAULT();
+  Overview.bind();
   Home.bind();
   bindMonths();
   segButtons($("#pr-ranges"), () => prRange, r => { prRange = r; store.set("ovRange", r); renderPrices(); });
