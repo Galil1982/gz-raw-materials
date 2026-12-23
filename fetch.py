@@ -9,13 +9,14 @@ import os
 import re
 import sys
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 
 from lxml import html
-from requests.exceptions import RequestException
+from requests.exceptions import ConnectionError, RequestException, Timeout
 
 ROOT = Path(__file__).resolve().parent
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -166,8 +167,15 @@ def yahoo(ticker, recent=False):
 
 def akshare_pp():
     import akshare as ak
-    df = ak.futures_main_sina(symbol="PP0", start_date=START.strftime("%Y%m%d"),
-                              end_date=TODAY.strftime("%Y%m%d"))
+    for attempt in range(2):
+        try:
+            df = ak.futures_main_sina(symbol="PP0", start_date=START.strftime("%Y%m%d"),
+                                      end_date=TODAY.strftime("%Y%m%d"))
+            break
+        except (Timeout, ConnectionError):
+            if attempt:
+                raise
+            time.sleep(1)
     print("AKShare", ak.__version__, "futures_main_sina(PP0)", list(df.columns))
     return normalize((str(d).split()[0], v) for d, v in zip(df["日期"], df["收盘价"]))
 
@@ -423,4 +431,5 @@ def main(root=ROOT):
 if __name__ == "__main__":
     fred_publication()
     sys.exit(main())
+
 
