@@ -33,8 +33,8 @@ def test(page, base):
     first=cards.first
     before=[c.inner_text() for c in cards.all()]
     first.locator(".ov-edit").click()
-    first.locator("select.ov-picker").select_option("comex_hg_t")
-    assert cards.first.locator("strong").inner_text()=="נחושת COMEX"
+    first.locator("select.ov-picker").select_option("jtgroup")
+    assert cards.first.locator("strong").inner_text()=="מניית Jintian"
     assert cards.count()==4
     assert "חומרי גלם" in page.locator('section[data-view="home"]').inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"horizontal overflow"
