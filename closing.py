@@ -7,7 +7,7 @@ import re
 import struct
 from datetime import datetime
 from decimal import Decimal
-from lxml import html
+from lxml import etree, html
 from fetch import normalize, START, TODAY, download
 
 URL = "https://stock-marketdata.com/copper.html"
@@ -88,37 +88,87 @@ def chart_series(page):
     return normalize(pairs)
 
 
-def table_series(page):
-    for table in html.fromstring(page).xpath("//table"):
+def _close_document(page):
+    try:
+        return html.fromstring(page)
+    except (etree.ParserError, ValueError) as exc:
+        raise ValueError("invalid copper close document") from exc
+
+
+def _close_number(text):
+    text = text.replace("−", "-")
+    if not re.fullmatch(r"[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?", text):
+        raise ValueError("invalid copper close number")
+    return Decimal(text.replace(",", ""))
+
+
+def table_series(page, *, exact=False):
+    for table in _close_document(page).xpath("//table"):
         lines = [[" ".join(c.text_content().split()) for c in tr.xpath("./th|./td")]
                  for tr in table.xpath(".//tr")]
-        if not lines or len(lines[0]) < 2 or lines[0][1].replace(" ", "") != "LME銅":
+        if (not lines or len(lines[0]) < 3
+                or lines[0][1].replace(" ", "") != "LME銅"
+                or lines[0][2].replace(" ", "") != "前日比"):
             continue
         pairs, deltas = [], {}
         for row in lines[1:]:
             if not row:
                 continue
+            if len(row) < 3:
+                raise ValueError("incomplete copper close row")
             day = datetime.strptime(row[0], "%Y年%m月%d日").date()
+            if day > TODAY:
+                raise ValueError(f"future copper quote: {day}")
             if day.weekday() >= 5:
                 raise ValueError("weekend copper quote")
-            clean = lambda x: Decimal(x.replace(",", "").replace("−", "-"))
-            pairs.append((day, clean(row[1])))
-            deltas[day] = clean(row[2])
+            price = _close_number(row[1])
+            if price <= 0:
+                raise ValueError("nonpositive copper close price")
+            pairs.append((day, price))
+            deltas[day] = _close_number(row[2])
         for (d, value), (prior, before) in zip(pairs, pairs[1:]):
-            if d > TODAY or prior >= d or abs(value - before - deltas[d]) > Decimal('0.01'):
+            if prior >= d or value - before != deltas[d]:
                 raise ValueError(f"close or delta mismatch on {d}")
-        return normalize(pairs)
+        values = normalize(pairs)
+        if exact:
+            prices = dict(pairs)
+            return {day: prices[day] for day in values}
+        return values
     raise ValueError("LME 3M close table missing")
 
 
-def latest_cross(page):
-    for tr in html.fromstring(page).xpath("//tr"):
+def latest_cross(page, *, exact=False):
+    matches = []
+    for tr in _close_document(page).xpath("//tr"):
         cells = [" ".join(t.text_content().split()) for t in tr.xpath("./th|./td")]
         if len(cells) < 7 or cells[1:4] != ["銅(期貨3月)", "LME", "美元/噸"]:
             continue
         day = datetime.strptime(cells[0], "%Y/%m/%d").date()
-        return day, float(cells[4].replace(",", "")), float(cells[5].replace(",", ""))
-    raise ValueError("3M copper close cross-check missing")
+        price, delta = _close_number(cells[4]), _close_number(cells[5])
+        if price <= 0:
+            raise ValueError("nonpositive copper cross-check price")
+        matches.append((day, price, delta))
+    if len(matches) != 1:
+        raise ValueError("3M copper close cross-check missing or ambiguous")
+    day, price, delta = matches[0]
+    return (day, price, delta) if exact else (day, float(price), float(delta))
+
+
+def copper_recent():
+    """Validate the public recent close table without fetching the history chart."""
+    recent = table_series(download(URL), exact=True)
+    dates = list(recent)
+    if len(dates) < 2:
+        raise ValueError("at least two recent copper close observations required")
+    day, check, delta = latest_cross(download(CHECK), exact=True)
+    if dates[-1] != day or recent[day] != check:
+        raise ValueError("closing vendors disagree on date or price")
+    if recent[dates[-1]] - recent[dates[-2]] != delta:
+        raise ValueError("closing vendors disagree on previous session")
+    if (TODAY - day).days > 8:
+        raise ValueError("closing quote more than eight calendar days old")
+    print(f"Recent closing checks matched for {day}, {len(recent)} dated quotes")
+    return normalize(recent.items())
 
 
 def copper_close():
@@ -142,4 +192,5 @@ def copper_close():
     print(f"Closing checks matched for {day}, {len(values)} dated quotes; "
           f"{len(recent)} chart/table observations matched")
     return values
+
 

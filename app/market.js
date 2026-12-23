@@ -33,6 +33,67 @@ const Market = (() => {
     }
     return JSON.parse(new TextDecoder().decode(bytes));
   }
+  const closeSource = "Stock Market Data · LME 3M Close";
+  const isoDay = value => typeof value==="string" && /^\d{4}-\d\d-\d\d$/.test(value) &&
+    Number.isFinite(Date.parse(value+"T00:00:00Z")) &&
+    new Date(value+"T00:00:00Z").toISOString().slice(0,10)===value;
+  const isoStamp = value => {
+    if(typeof value!=="string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(value) ||
+      !Number.isFinite(Date.parse(value))) return false;
+    return new Date(value).toISOString()===(value.includes(".")?value:value.slice(0,-1)+".000Z");
+  };
+  function closePart(doc,part,index) {
+    if(!part || typeof part!=="object" || Array.isArray(part) ||
+      !Number.isSafeInteger(part.rows) || part.rows<1 ||
+      !Number.isSafeInteger(part.added) || part.added<0 || part.added>part.rows ||
+      !isoDay(part.first) || !isoDay(part.last) || part.first>part.last ||
+      !isoStamp(part.collected_at) || doc?.id!=="lme_cu_close" || doc.unit!=="USD/t" ||
+      !Array.isArray(doc.rows) || doc.rows.length!==part.rows) throw Error("history part");
+    if(doc.rows[0]?.date!==part.first || doc.rows.at(-1)?.date!==part.last) throw Error("history dates");
+    let previous="";
+    for(const row of doc.rows) {
+      if(!row || !isoDay(row.date) || row.date<=previous ||
+        !Number.isFinite(row.value) || row.value<=0 || row.source!==closeSource) throw Error("history row");
+      previous=row.date;
+    }
+    if(index===0) {
+      if(part.added!==part.rows || Object.prototype.hasOwnProperty.call(part,"dates")) throw Error("history baseline");
+    } else if(!Array.isArray(part.dates) || part.dates.length!==part.rows ||
+      part.dates.some((day,i)=>day!==doc.rows[i].date)) throw Error("history date list");
+    return doc.rows;
+  }
+  async function openPrivate(payload,file) {
+    if(payload?.v!==2) return unlock(payload,file);
+    if(file!=="lme_cu_close.json" || payload.kind!=="lme-close-history" ||
+      payload.id!=="lme_cu_close" || payload.unit!=="USD/t" ||
+      !Array.isArray(payload.parts) || payload.parts.length<2) throw Error("history container");
+    const rows=[],known=new Map();
+    for(const [index,part] of payload.parts.entries()) {
+      if(!part?.box || part.box.v!==1) throw Error("history envelope");
+      const next=closePart(await unlock(part.box,file),part,index);
+      if(index===0) {
+        for(const row of next) {rows.push(row);known.set(row.date,row);}
+        continue;
+      }
+      const priorLast=rows.at(-1).date, incoming=new Map(next.map(row=>[row.date,row]));
+      if(!incoming.has(priorLast)) throw Error("history anchor");
+      // Every retained observation in the overlap must remain present and exact.
+      for(const row of rows) {
+        if(row.date>=part.first && !incoming.has(row.date)) throw Error("history overlap missing date");
+      }
+      let added=0;
+      for(const row of next) {
+        if(row.date<=priorLast) {
+          const previous=known.get(row.date);
+          if(!previous || previous.value!==row.value) throw Error("history overlap conflict");
+        } else {
+          rows.push(row);known.set(row.date,row);added++;
+        }
+      }
+      if(added!==part.added) throw Error("history added count");
+    }
+    return {id:payload.id,unit:payload.unit,rows};
+  }
   async function load(list) {
     const meta = await read("latest.json"), data = {};
     let unlocked = false;
@@ -41,7 +102,10 @@ const Market = (() => {
       if(!entry || entry.status!=="OK" || !entry.sha256) throw Error("unavailable");
       if(entry.private && !local) return;
       const payload=await read(file,entry.sha256);
-      const doc=entry.private ? await unlock(payload,file):payload;
+      if(payload?.v===2 && entry.private!==true) throw Error("private history");
+      const doc=entry.private ? await openPrivate(payload,file):payload;
+      if(payload?.v===2 && (entry.collected_at!==payload.parts.at(-1).collected_at ||
+        entry.history_collected_at!==payload.parts[0].collected_at)) throw Error("history timestamp");
       if(doc.id!==s.id || doc.unit!==entry.unit || !doc.rows?.length || doc.rows.length!==entry.rows ||
         doc.rows[0].date!==entry.first || doc.rows.at(-1).date!==entry.last) throw Error("series");
       const d=[],v=[],src=[];
@@ -60,3 +124,4 @@ const Market = (() => {
   }
   return {load};
 })();
+
