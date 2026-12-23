@@ -18,6 +18,7 @@ SOURCE = "Stock Market Data · LME 3M Close"
 BOX_FIELDS = ("v", "recipient", "ephemeral", "nonce", "sealed")
 CSV_FIELDS = ("format", "part", "first", "last", "rows", "added", "collected_at",
               "dates", "row_checksum", *BOX_FIELDS)
+MAX_CSV_FIELD = 4 * 1024 * 1024
 
 
 def canonical(doc):
@@ -94,10 +95,22 @@ def validate_parts(parts, recipient):
     return parts[0]["first"], parts[-1]["last"], total
 
 
+def _read_csv(content):
+    # The retained multi-year envelope exceeds Python's default 128 KiB field
+    # limit. Permit a bounded field without changing unrelated CSV readers.
+    previous_limit = csv.field_size_limit()
+    try:
+        csv.field_size_limit(MAX_CSV_FIELD)
+        reader = csv.DictReader(io.StringIO(content))
+        rows = list(reader)
+        return tuple(reader.fieldnames or ()), rows
+    finally:
+        csv.field_size_limit(previous_limit)
+
+
 def _csv_parts(content):
-    reader = csv.DictReader(io.StringIO(content))
-    rows = list(reader)
-    if tuple(reader.fieldnames or ()) != CSV_FIELDS:
+    fields, rows = _read_csv(content)
+    if fields != CSV_FIELDS:
         raise ValueError("invalid multipart closing CSV header")
     parts = []
     for index, row in enumerate(rows):
@@ -130,9 +143,8 @@ def load_snapshot(folder, recipient):
         base = {key: meta[key] for key in ("first", "last", "rows", "collected_at")}
         base["added"] = base["rows"]
         parts = [dict(base, box=payload)]
-        reader = csv.DictReader(io.StringIO(raw_csv.decode("utf-8")))
-        rows = list(reader)
-        if set(reader.fieldnames or ()) != set(BOX_FIELDS) or len(rows) != 1 or None in rows[0]:
+        fields, rows = _read_csv(raw_csv.decode("utf-8"))
+        if set(fields) != set(BOX_FIELDS) or len(rows) != 1 or None in rows[0]:
             raise ValueError("previous closing CSV envelope missing")
         old_csv_box = {key: int(rows[0][key]) if key == "v" else rows[0][key] for key in BOX_FIELDS}
         csv_parts = [dict(base, box=old_csv_box)]

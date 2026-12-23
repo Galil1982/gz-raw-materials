@@ -28,6 +28,21 @@ RECENT = {date(2025, 2, 10): 995.0, date(2025, 2, 11): 1000.0,
 
 
 class CloseHistoryTests(unittest.TestCase):
+    def test_multiyear_csv_envelope_exceeds_default_field_limit_safely(self):
+        recipient_key = ec.generate_private_key(ec.SECP256R1())
+        box = publish.seal(b"synthetic large archive\n" * 10000,
+                           publish.public(recipient_key), closing.CLOSE + ".csv")
+        self.assertGreater(len(box["sealed"]), 131072)
+        content = self.csv_bytes([box], history.BOX_FIELDS).decode("utf-8")
+        previous_limit = csv.field_size_limit()
+        fields, rows = history._read_csv(content)
+        self.assertEqual(fields, history.BOX_FIELDS)
+        self.assertEqual(rows[0]["sealed"], box["sealed"])
+        self.assertEqual(csv.field_size_limit(), previous_limit)
+        with patch.object(history, "MAX_CSV_FIELD", 1024), self.assertRaises(csv.Error):
+            history._read_csv(content)
+        self.assertEqual(csv.field_size_limit(), previous_limit)
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
