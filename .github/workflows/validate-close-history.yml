@@ -1,0 +1,54 @@
+name: Validate closing history repair (no publish)
+on:
+  push:
+    branches: [fix-close-history-20261223]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install existing collector dependencies and browser test driver
+        run: python -m pip install -q -r requirements.txt playwright
+      - name: Python regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Application regression tests
+        run: node --test tests/*.test.cjs
+      - name: Browser history migration on existing runner Chrome
+        run: |
+          CHROMIUM_PATH="$(command -v google-chrome)" python tests/browser_history.py
+      - name: Collect real market and labor sources without publishing
+        run: |
+          python -u publish_data.py
+          python -u labor_data.py
+      - name: Verify retained history and same-day refresh stability
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          import closing, close_history, fetch, publish_data as pub
+          root=Path('.')
+          meta=json.loads((root/'data/latest.json').read_text())
+          entry=meta['series'][closing.CLOSE]
+          assert len(meta['series']) == 14
+          assert meta['collection_run_id'] == os.environ['GITHUB_RUN_ID']
+          assert entry['first'] == '2019-01-02'
+          assert entry['rows'] >= 2008
+          recipient=pub.dec((root/'view-public.txt').read_text().strip())
+          previous=close_history.load_snapshot(root/'data',pub.enc(recipient))
+          recent=closing.copper_recent()
+          repeated=close_history.extend(previous,recent,fetch.utc_stamp(),recipient,pub.seal)
+          assert repeated['meta']['first'] == entry['first']
+          assert repeated['meta']['rows'] == entry['rows']
+          assert repeated['added'] == 0
+          print('PASS live publication fixture:',len(meta['series']),'series;',entry['rows'],'closing observations;',entry['first'],'to',entry['last'])
+          print('PASS same-day recheck: no duplicate dates and retained baseline unchanged')
+          PY

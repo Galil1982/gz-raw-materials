@@ -18,6 +18,7 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 import fetch
 import closing
+import close_history
 from audit_data import audit
 
 ROOT = Path(__file__).resolve().parent
@@ -73,7 +74,7 @@ def close_files(folder, values, collected_at=None):
     return meta
 
 
-def prepare(raw, target, recipient, close_meta):
+def prepare(raw, target, recipient, close_meta, close_bundle=None):
     target.mkdir(parents=True, exist_ok=True)
     meta = json.loads((raw / "latest.json").read_text())
     # Identify this publication run; this is not an observation or source-check time.
@@ -90,6 +91,11 @@ def prepare(raw, target, recipient, close_meta):
             entry["private"] = True
         for suffix in (".json", ".csv"):
             name = sid + suffix
+            if sid == closing.CLOSE and close_bundle is not None:
+                (target / name).write_bytes(close_bundle[suffix[1:]])
+                if suffix == ".json":
+                    entry["sha256"] = hashlib.sha256(close_bundle["json"]).hexdigest()
+                continue
             original = (raw / name).read_bytes()
             if private:
                 box = seal(original, recipient, name)
@@ -125,6 +131,8 @@ def run():
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
         raw = work / "data"
+        recipient = dec((ROOT / "view-public.txt").read_text().strip())
+        previous = close_history.load_snapshot(ROOT / "data", enc(recipient))
         fetch.fred_publication()
         if fetch.main(work):
             shutil.copyfile(work / "data_report.md", ROOT / "data_report.md")
@@ -132,11 +140,15 @@ def run():
         audit(raw)
         note = ["", "## נחושת Copper MCU · היסטוריה ומחיר אחרון", ""]
         try:
-            close = closing.copper_close()
-            summary = close_files(raw, close, fetch.utc_stamp())
+            close = closing.copper_recent()
+            checked_at = fetch.utc_stamp()
+            close_files(raw, close, checked_at)
+            bundle = close_history.extend(previous, close, checked_at, recipient, seal)
+            summary = bundle["meta"]
             info = fetch.inspect(close, min(close))
-            note += [f"הצלחה · {summary['source']} · הצלבת המחיר האחרון מול Cnyes · {len(close)} תצפיות מ־{min(close)} עד {max(close)}.",
-                     "ההיסטוריה היומית פוענחה מהגרף המקושר של Stock Market Data ונבדקה מול כל התצפיות בטבלה האחרונה. הסדרה אינה מצורפת למחירי Westmetall. מחירי העבר אינם מאומתים בנפרד מול ספק שני.",
+            note += [f"הצלחה · {summary['source']} · {len(close)} תצפיות בטבלה הנוכחית; המחיר, התאריך והשינוי האחרון תואמים ל־Cnyes.",
+                     f"נשמרה ההיסטוריה המאומתת מ־{summary['first']} ונוספו {bundle['added']} תצפיות. בסדרה המלאה {summary['rows']} תצפיות עד {summary['last']}.",
+                     "גרף ההיסטוריה אינו נדרש לעדכון. הנתונים הישנים נשמרים מוצפנים ללא שינוי; אינם מוצגים כאילו נמשכו מחדש. הדפדפן האישי מאמת התאמה מדויקת בכל חפיפה לפני שימוש בסדרה. אין החלפת חוזה ואין צירוף למחירי Westmetall.",
                      "ימי חול ללא תצפית בחלון · " + (", ".join(info["missing"]) or "אין"),
                      f'קפיצות מעל 15% · {len(info["jumps"])}']
         except Exception as err:
@@ -144,18 +156,19 @@ def run():
             (ROOT / "data_report.md").write_text((work / "data_report.md").read_text() + "\n".join(note))
             raise
         if "--browser" in sys.argv:
-            smoke(raw, summary)
+            subprocess.run([sys.executable, str(ROOT / "tests/browser_history.py")], check=True)
         output = work / "published"
-        prepare(raw, output, dec((ROOT / "view-public.txt").read_text().strip()), summary)
+        prepare(raw, output, recipient, summary, bundle)
         destination = ROOT / "data"
         destination.mkdir(exist_ok=True)
         for path in output.iterdir():
             shutil.copyfile(path, destination / path.name)
-        note += ["", "מחירי LME והפליז נשמרים בקובצי JSON ו־CSV מוצפנים. מפתח הפענוח נשמר רק אצל בעל הקישור האישי.", ""]
+        note += ["", "מחירי LME והפליז נשמרים בקובצי JSON ו־CSV מוצפנים. מפתח הפענוח נשמר רק אצל בעל הקישור האישי. CSV הסגירות מכיל רכיבים מוצפנים לפי סדר, בפורמט lme-close-history.", ""]
         (ROOT / "data_report.md").write_text((work / "data_report.md").read_text() + "\n".join(note))
         print("Verified the daily closing quote and prepared 14 JSON/CSV pairs.")
 
 
 if __name__ == "__main__":
     run()
+
 
