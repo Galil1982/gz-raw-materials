@@ -1,9 +1,9 @@
 "use strict";
 /* Separate, user-selected dashboard. The existing home view is unchanged. */
 const Overview=(()=>{
- const DEFAULT=["lme_cu_close","dce_pp","usd_cny","usd_ils"];
- const LABELS={lme_cu_close:"נחושת MCU",dce_pp:"פוליפרופילן",usd_cny:"דולר / יואן",usd_ils:"דולר / שקל",comex_hg_t:"נחושת COMEX",twd_usd:"דולר / טאיוואני",lme_zn_cash:"אבץ LME",lme_cu_cash:"נחושת מזומן",jtgroup:"מניית Jintian"};
- const UNITS={lme_cu_close:"דולר לטון",dce_pp:"יואן לטון",usd_cny:"יואן לדולר",usd_ils:"ש״ח לדולר",comex_hg_t:"דולר לטון",twd_usd:"דולר טאיוואני לדולר",lme_zn_cash:"דולר לטון",lme_cu_cash:"דולר לטון",jtgroup:"יואן למניה"};
+ const DEFAULT=["lme_cu_close","dce_pp","cny_usd","usd_ils"];
+ const LABELS={lme_cu_close:"נחושת MCU",dce_pp:"פוליפרופילן",cny_usd:"דולר / יואן",usd_ils:"דולר / שקל",comex_hg_t:"נחושת COMEX",twd_usd:"דולר / טאיוואני",lme_zn_cash:"אבץ LME",lme_cu_cash:"נחושת מזומן",jtgroup:"מניית Jintian"};
+ const UNITS={lme_cu_close:"דולר לטון",dce_pp:"יואן לטון",cny_usd:"יואן לדולר",usd_ils:"ש״ח לדולר",comex_hg_t:"דולר לטון",twd_usd:"דולר טאיוואני לדולר",lme_zn_cash:"דולר לטון",lme_cu_cash:"דולר לטון",jtgroup:"יואן למניה"};
  const STORE="gz_overview_selection_v1",GRAPH="gz_overview_graph_v1";
  let selected=DEFAULT.slice(), chartId=DEFAULT[0], rates=null,loaded=false, chart=null, bound=false;
  const $=id=>document.getElementById(id);
@@ -11,12 +11,12 @@ const Overview=(()=>{
  function series(id){
   if(id==="usd_ils"){const rows=rates?.rates?.ILS||[];return rows.length?{d:rows.map(r=>r[0]),v:rows.map(r=>r[1]>0?1/r[1]:NaN)}:null;}
   const s=DATA[id];if(!s||!s.d?.length)return null;
-  if(id==="usd_cny"||id==="twd_usd")return {d:s.d,v:s.v.map(v=>v>0?1/v:NaN)};
+  if(id==="cny_usd"||id==="twd_usd")return {d:s.d,v:s.v.map(v=>v>0?1/v:NaN)};
   return s;
  }
  function valid(id){const s=series(id);return !!(s&&Number.isFinite(s.v.at(-1))&&s.v.at(-1)>0);}
  function choices(){return Object.keys(LABELS).filter(valid);}
- const decimals=id=>id==="usd_ils"?4:(id==="usd_cny"||id==="twd_usd"?4:id==="dce_pp"?0:2);
+ const decimals=id=>id==="usd_ils"?4:(id==="cny_usd"||id==="twd_usd"?4:id==="dce_pp"?0:2);
  const number=(x,n)=>Number.isFinite(x)?x.toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n}):"—";
  const date=d=>d?d.slice(8,10)+"."+d.slice(5,7)+"."+d.slice(0,4):"—";
  function monthly(s){

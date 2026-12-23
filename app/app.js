@@ -610,7 +610,7 @@ async function init() {
   try { await loadAll(); }
   catch (e) { $("#stamp").textContent = "שגיאה בטעינת נתונים"; console.error(e); return; }
   sp = store.get("sp", null) || SP_DEFAULT();
-  Overview.bind();
+  await Overview.bind();
   Home.bind();
   bindMonths();
   segButtons($("#pr-ranges"), () => prRange, r => { prRange = r; store.set("ovRange", r); renderPrices(); });
