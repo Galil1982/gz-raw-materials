@@ -27,7 +27,9 @@ def test(page, base):
     fx=json.loads(page.request.get(base+"data/quick_fx.json").body())
     ils=fx["rates"]["ILS"][-1][1]
     usdils=1/ils
-    text=cards.filter(has_text="דולר / שקל").inner_text()
+    if not cards.filter(has_text="דולר / שקל").count():
+        print("DASH_DIAG", json.dumps({"cards": [c.inner_text() for c in cards.all()], "errors": errs, "route": page.url, "quick_fx": list(fx["rates"].keys())},ensure_ascii=False),flush=True)
+    text=cards.filter(has_text="דולר / שקל").inner_text(timeout=5000)
     assert f"{usdils:.4f}" in text
     # Change one card only; selected item persists without modifying homepage.
     first=cards.first
