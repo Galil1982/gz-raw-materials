@@ -15,6 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="app/style.css?v=5.12">
 <link rel="stylesheet" href="app/instruments.css?v=5.12">
+<link rel="stylesheet" href="app/overview.css?v=1">
 <link rel="stylesheet" href="app/claim.css?v=5.12">
 </head>
 <body>
@@ -26,6 +27,7 @@
     </div>
     <nav class="tabs" id="tabs" aria-label="ניווט">
       <a href="#home" data-view="home" aria-current="page">בית</a>
+      <a href="#overview" data-view="overview">חו״ג ומט״ח</a>
       <a href="#compare" data-view="compare">השוואה</a>
       <a href="#supplier" data-view="supplier">בדיקת ספק</a>
     </nav>
@@ -173,6 +175,18 @@
       <article><span class="fi">⚖️</span><h3>השוואה</h3><p>כמה מדדים על גרף אחד, כולם מתחילים מ-100, כדי לראות מי עלה יותר באחוזים.</p><a href="#compare" data-go="compare">פתח ←</a></article>
       <article><span class="fi">🧾</span><h3>בדיקת ספק</h3><p>בוחרים חומר גלם ומדינה כדי לראות כמה השתנה מחיר החומר במטבע המקומי.</p><a href="#supplier" data-go="supplier">פתח ←</a></article>
     </div>
+  </section>
+
+  <!-- Additional dashboard. Existing home remains unchanged. -->
+  <section data-view="overview" class="view overview" hidden>
+    <div class="overview-heading"><div><h1>חו״ג ומט״ח</h1><p>המחיר האחרון והשינוי לעומת סוף החודש הקודם. לחצו על ✎ כדי להחליף מדד.</p></div><span id="ov-checked" class="small muted"></span></div>
+    <div id="ov-cards" class="ov-cards" aria-label="המדדים שלי"></div>
+    <div class="ov-lower">
+      <article class="card"><div class="ov-chart-head"><h2>מגמת המחיר</h2><label>מדד בגרף <select id="ov-chart-select" aria-label="בחר מדד לגרף"></select></label><label>תקופה <select id="ov-period"><option value="1M">חודש</option><option value="3M">3 חודשים</option><option value="1Y" selected>שנה</option><option value="3Y">3 שנים</option><option value="5Y">5 שנים</option><option value="ALL">כל התקופה</option></select></label></div>
+      <div id="ov-chart" role="img" aria-label="מגמת מחיר היסטורית" style="width:100%;height:290px"></div><p id="ov-chart-note" class="small muted"></p></article>
+      <article class="card ov-actions"><h2>פעולות מהירות</h2><a href="#compare">השוואת מדדים</a><a href="#supplier">בדיקת התייקרות מספק</a><a href="#home-market">גרפים והיסטוריה</a></article>
+    </div>
+    <article class="card"><h2>סיכום המדדים שלי</h2><div class="ov-table-scroll"><table class="ov-table"><thead><tr><th>מדד</th><th>מחיר אחרון</th><th>תאריך מחיר</th><th>לעומת חודש קודם</th></tr></thead><tbody id="ov-table-body"></tbody></table></div></article>
   </section>
 
   <!-- ================= COMPARE ================= -->
@@ -496,6 +510,7 @@
 <script src="app/instruments.js?v=5.12"></script>
 <script src="app/repeat-math.js?v=5.12"></script>
 <script src="app/claim.js?v=5.12"></script>
+<script src="app/overview.js?v=1"></script>
 <script src="app/app.js?v=5.12"></script>
 </body>
 </html>

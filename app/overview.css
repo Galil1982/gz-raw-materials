@@ -1,0 +1,31 @@
+/* Additional dashboard. No changes to the existing home layout. */
+.overview{gap:14px}
+.overview-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.overview-heading h1{font:800 26px Tahoma,Arial,sans-serif}
+.overview-heading p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.ov-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ov-card{background:#fff;border:1px solid #dce5f3;border-radius:16px;padding:15px 13px;box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.ov-card-head{display:flex;width:100%;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+.ov-card-head strong{overflow-wrap:anywhere}
+.ov-edit{border:0;background:#edf4ff;color:#164c9b;border-radius:8px;padding:5px 8px;cursor:pointer;font-size:17px;flex-shrink:0}
+.ov-picker{width:100%;font-family:Tahoma,sans-serif;font-size:14px;padding:6px;min-width:0}
+.ov-price{font-size:clamp(22px,2.4vw,29px);font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;line-height:1.25}
+.ov-unit{font-size:12px;color:var(--muted)}
+.ov-change{font-size:12px;font-weight:700;background:#f1f4f9;border-radius:24px;padding:6px 10px;text-align:center}
+.ov-up{background:#e1f6e9;color:#067348}.ov-down{background:#fde9ed;color:#b52c45}
+.ov-stamp{font-size:11px;color:var(--muted);text-align:center}
+.ov-graph-link{background:none;border:0;color:#2056a5;cursor:pointer;text-decoration:underline;font-family:inherit;font-size:12px;margin-top:auto}
+.ov-lower{display:grid;grid-template-columns:minmax(0,3fr) minmax(220px,1fr);gap:12px}
+.ov-chart-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ov-chart-head h2{margin-inline-end:auto}
+.ov-chart-head label{font-size:12px;display:flex;align-items:center;gap:5px}
+.ov-chart-head select{font:inherit;max-width:160px;padding:5px;border:1px solid #d8e1ee;border-radius:8px}
+.ov-actions{align-content:start}
+.ov-actions a{display:block;text-decoration:none;background:#edf4ff;color:#194778;padding:10px;border-radius:10px;font-weight:700;text-align:center}
+.ov-table-scroll{overflow-x:auto}
+.ov-table{width:100%;border-collapse:collapse;min-width:520px;font-size:13px}
+.ov-table th,.ov-table td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}
+.ov-table th{background:#edf4ff}
+.ov-positive{color:#087749;font-weight:700}.ov-negative{color:#b82b45;font-weight:700}
+@media(max-width:950px){.ov-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-lower{grid-template-columns:1fr}}
+@media(max-width:460px){.ov-cards{gap:8px}.ov-card{padding:10px 7px}.ov-card-head{font-size:12px}.ov-price{font-size:21px}.ov-change{padding:4px 6px;font-size:11px}.ov-chart-head{align-items:flex-start}.overview-heading h1{font-size:22px}}

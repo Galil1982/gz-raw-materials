@@ -7,7 +7,7 @@ const SHELL=["./","index.html","app/freshness.js?v=5.12","app/style.css?v=5.12",
   "app/labor-summary.js?v=5.12","app/combined-price.js?v=5.12",
   "app/labor-form.js?v=5.12","app/quick-math.js?v=5.12","app/supplier-math.js?v=5.12",
   "app/offer.js?v=5.12","app/quick.js?v=5.12","app/home.js?v=5.12","app/compare.js?v=5.12",
-  "app/refresh.js?v=5.12","app/app.js?v=5.12","app/market.js?v=5.12",
+  "app/refresh.js?v=5.12","app/app.js?v=5.12","app/overview.js?v=1","app/overview.css?v=1","app/market.js?v=5.12",
   "app/instruments.js?v=5.12","app/instruments.css?v=5.12","app/repeat-math.js?v=5.12","app/claim.js?v=5.12","app/claim.css?v=5.12",
   "app/vendor/echarts.min.js","manifest.webmanifest","app/icon-192.png","app/apple-touch-icon.png"];
 const url=path=>new URL(path,ROOT).href;
