@@ -75,7 +75,7 @@ const Overview=(()=>{
   $("ov-chart-note").textContent=(LABELS[id]||id)+" · "+(UNITS[id]||"")+" · מחיר היסטורי, לא נתון בזמן אמת";
   if(typeof echarts==="undefined"){el.textContent="הגרף אינו זמין בדפדפן זה.";return;}
   if(!chart)chart=echarts.init(el,null,{renderer:"canvas"});
-  chart.setOption({animation:false,grid:{left:65,right:20,top:14,bottom:45},tooltip:{trigger:"axis",formatter:params=>params[0]?params[0].axisValue+" · "+number(params[0].data[1],decimals(id)):""},xAxis:{type:"category",data:points.map(p=>p[0]),axisLabel:{hideOverlap:true,formatter:d=>d.slice(5)},boundaryGap:false},yAxis:{type:"value",scale:true,axisLabel:{formatter:v=>number(v,decimals(id))}},series:[{name:LABELS[id],type:"line",showSymbol:false,smooth:false,data:points.map(p=>p[1]),lineStyle:{color:"#2464c9",width:2.5},areaStyle:{color:"rgba(36,100,201,.10)"},itemStyle:{color:"#2464c9"}}]},true);chart.resize();
+  chart.setOption({animation:false,grid:{left:65,right:20,top:14,bottom:45},tooltip:{trigger:"axis",formatter:params=>params[0]?params[0].axisValue+" · "+number(params[0].data,decimals(id)):""},xAxis:{type:"category",data:points.map(p=>p[0]),axisLabel:{hideOverlap:true,formatter:d=>d.slice(5)},boundaryGap:false},yAxis:{type:"value",scale:true,axisLabel:{formatter:v=>number(v,decimals(id))}},series:[{name:LABELS[id],type:"line",showSymbol:false,smooth:false,data:points.map(p=>p[1]),lineStyle:{color:"#2464c9",width:2.5},areaStyle:{color:"rgba(36,100,201,.10)"},itemStyle:{color:"#2464c9"}}]},true);chart.resize();
  }
  async function bind(){
   if(bound)return;bound=true;
