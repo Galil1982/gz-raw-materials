@@ -6,8 +6,8 @@
    "label": "NBS",
    "unit": "CNY/year",
    "kind": "manufacturing",
-   "asof": "2026-12-24",
-   "status": "unavailable",
+   "asof": "2026-12-25",
+   "status": "ok",
    "rows": [
     {
      "period": "2019",
